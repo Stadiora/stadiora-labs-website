@@ -7,9 +7,10 @@
 // What is read: the visible text with style and comments stripped (screen-reader-only text included, since it is read
 // aloud, and <br> counted as a space), plus <title>, meta description, OG and Twitter title/description, alt, aria-label,
 // title and placeholder attributes, the name/description strings of JSON-LD blocks, every string in an inline
-// application/json block or a JSON data-* attribute (strings a script shows later), and the prose string literals of inline scripts (copy a script renders later, such as the
-// readiness check results). A script string counts as prose when, with ${…} and tags removed, it has three or more words
-// (or any word, if it holds HTML markup) and is not a CSS media query.
+// application/json block or a JSON data-* attribute (strings a script shows later), and the prose string literals of
+// inline scripts (copy a script renders later, such as the readiness check results). Tags inside those strings read as a
+// space. A script string counts as prose when, with ${…} and tags removed, it has three or more words, or one or two
+// words with HTML markup, an em dash, a spaced en dash or a colon before a word, and it is not a CSS media query.
 // Colons that are data, not rhetoric, pass: times and ratios (no space after the colon), URLs, and the exact strings in
 // DATA_COLONS below (each is cut out of the text before the colon check), and on Privacy and Terms only, the legal labels
 // and lead-ins in LEGAL_COLONS. Add one by its exact text, never by pattern. Em dashes and spaced en dashes are not exempt
@@ -46,8 +47,8 @@ export const DATA_COLONS = [
   'Altura del salto en centímetros durante 8 semanas:',
 ];
 
-// Privacy and Terms keep their legal wording, labels and lists included. Each string here passes only on those pages and
-// only at the start of a block (a bold term label, "<strong>Minors:</strong> Athletes under …") or at its end (the
+// Privacy and Terms keep their legal wording, labels and lists included. Each string here passes only in the body text
+// of those pages (not their <title>, meta, attributes or JSON) and only at the start of a block (a bold term label, "<strong>Minors:</strong> Athletes under …") or at its end (the
 // sentence that introduces a list, "You must not:"). Exact text, never a pattern.
 export const LEGAL_PAGES = new Set(['privacy.html', 'terms.html']);
 export const LEGAL_COLONS = [
@@ -183,6 +184,8 @@ export function scriptStrings(js) {
   return out;
 }
 const MEDIA_QUERY = /^(?:\s*(?:and|,)?\s*\([a-z-]+\s*:\s*[\w.-]+\))+\s*$/i;
+// A one- or two-word literal that still reads as copy: an em dash, a spaced en dash or a colon followed by a word.
+const SHORT_COPY = /—|\s–\s|:\s+[\p{L}\p{N}]/u;
 const WORD = /(?<![\p{L}\p{N}])\p{L}[\p{L}'’]*(?:-\p{L}+)*/gu;
 
 /** Every block of text on the page, in document order: `{ where, text }`. Inline elements join their block; any other
@@ -190,9 +193,10 @@ const WORD = /(?<![\p{L}\p{N}])\p{L}[\p{L}'’]*(?:-\p{L}+)*/gu;
 export function textBlocks(html) {
   const blocks = [];
   let buf = '';
+  let inTitle = false;
   const flush = () => {
     const t = norm(buf);
-    if (t) blocks.push({ where: 'text', text: t });
+    if (t) blocks.push({ where: inTitle ? 'title' : 'text', text: t });
     buf = '';
   };
   const lower = html.toLowerCase();
@@ -216,6 +220,7 @@ export function textBlocks(html) {
       const close = html.indexOf('>', lt);
       const name = lower.slice(lt + 2, close).trim();
       if (!INLINE.has(name)) flush();
+      if (name === 'title') inTitle = false;
       i = close + 1;
       continue;
     }
@@ -242,6 +247,7 @@ export function textBlocks(html) {
     }
     if (!INLINE.has(name)) flush();
     else if (name === 'br') buf += ' ';
+    if (name === 'title') inTitle = true;
     i = p + 1;
     if (name === 'meta') {
       const key = attrs.name ?? attrs.property ?? '';
@@ -270,7 +276,7 @@ export function textBlocks(html) {
 function jsonBlocks(json, where, keep, blocks) {
   const walk = (v, key) => {
     if (typeof v === 'string') {
-      const text = norm(decode(v.replace(/<br\s*\/?>/gi, ' ').replace(/<[^>]*>/g, '')));
+      const text = norm(decode(v.replace(/<[^>]*>/g, ' ')));
       if (keep(key) && text) blocks.push({ where: key ? `${where} ${key}` : where, text });
     } else if (Array.isArray(v)) v.forEach((x) => walk(x, key));
     else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) walk(x, k);
@@ -290,9 +296,12 @@ function scriptBlocks(attrs, body, blocks) {
   if (type === 'application/json') return jsonBlocks(body, 'JSON', () => true, blocks);
   for (const literal of scriptStrings(body)) {
     const markup = /<[a-z][^>]*>/i.test(literal);
-    const text = norm(decode(literal.replace(/<br\s*\/?>/gi, ' ').replace(/<[^>]*>/g, '')));
+    const text = norm(decode(literal.replace(/<[^>]*>/g, ' ')));
     const words = (text.match(WORD) ?? []).length;
-    if ((words >= 3 || (markup && words)) && !MEDIA_QUERY.test(text)) blocks.push({ where: 'script', text });
+    // Short literals are mostly code (keys, class names, selectors), so one or two words count only when they carry
+    // markup or a dash or colon that would show up as copy.
+    const copy = words >= 3 || (words && (markup || SHORT_COPY.test(text)));
+    if (copy && !MEDIA_QUERY.test(text)) blocks.push({ where: 'script', text });
   }
 }
 
@@ -305,7 +314,7 @@ export function punctuationHits(block, page = '') {
   let rest = text;
   for (const data of DATA_COLONS) rest = rest.split(data).join(' ');
   rest = rest.replace(/\b[a-z][a-z0-9+.-]*:\/\/\S+/gi, 'URL').replace(/\b(?:mailto|tel):\S+/gi, 'URL').trim();
-  if (LEGAL_PAGES.has(page)) {
+  if (LEGAL_PAGES.has(page) && block.where === 'text') {
     for (const legal of LEGAL_COLONS) {
       if (rest.startsWith(legal)) rest = rest.slice(legal.length).trim();
       if (rest.endsWith(legal)) rest = rest.slice(0, -legal.length).trim();

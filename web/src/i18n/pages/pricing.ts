@@ -270,31 +270,31 @@ export const es: PricingCopy = {
     heading: ['Preguntas,', 'respondidas.'],
     items: [
       {
-        q: '¿Qué cuenta como un atleta?',
+        q: 'Qué cuenta como un atleta?',
         a: 'Un atleta al que entrenas en Aria durante el mes, es decir, alguien vinculado a tu equipo que registra al menos un entrenamiento. Los entrenadores, el personal y los miembros que no registran entrenamientos ese mes no cuentan.',
       },
       {
-        q: '¿Hay una prueba gratuita?',
+        q: 'Hay una prueba gratuita?',
         a: 'El plan Gratis no vence. Incluye un entrenador y hasta {athletes} atletas, sin tarjeta. Empieza ahí y sube de plan cuando crezca tu grupo.',
       },
       {
-        q: '¿Puedo cambiar de plan después?',
+        q: 'Puedo cambiar de plan después?',
         a: 'Sí. Dinos qué plan o tamaño de grupo quieres y lo cambiamos por ti.',
       },
       {
-        q: '¿Cómo funciona la facturación anual?',
+        q: 'Cómo funciona la facturación anual?',
         a: 'El plan anual se paga por adelantado por todo el año y descuenta {percent} % en Core y Performance. El precio muestra el equivalente mensual, con el total anual debajo.',
       },
       {
-        q: '¿Cómo pagan las escuelas?',
+        q: 'Cómo pagan las escuelas?',
         a: 'Las escuelas pagan según el número de atletas, igual que cualquier equipo. Elige Core o Performance según tu tamaño. Para organizaciones muy grandes o con varias escuelas, habla con nosotros.',
       },
       {
-        q: '¿Qué pasa con los datos de los atletas y la privacidad?',
+        q: 'Qué pasa con los datos de los atletas y la privacidad?',
         a: 'Los atletas eligen qué ve cada entrenador y los administradores no pueden anular el consentimiento. Desde la configuración de privacidad de la app, los atletas pueden solicitar que se elimine su cuenta y sus datos. Cada solicitud la atiende nuestro equipo, así que no es instantánea.',
       },
       {
-        q: '¿Cómo funcionan los menores y los tutores?',
+        q: 'Cómo funcionan los menores y los tutores?',
         a: 'Los tutores dan el consentimiento por los menores. Los atletas eligen qué ve cada entrenador. Los administradores no pueden anular el consentimiento. Aria for Families, el portal de tutores, está incluido en Core y Performance.',
       },
     ],

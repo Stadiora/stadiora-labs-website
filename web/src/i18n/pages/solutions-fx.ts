@@ -37,7 +37,7 @@ const es: SolutionsFxCopy = {
     stageLabel: 'La semana de un vistazo',
     stageTitle: 'Partidos, prácticas y quién puede jugar.',
     stageLead: 'Cambia de equipo. Todo lo de la semana queda en un solo lugar.',
-    feedTitle: 'Feed del equipo',
+    feedTitle: 'Muro del equipo',
     feedSub: 'Entrenadores y familias',
   },
 };

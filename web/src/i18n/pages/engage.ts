@@ -510,10 +510,10 @@ export const engageEs: EngageDict = {
       { icon: 'store', label: 'Ficha en las tiendas' },
     ],
     gym: {
-      name: 'Tu Gym',
+      name: 'Tu Gimnasio',
       mark: 'TG',
       tagline: 'Entrena con tu gimnasio.',
-      iconLabel: 'Ícono de la app Tu Gym',
+      iconLabel: 'Ícono de la app Tu Gimnasio',
       colours: 'Colores de marca',
       cta: 'Empezar',
     },

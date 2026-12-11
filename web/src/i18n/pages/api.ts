@@ -466,7 +466,7 @@ export const es: ApiCopy = {
       { k: 'En tu app · hoy', t: 'Día técnico', s: 'Poco sueño y una semana pesada.', tier: 'Modificado' },
       { k: 'Equipo hoy', sq: [['18', 'disponibles'], ['4', 'modificados'], ['2', 'necesitan atención']] },
       { k: 'Señal → decisión', t: 'Baja la intensidad hoy', s: 'Variabilidad cardiaca −6.2 frente a lo normal.' },
-      { k: 'Retorno al juego', s: 'Etapa 3 de 5 · sigue la revisión del staff' },
+      { k: 'Retorno al juego', s: 'Etapa 3 de 5 · sigue la revisión del cuerpo técnico' },
       { k: 'Qué pasó → qué hacer', t: 'Volumen de sprint al 60%', s: 'Tres días seguidos de carga alta.' },
       { k: 'Sub-16', t: '3 atletas para revisar primero', s: 'Ordenados por la cola de atención.' },
     ],
