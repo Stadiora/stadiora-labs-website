@@ -183,7 +183,9 @@ export function scriptStrings(js) {
   code('');
   return out;
 }
-const MEDIA_QUERY = /^(?:\s*(?:and|,)?\s*\([a-z-]+\s*:\s*[\w.-]+\))+\s*$/i;
+// One condition, then more joined by `and`, a comma or a space. Each separator is matched one way only, so the regex
+// cannot backtrack exponentially.
+const MEDIA_QUERY = /^\s*\([a-z-]+\s*:\s*[\w.-]+\)(?:\s*(?:(?:and|,)\s*)?\([a-z-]+\s*:\s*[\w.-]+\))*\s*$/i;
 // A one- or two-word literal that still reads as copy: an em dash, a spaced en dash or a colon followed by a word.
 const SHORT_COPY = /—|\s–\s|:\s+[\p{L}\p{N}]/u;
 const WORD = /(?<![\p{L}\p{N}])\p{L}[\p{L}'’]*(?:-\p{L}+)*/gu;
