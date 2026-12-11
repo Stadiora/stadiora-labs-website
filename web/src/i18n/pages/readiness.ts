@@ -5,7 +5,7 @@ import type { PageMeta } from './coach-common';
 
 const en = {
   meta: {
-    title: 'Readiness and wellbeing: sleep, steps and check-ins | Stadiora Labs',
+    title: 'Readiness and wellbeing with sleep, steps and check-ins | Stadiora Labs',
     description: 'Sleep, steps, check-ins and mindfulness in one daily picture, so you know how athletes feel before practice starts.',
   } satisfies PageMeta,
   hero: {
@@ -24,7 +24,7 @@ const en = {
     rows: [
       { key: 'sleep', icon: 'moon', title: 'Sleep', body: 'Sleep comes in from the phone or watch app, night by night.' },
       { key: 'steps', icon: 'shoe', title: 'Steps', body: 'Daily steps sync on their own. No typing.' },
-      { key: 'checkin', icon: 'clipboard-check', title: 'Daily check-in', body: 'Three taps each morning: sleep, soreness, mood.' },
+      { key: 'checkin', icon: 'clipboard-check', title: 'Daily check-in', body: 'Three taps each morning for sleep, soreness and mood.' },
       {
         key: 'readiness',
         icon: 'bars',
@@ -145,7 +145,7 @@ export type ReadinessCopy = typeof en;
 
 const es: ReadinessCopy = {
   meta: {
-    title: 'Preparación y bienestar: sueño, pasos y check-ins | Stadiora Labs',
+    title: 'Preparación y bienestar con sueño, pasos y check-ins | Stadiora Labs',
     description:
       'Sueño, pasos, check-ins y atención plena en una sola imagen diaria, para que sepas cómo se sienten tus atletas antes de entrenar.',
   },
@@ -165,7 +165,7 @@ const es: ReadinessCopy = {
     rows: [
       { key: 'sleep', icon: 'moon', title: 'Sueño', body: 'El sueño llega desde la app del teléfono o del reloj, noche a noche.' },
       { key: 'steps', icon: 'shoe', title: 'Pasos', body: 'Los pasos diarios se sincronizan solos. Sin escribir nada.' },
-      { key: 'checkin', icon: 'clipboard-check', title: 'Check-in diario', body: 'Tres toques cada mañana: sueño, dolor muscular, ánimo.' },
+      { key: 'checkin', icon: 'clipboard-check', title: 'Check-in diario', body: 'Tres toques cada mañana para el sueño, el dolor muscular y el ánimo.' },
       {
         key: 'readiness',
         icon: 'bars',

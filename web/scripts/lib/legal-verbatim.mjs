@@ -1,6 +1,6 @@
 // Proves the Privacy and Terms text is verbatim. The built pages (dist/privacy.html, dist/terms.html) are compared part by
 // part with the frozen legacy pages (scripts/fixtures/legacy-*.html, byte-copies of the pages that were in web/public), on
-// whitespace-normalised text. Offline: no browser, no network. A tag-balanced reader of both files, no HTML parser needed.
+// whitespace-normalised text, after the punctuation edits listed in APPROVED_EDITS. Offline: no browser, no network. A tag-balanced reader of both files, no HTML parser needed.
 // Runs from verify-dist.mjs. Every failure message starts with a stable assertion id, which the mutation battery reports.
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -142,6 +142,63 @@ const firstDiff = (a, z) => {
   return `first difference at character ${i}: legacy «${a.slice(Math.max(0, i - 30), i + 50)}» built «${z.slice(Math.max(0, i - 30), i + 50)}»`;
 };
 
+// The owner approved punctuation-only edits to the legal text (brand/writing-style.md: no em dashes, no rhetorical colons).
+// Each pair is [legacy text, new text] in one part of one document, on whitespace-normalised text. Each legacy string must
+// occur exactly once and is replaced before the comparison, so every change to the legal wording is listed here by exact
+// text and any edit not listed still fails. Wording (obligations, rights, numbers) is never changed through this table.
+export const APPROVED_EDITS = {
+  privacy: {
+    notice: [
+      ["under applicable law — including the EU", "under applicable law, including the EU"],
+    ],
+    content: [
+      ["products that run on top of it: Aria, Aria for Coaches, and Aria 12.", "products that run on top of it (Aria, Aria for Coaches, and Aria 12)."],
+      ["such as WHOOP or Oura) — only when you connect", "such as WHOOP or Oura), only when you connect"],
+      ["on your behalf — including training assignments", "on your behalf, including training assignments"],
+      ["sport-science methodology — using only anonymised datasets", "sport-science methodology, using only anonymised datasets"],
+      ["Send transactional messages: account confirmations, password resets, session summaries", "Send transactional messages (account confirmations, password resets, session summaries)"],
+      ["feature announcements — you may opt out at any time", "feature announcements (you may opt out at any time)"],
+      ["intended to support — not replace — decisions made by", "intended to support, not replace, decisions made by"],
+      ["you have signed up for — including generating", "you have signed up for, including generating"],
+      ["biometric indicators) — obtained separately", "biometric indicators), obtained separately"],
+      ["on our behalf — including cloud infrastructure", "on our behalf, including cloud infrastructure"],
+      ["appropriate safeguards — including Standard Contractual Clauses (SCCs) approved by the European Commission — to ensure", "appropriate safeguards, including Standard Contractual Clauses (SCCs) approved by the European Commission, to ensure"],
+      ["Retained indefinitely — this data cannot be used to identify you", "Retained indefinitely (this data cannot be used to identify you)"],
+      ["All Users — Health & Biometric Data", "All Users (Health & Biometric Data)"],
+      ["for the platform to function — session management, authentication, security.", "for the platform to function (session management, authentication, security)."],
+      ["interact with our websites — pages visited, session duration, feature usage.", "interact with our websites (pages visited, session duration, feature usage)."],
+      ["biometric data stores — including additional encryption", "biometric data stores, including additional encryption"],
+      ["as required by applicable law — within 72 hours", "as required by applicable law, within 72 hours"],
+      ["Stadiora Labs — Privacy", "Stadiora Labs · Privacy"],
+    ],
+  },
+  terms: {
+    notice: [
+      ["Not a medical service — read Section 6", "Not a medical service. Read Section 6"],
+    ],
+    content: [
+      ["and websites — including stadioralabs.com", "and websites, including stadioralabs.com"],
+      ["Aria Intelligence engine — a sports AI decision layer", "Aria Intelligence engine, a sports AI decision layer"],
+      ["inaccurate data — including to manipulate readiness scores for team selection or contractual purposes — constitutes", "inaccurate data, including to manipulate readiness scores for team selection or contractual purposes, constitutes"],
+      ["All outputs — including readiness scores", "All outputs, including readiness scores"],
+      ["return-to-play assessments — are informational tools", "return-to-play assessments, are informational tools"],
+      ["elevated risk indicator — not a clinical prediction", "elevated risk indicator, not a clinical prediction"],
+      ["Granular health signals — including reproductive health context and detailed biometric indicators — are subject", "Granular health signals, including reproductive health context and detailed biometric indicators, are subject"],
+      ["in the Services — including the Aria Intelligence decision engine", "in the Services, including the Aria Intelligence decision engine"],
+      ["all related content — is owned", "all related content, is owned"],
+      ["and platforms — including wearable manufacturers", "and platforms, including wearable manufacturers"],
+      ["the claim is brought — whether contract, tort, strict liability, or otherwise — and even if", "the claim is brought, whether contract, tort, strict liability, or otherwise, and even if"],
+      ["for operational reasons — including non-payment of applicable fees — with reasonable", "for operational reasons, including non-payment of applicable fees, with reasonable"],
+      ["Dispute Resolution — All Users", "Dispute Resolution (All Users)"],
+      ["Stadiora Labs — Legal", "Stadiora Labs · Legal"],
+      ["qualified legal counsel — particularly with respect to", "qualified legal counsel, particularly with respect to"],
+      ["acknowledge and agree that: (a)", "acknowledge and agree that (a)"],
+      ["the right to: sublicense", "the right to sublicense"],
+      ["the greater of: (a)", "the greater of (a)"],
+    ],
+  },
+};
+
 // Floors that stop a reader failure from passing as "both sides empty".
 const EXPECT = { privacy: { sections: 14, words: 1500 }, terms: { sections: 17, words: 2500 } };
 
@@ -158,6 +215,15 @@ export function compareLegal(doc, legacyHtml, builtHtml, check) {
   }
   const words = N(src.content).split(' ').length;
   check('legal.verbatim.baseline', words >= EXPECT[doc].words && src.ids.length === EXPECT[doc].sections, `${doc}: the legacy baseline has ${words} words and ${src.ids.length} sections`);
+  for (const [key, pairs] of Object.entries(APPROVED_EDITS[doc] ?? {})) {
+    let text = N(src[key]);
+    for (const [from, to] of pairs) {
+      const n = text.split(from).length - 1;
+      check('legal.verbatim.edits', n === 1, `${doc} ${key}: the approved edit «${from}» matches the legacy text ${n} times, not once`);
+      if (n === 1) text = text.replace(from, () => to);
+    }
+    src[key] = text;
+  }
   for (const key of ['title', 'eyebrow', 'notice', 'content']) {
     const a = N(src[key]);
     const z = N(out[key]);

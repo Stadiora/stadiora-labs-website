@@ -7,7 +7,7 @@ export const es: Dict = {
     title: 'Stadiora Labs | La plataforma de coaching para atletas y sus entrenadores',
     description:
       'Entrenamiento, nutrición, preparación y mensajes en un solo lugar, para que los atletas y sus entrenadores vean el panorama completo.',
-    ogImageAlt: 'Stadiora Labs: la plataforma de coaching para atletas y sus entrenadores',
+    ogImageAlt: 'El logo de Stadiora Labs y el titular de esta página',
     locale: 'es_LA',
   },
   a11y: {
@@ -156,7 +156,7 @@ export const es: Dict = {
       steps2: 'Pasos',
       stepsValue: '8.420',
       checkin: 'Check-in de la mañana',
-      mood: 'Ánimo: bueno',
+      mood: 'Buen ánimo',
       roster: 'Fútbol femenino',
       rosterMeta: '24 atletas',
       rosterRows: ['Ana', 'Camila', 'Dani', 'Fer'],
@@ -175,8 +175,8 @@ export const es: Dict = {
     checkin: {
       label: 'Check-in',
       sleep: 'Durmió 7 h 40 min',
-      mood: 'Ánimo: bueno',
-      legs: 'Piernas: algo cargadas',
+      mood: 'Buen ánimo',
+      legs: 'Piernas algo cargadas',
     },
     sync: 'Se sincroniza con Apple Health y Health Connect',
   },
@@ -208,8 +208,8 @@ export const es: Dict = {
       photoAlt: 'Una foto del equipo compartida en el muro',
     },
     broadcast: {
-      to: 'Para: Grupo de velocidad · 8 atletas',
-      message: 'Grupo de velocidad: el bus sale el sábado a las 7:00 am.',
+      to: 'Grupo de velocidad · 8 atletas',
+      message: 'El bus sale el sábado a las 7:00 am.',
       sent: 'Enviado a todo el grupo',
     },
     announcements: {
@@ -226,7 +226,7 @@ export const es: Dict = {
     stackLabel: 'Nuestra marca en objetos del deporte de todos los días',
   },
   apps: {
-    title: 'Tu programa, tu app.',
+    title: 'Tu programa, en una app propia.',
     sub: 'Una plataforma detrás de cada app. Pregúntanos por una app con tu marca.',
     cta: 'Habla con nosotros sobre tu app',
     store: { ios: 'iOS', android: 'Android', iosBeta: 'iOS beta' },
@@ -249,7 +249,7 @@ export const es: Dict = {
     placeholder: 'Marcador de posición',
   },
   cta: {
-    title: 'Listos cuando empiece tu temporada.',
+    title: 'Prepara a tu equipo para la temporada.',
     download: 'Descarga la app para atletas',
     coach: 'Empieza como coach',
     school: 'Agenda una llamada escolar',

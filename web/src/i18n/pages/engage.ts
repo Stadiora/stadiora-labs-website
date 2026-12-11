@@ -54,7 +54,7 @@ export const engageEn = {
       title: 'Group broadcast',
       sub: 'One message, one group.',
       window: 'New message',
-      to: 'To:',
+      to: 'To',
       group: 'Sprint group (8)',
       message: 'Bus leaves 7:00 am Saturday.',
       send: 'Send',
@@ -82,7 +82,7 @@ export const engageEn = {
 
   guardian: {
     meta: {
-      title: 'Guardian portal: Aria for Families | Stadiora Labs',
+      title: 'Aria for Families guardian portal | Stadiora Labs',
       description:
         'Aria for Families shows parents their child’s week, coach messages and forms to sign, in the browser with nothing to install.',
     },
@@ -271,7 +271,7 @@ export const engageEn = {
       formats: ['FIT', 'GPX', 'TCX'],
       body: 'Upload a run or ride from your watch app.',
     },
-    coming: 'Coming: Garmin, Strava, Polar',
+    coming: 'Garmin, Strava and Polar are on the way',
     dataTitle: 'Your data, your call',
     data: ['Athletes choose what each coach sees', 'Download or delete your data from the app'],
     also: ['messaging', 'branded', 'readiness'],
@@ -333,7 +333,7 @@ export const engageEs: EngageDict = {
       title: 'Difusión a grupos',
       sub: 'Un mensaje, un grupo.',
       window: 'Mensaje nuevo',
-      to: 'Para:',
+      to: 'Para',
       group: 'Grupo de velocidad (8)',
       message: 'El bus sale el sábado a las 7:00 am.',
       send: 'Enviar',
@@ -361,7 +361,7 @@ export const engageEs: EngageDict = {
 
   guardian: {
     meta: {
-      title: 'Portal de tutores: Aria for Families | Stadiora Labs',
+      title: 'Portal de tutores Aria for Families | Stadiora Labs',
       description:
         'Aria for Families muestra a los padres la semana de su hijo, los mensajes del coach y los formularios por firmar, en el navegador y sin instalar nada.',
     },
@@ -554,7 +554,7 @@ export const engageEs: EngageDict = {
       formats: ['FIT', 'GPX', 'TCX'],
       body: 'Sube una carrera o un paseo en bici desde la app de tu reloj.',
     },
-    coming: 'Próximamente: Garmin, Strava, Polar',
+    coming: 'Garmin, Strava y Polar están en camino',
     dataTitle: 'Tus datos, tu decisión',
     data: ['Los atletas eligen qué ve cada coach', 'Descarga o elimina tus datos desde la app'],
     also: ['messaging', 'branded', 'readiness'],

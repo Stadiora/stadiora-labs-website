@@ -11,7 +11,7 @@ const en = {
   sub: 'Fixtures, practice plans, player check-ins and family updates, for every age group.',
   week: {
     tabsLabel: 'Age group',
-    range: 'Oct 12 – Oct 18',
+    range: 'Oct 12 to 18',
     title: 'Week of Oct 12',
     fixture: 'Next fixture',
     practices: 'Practices',
@@ -59,7 +59,7 @@ const es: ClubsCopy = {
   sub: 'Partidos, planes de práctica, check-ins de los jugadores y avisos para las familias, para cada categoría.',
   week: {
     tabsLabel: 'Categoría',
-    range: '12 oct – 18 oct',
+    range: '12 al 18 oct',
     title: 'Semana del 12 de oct',
     fixture: 'Próximo partido',
     practices: 'Prácticas',

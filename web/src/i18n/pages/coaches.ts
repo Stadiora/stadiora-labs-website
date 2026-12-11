@@ -55,8 +55,8 @@ const en = {
     more: 'Learn more',
   },
   free: {
-    lead: 'Start free:',
-    text: ' {coaches} coach, up to {athletes} athletes, no card.',
+    lead: 'Start free',
+    text: ' with {coaches} coach and up to {athletes} athletes. No card needed.',
     core: 'Core from {price}/mo for {athletes} athletes',
   },
 };
@@ -119,8 +119,8 @@ const es: CoachesCopy = {
     more: 'Conoce más',
   },
   free: {
-    lead: 'Empieza gratis:',
-    text: ' {coaches} entrenador, hasta {athletes} atletas, sin tarjeta.',
+    lead: 'Empieza gratis',
+    text: ' con {coaches} entrenador y hasta {athletes} atletas. Sin tarjeta.',
     core: 'Core desde {price}/mes para {athletes} atletas',
   },
 };

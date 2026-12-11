@@ -31,6 +31,8 @@ export const DATA_COLONS = [
   'Privacy matters: privacy@stadioralabs.com',
   'Security concerns: security@stadioralabs.com',
   'Account support: support@stadioralabs.com',
+  // Terms medical notice: the last line names the address for questions.
+  'Questions: legal@stadioralabs.com',
 ];
 export const LEGAL_PAGES = new Set(['privacy.html', 'terms.html']);
 const LEAD_IN_NEXT = new Set(['ul', 'ol', 'div', 'h3', 'table']);

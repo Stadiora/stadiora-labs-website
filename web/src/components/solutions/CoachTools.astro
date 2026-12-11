@@ -34,7 +34,7 @@ const glyphs: Record<string, string> = {
             <h3 class="tool__title">{item.title}</h3>
             <p class="tool__text">{item.text}</p>
             <a class="link link-arrow tool__link" href={hrefFor(item.id as 'programs' | 'nutrition' | 'readiness' | 'messaging', locale)}>
-              {copy.tools.more}<span class="sr-only">: {item.title}</span>
+              {copy.tools.more}<span class="sr-only"> ({item.title})</span>
               <Icon name="arrow-right" />
             </a>
           </li>
