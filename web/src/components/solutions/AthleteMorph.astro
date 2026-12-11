@@ -1,6 +1,6 @@
 ---
-// The athletes hero media: one phone that puts on each of the three athlete apps in turn (colour, mark, name, photo,
-// today's session and status), with the neighbouring two apps on either side. All words are the page's own copy.
+// The athletes hero media: one phone that puts on each athlete app in turn (colour, mark, name, photo, today's session
+// and status), with the neighbouring apps beside it (one side screen when there are only two apps). All words are the page's own copy.
 // Decorative: the real app list, links and badges are in the tiles below. scripts/solutions/morph.ts runs it.
 import { athleteBrands } from './athlete-brands';
 import type { AthletesCopy } from '../../i18n/pages/athletes';
@@ -9,7 +9,7 @@ interface Props {
   copy: AthletesCopy;
 }
 const { copy } = Astro.props;
-const img = (id: string) => `url(/home/img/${id}.webp)`;
+const img = (still: { src: string }) => `url(${still.src})`;
 const brands = copy.apps.map((a) => {
   const b = athleteBrands[a.id];
   const first = a.items[0];
@@ -22,10 +22,7 @@ const right = brands[1];
 
 <div class="sx-morph" data-sx-morph data-decorative data-brands={JSON.stringify(brands)} aria-hidden="true">
   {
-    [
-      { cls: 'l1', b: left },
-      { cls: 'r1', b: right },
-    ].map(({ cls, b }) => (
+    (brands.length > 2 ? [{ cls: 'l1', b: left }, { cls: 'r1', b: right }] : [{ cls: 'r1', b: right }]).map(({ cls, b }) => (
       <div class={`sx-ms ${cls}`}>
         <div class="s">
           <div class="sx-scr" style={`--bc:${b.c};--fg:${b.f}`}>

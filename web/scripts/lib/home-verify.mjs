@@ -13,18 +13,8 @@ export const POSTER_BUDGET_BYTES = 120 * 1024;
 export const TEXT_FREE_MEDIA = {
   'ai-bg': '82d7531a7c3b2dde',
   'coach-nutrition': '61fa56060b9823e7',
-  'coach-powerlab': '26ce09d55020648f',
-  'coach-programs': '7ac1bf4edae39701',
-  'coach-readiness': '1a9a26ad89bf81c1',
-  'engage-bg': '648bdbedf0a8614a',
   'night-stadium': '62013905b740b5c4',
   'pillar-nutrition': '3e372fae7c626474',
-  'pillar-readiness': '261596e3e8107ed6',
-  'pillar-team': '9c3f9fb26a6f5788',
-  'pillar-training': 'a93585da715cf727',
-  'reel': '0ef4adc15937f891',
-  'tile-chalk': '9d7a8c4ae586e09a',
-  'tile-hurdler': '11e02e70048b6aeb',
 };
 
 export function mediaDigest(dir, stem) {

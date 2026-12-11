@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import wordmark from '../../assets/brand/wordmark-white.png';
 import { localePath, useDict, type Locale } from '../../i18n';
 import { SHOW_PRICING, site } from '../../data/site';
-import { appLinks, hrefFor, platformColumns, resourceItems, solutionItems } from '../../data/nav';
+import { appLinks, hrefFor, platformColumns, solutionItems } from '../../data/nav';
 import Photo from '../ui/Photo.astro';
 import Icon from '../ui/Icon.astro';
 import LangSwitch from './LangSwitch.astro';
@@ -23,7 +23,7 @@ const appStores: Record<string, { label: string; href: string }[]> = {
   ],
   fitmg: [
     { label: t.apps.store.android, href: site.stores.fitmgAndroid },
-    { label: t.apps.store.iosBeta, href: site.stores.fitmgIosBeta },
+    { label: t.apps.store.ios, href: site.stores.fitmgIos },
   ],
 };
 ---
@@ -57,7 +57,7 @@ const appStores: Record<string, { label: string; href: string }[]> = {
                   platformColumns.map((col, i) => (
                     <div class="mega__col" style={`--i:${i}`}>
                       <div class="mega__photo">
-                        <Photo slot={col.photo} ratio="16/10" sizes="280px" widths={[280, 560]} locale={locale} />
+                        <Photo slot={col.photo} ratio="16/10" sizes="280px" widths={[280, 560]} pos={col.pos} locale={locale} />
                       </div>
                       <p class="mega__label">{t.nav.groups[col.key]}</p>
                       <ul>
@@ -143,35 +143,8 @@ const appStores: Record<string, { label: string; href: string }[]> = {
           )
         }
 
-        <li class="nav__item" data-mega-item>
-          <button class="nav__trigger" type="button" aria-expanded="false" aria-controls="mega-resources" data-mega-trigger>
-            <span>{t.nav.resources}</span><span class="pm" aria-hidden="true"></span>
-          </button>
-          <div class="mega mega--resources" id="mega-resources" data-mega-panel>
-            <div class="mega__body">
-              <div class="mega__cols mega__cols--1">
-                <div class="mega__col">
-                  <p class="mega__label">{t.nav.groups.learn}</p>
-                  <ul>
-                    {
-                      resourceItems.map((id) => (
-                        <li>
-                          <a class="mega__link" href={hrefFor(id, locale)} aria-current={id === 'api' && (path === '/api.html' || path === '/api-es.html') ? 'page' : undefined} data-mega-link>
-                            <span class="mega__name">{t.nav.items[id].name}</span>
-                            <span class="mega__desc">{t.nav.items[id].desc}</span>
-                          </a>
-                        </li>
-                      ))
-                    }
-                  </ul>
-                </div>
-              </div>
-            </div>
-            <div class="mega__foot">
-              <span>{t.nav.newToAria}</span>
-              <a class="link link-arrow" href={site.signUp} data-mega-link>{t.nav.startFree}<Icon name="arrow-right" size={18} /></a>
-            </div>
-          </div>
+        <li class="nav__item">
+          <a class="nav__link" href={hrefFor('about', locale)} aria-current={path === '/about/' ? 'page' : undefined}>{t.nav.about}</a>
         </li>
       </ul>
 
@@ -531,9 +504,6 @@ const appStores: Record<string, { label: string; href: string }[]> = {
   .mega--solutions {
     width: min(760px, calc(100vw - 2 * var(--gutter)));
   }
-  .mega--resources {
-    width: 400px;
-  }
   .mega__body {
     flex: 1 1 auto;
     min-height: 0;
@@ -550,9 +520,6 @@ const appStores: Record<string, { label: string; href: string }[]> = {
   }
   .mega__cols--2 {
     grid-template-columns: repeat(2, 1fr);
-  }
-  .mega__cols--1 {
-    grid-template-columns: 1fr;
   }
   .mega__col {
     padding: 12px;
@@ -733,8 +700,7 @@ const appStores: Record<string, { label: string; href: string }[]> = {
       bottom: 6px;
     }
     .mega,
-    .mega--solutions,
-    .mega--resources {
+    .mega--solutions {
       position: static;
       display: none;
       width: auto;

@@ -1,7 +1,7 @@
-// Renders the Platform "Coach" clip stages (scripts/clips/stages/*.html) to the home media trio:
+// Renders the Platform "Coach" clip stage (scripts/clips/stages/*.html) to the home media trio:
 // name.webm (VP9) + name.mp4 (H.264) + name.webp (poster) in public/home/media/.
 // Every CSS animation is seeked per frame, so the render is deterministic and the loop is seamless.
-// usage: node scripts/clips/render.mjs [name ...]   (no names = all four)   [--dur 8] [--fps 30]
+// usage: node scripts/clips/render.mjs [name ...]   (no names = every stage)   [--dur 8] [--fps 30]
 import { chromium } from 'playwright';
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -20,7 +20,8 @@ const dur = +opt('dur', 8);
 const fps = +opt('fps', 30);
 const skip = new Set(args.flatMap((a, i) => (a.startsWith('--') ? [i, i + 1] : [])));
 const names = args.filter((_, i) => !skip.has(i));
-const all = ['coach-programs', 'coach-nutrition', 'coach-readiness', 'coach-powerlab'];
+// Only the nutrition stage is left; the programs, readiness and power lab stages showed AI-made people and were removed.
+const all = ['coach-nutrition'];
 const todo = names.length ? names : all;
 
 const tmpRoot = process.env.TMPDIR || os.tmpdir();

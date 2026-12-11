@@ -20,7 +20,7 @@ const regions = [
   { key: 'latam', label: f.regions.latam, who: site.contacts.latam },
 ] as const;
 
-const columns: { title: string; links: { label: string; href: string }[] }[] = [
+const columns: { title: string; links: { label: string; href: string; external?: boolean }[] }[] = [
   {
     title: f.columns.platform,
     links: (['programs', 'nutrition', 'readiness', 'messaging'] as ItemId[]).map((id) => ({
@@ -36,17 +36,11 @@ const columns: { title: string; links: { label: string; href: string }[] }[] = [
     })),
   },
   {
-    title: f.columns.resources,
-    links: (['caseStudies', 'api'] as ItemId[]).map((id) => ({
-      label: f.links[id as 'api'],
-      href: hrefFor(id, locale),
-    })),
-  },
-  {
     title: f.columns.company,
     links: [
       { label: f.links.about, href: hrefFor('about', locale) },
       { label: f.links.contact, href: hrefFor('contact', locale) },
+      { label: f.links.linkedin, href: site.linkedin, external: true },
     ],
   },
 ];
@@ -67,7 +61,7 @@ const columns: { title: string; links: { label: string; href: string }[] }[] = [
               <ul>
                 {col.links.map((l) => (
                   <li>
-                    <a href={l.href}>{l.label}</a>
+                    <a href={l.href} {...(l.external && { rel: 'noopener', target: '_blank' })}>{l.label}</a>
                   </li>
                 ))}
               </ul>
@@ -158,7 +152,7 @@ const columns: { title: string; links: { label: string; href: string }[] }[] = [
   }
   .footer__cols {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 0.8fr)) minmax(0, 1.5fr);
+    grid-template-columns: repeat(3, minmax(0, 0.8fr)) minmax(0, 1.5fr);
     gap: 32px;
   }
   .footer__h {
@@ -264,6 +258,9 @@ const columns: { title: string; links: { label: string; href: string }[] }[] = [
     }
     .footer__cols {
       grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .footer__cols > :last-child {
+      grid-column: 1 / -1;
     }
   }
   @media (max-width: 720px) {

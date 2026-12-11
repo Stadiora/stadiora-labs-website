@@ -4,18 +4,20 @@ import type { Locale } from '../../i18n';
 import { site } from '../../data/site';
 import { contactHref } from '../../lib/links';
 import { homeFinal } from '../../i18n/pages/home-final';
+import { homeSlots } from '../../data/media-slots';
 
 interface Props {
   locale: Locale;
 }
 const { locale } = Astro.props;
 const t = homeFinal[locale];
+const clip = homeSlots.finalClip;
 ---
 
 <section class="final impact media-frame" id="final" data-section aria-labelledby="final-h">
-  <video muted playsinline loop preload="none" data-clip data-poster="/home/media/reel.webp" aria-hidden="true">
-    <source src="/home/media/reel.webm" type="video/webm" />
-    <source src="/home/media/reel.mp4" type="video/mp4" />
+  <video muted playsinline loop preload="none" data-clip data-poster={`/home/media/${clip}.webp`} aria-hidden="true">
+    <source src={`/home/media/${clip}.webm`} type="video/webm" />
+    <source src={`/home/media/${clip}.mp4`} type="video/mp4" />
   </video>
   <div class="orbits" aria-hidden="true">
     <svg viewBox="0 0 1600 800">

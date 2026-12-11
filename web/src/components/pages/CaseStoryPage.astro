@@ -1,6 +1,7 @@
 ---
 import Page from '../../layouts/Page.astro';
 import Photo from '../ui/Photo.astro';
+import { photoSlots } from '../../data/media-slots';
 import { caseStudies } from '../../i18n/pages/caseStudies';
 import { hrefFor } from '../../data/nav';
 import type { Locale } from '../../i18n';
@@ -33,7 +34,7 @@ const s = c.dev.story;
           ))}
         </ul>
         <div class="story__photo">
-          <Photo slot="h3-highschool-big" ratio="16/9" sizes="(max-width: 1100px) 92vw, 760px" {locale} />
+          <Photo slot={photoSlots.caseStory} ratio="16/9" sizes="(max-width: 1100px) 92vw, 760px" {locale} />
         </div>
       </div>
       <aside class="summary">

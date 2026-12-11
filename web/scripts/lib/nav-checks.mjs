@@ -163,7 +163,7 @@ export async function navChecks({ open, check, shot, sleep, checksOnly, metrics 
       [1440, 500],
     ]) {
       const page = await open({ width, height, reduced: true }, path);
-      for (const id of ['platform', 'solutions', 'resources']) {
+      for (const id of ['platform', 'solutions']) {
         await page.locator(`[aria-controls="mega-${id}"]`).click();
         await sleep(450);
         const m = await page.evaluate(panelFit, id);
@@ -270,6 +270,12 @@ export async function navChecks({ open, check, shot, sleep, checksOnly, metrics 
       const start = await page.evaluate(where);
       check('nav-drawer', `${tag}: opening the drawer moves focus into it`, opened.expanded === 'true' && start.inMenu, `focus on item ${start.id}, inside the menu: ${start.inMenu}`);
       check('nav-drawer', `${tag}: page behind the drawer is inert (main, footer, skip link) and the header is not`, opened.inert.every(Boolean) && !opened.headerInert, JSON.stringify(opened.inert));
+      const about = await page.evaluate((es) => {
+        const a = [...document.querySelectorAll('.nav__menu a.nav__link')].find((l) => new URL(l.href).pathname === (es ? '/es/about/' : '/about/'));
+        const r = a?.getBoundingClientRect();
+        return { found: !!a, shown: !!r && r.width > 0 && r.height > 0, text: a?.textContent.trim() };
+      }, path.startsWith('/es/'));
+      check('nav-drawer', `${tag}: the drawer shows the About link for this locale`, about.found && about.shown, JSON.stringify(about));
       if (shotName && !checksOnly) await shot(page, shotName);
 
       const count = await page.evaluate(headerOrder);

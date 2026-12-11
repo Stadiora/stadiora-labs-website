@@ -3,6 +3,8 @@ import '../../styles/coach/cf.css';
 import { site } from '../../data/site';
 import { coachCommon } from '../../i18n/pages/coach-common';
 import type { Locale } from '../../i18n';
+import Still from '../ui/Still.astro';
+import type { Slot } from '../../data/media-slots';
 
 interface Props {
   locale: Locale;
@@ -12,10 +14,11 @@ interface Props {
   emphasis?: string;
   sub?: string;
   secondary: { label: string; href: string };
-  /** Name of a clip in public/home/media (WebM + MP4 + WebP poster). */
-  clip: string;
+  /** The frame's media, from coachSlots in src/data/media-slots.ts: a clip in public/home/media (WebM + MP4 + WebP poster)
+   *  or a still. */
+  media: Slot;
 }
-const { locale, eyebrow, title, emphasis, sub, secondary, clip } = Astro.props;
+const { locale, eyebrow, title, emphasis, sub, secondary, media } = Astro.props;
 const common = coachCommon[locale];
 
 // The h1 is one masked line group: [before, gradient, after].
@@ -55,10 +58,16 @@ if (emphasis && at >= 0) {
     </div>
     <div class="cf-hero__media rv" style="--i:2" data-tilt>
       <div class="media-frame cf-frame" data-cf-stage="hero">
-        <video muted playsinline loop preload="none" data-clip poster={`/home/media/${clip}.webp`} aria-hidden="true" tabindex="-1">
-          <source src={`/home/media/${clip}.webm`} type="video/webm" />
-          <source src={`/home/media/${clip}.mp4`} type="video/mp4" />
-        </video>
+        {
+          media.clip ? (
+            <video muted playsinline loop preload="none" data-clip poster={`/home/media/${media.clip}.webp`} aria-hidden="true" tabindex="-1">
+              <source src={`/home/media/${media.clip}.webm`} type="video/webm" />
+              <source src={`/home/media/${media.clip}.mp4`} type="video/mp4" />
+            </video>
+          ) : (
+            <Still still={media.still} eager priority="high" class:list={['cf-still', { 'cf-still--contain': media.contain }]} />
+          )
+        }
         <div class="vid-shade"></div>
         <div class="cf-overlay"><slot name="overlay" /></div>
       </div>

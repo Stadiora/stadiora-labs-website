@@ -48,7 +48,7 @@ export interface ShowcaseCopy {
       load: { alt: string; h: string; days: string[]; st: string };
       goal: { alt: string; h: string; text: string };
       checkin: { alt: string; who: string; when: string; h: string; rows: [string, string][] };
-      integ: { alt: string; apple: string; health: string; soon: string };
+      integ: { alt: string; apple: string; health: string };
     };
   };
   engage: {
@@ -92,7 +92,8 @@ export interface ShowcaseCopy {
     lead: string;
     link: string;
     chips: [string, string, string];
-    brands: { n: string; m: string; c: string; i: string; status?: string }[];
+    /** `i` picks the app screen's photo from homeSlots.apps in src/data/media-slots.ts. */
+    brands: { n: string; m: string; c: string; i: 'rwa' | 'fitmg' | 'yours'; status?: string }[];
     yourApp: string;
     today: string;
     session: string;
@@ -184,17 +185,17 @@ const en: ShowcaseCopy = {
     ],
     slides: {
       readiness: {
-        alt: 'A sprinter driving out of the curve on a floodlit track.',
+        alt: 'An athlete in a team tracksuit standing on a track, holding up the medals around her neck.',
         h: 'Readiness · today',
         st: 'Ready to train',
         sleepH: 'Sleep',
         sleepBig: '7 H 40 M',
         sleepSub: 'Mood: good · Legs: a bit sore',
       },
-      load: { alt: 'A sprinter exploding out of a crouched start.', h: 'Training load · this week', days: ['M', 'T', 'W', 'T', 'F', 'S', 'S'], st: 'Effort × minutes' },
-      goal: { alt: 'A hurdler clearing a hurdle on the track.', h: 'Goal', text: 'Run 400 m under 58 s' },
+      load: { alt: 'A football boot on the ball at the start of a drill.', h: 'Training load · this week', days: ['M', 'T', 'W', 'T', 'F', 'S', 'S'], st: 'Effort × minutes' },
+      goal: { alt: 'A chalked hand gripping a barbell.', h: 'Goal', text: 'Run 400 m under 58 s' },
       checkin: {
-        alt: 'An athlete in a locker room after practice, holding a phone.',
+        alt: 'A coach at the track checking a phone over a clipboard and stopwatch.',
         who: 'Check-in from Valeria',
         when: 'Today, 6:42 am',
         h: 'Check-in',
@@ -208,7 +209,6 @@ const en: ShowcaseCopy = {
         alt: "Close-up of an athlete's wrist with a plain fitness watch.",
         apple: 'Apple Health',
         health: 'Health Connect',
-        soon: 'Coming: more watch and fitness-app sync',
       },
     },
   },
@@ -360,10 +360,9 @@ const en: ShowcaseCopy = {
     link: 'Talk to us about your app',
     chips: ['Your logo', 'Your colours', 'Your name'],
     brands: [
-      { n: 'Run with Aria', m: 'R', c: '#00BEF3', i: 'A1-athletes-sprinter-800', status: 'iOS and Android' },
-      { n: 'Aria 12', m: '12', c: '#34D399', i: 'hero3-soccer-academies-big-800', status: 'Coming soon' },
-      { n: 'FitMG', m: 'FM', c: '#FF4D5E', i: 'bd-jumper-flare-800', status: 'Android · iOS beta' },
-      { n: 'Your app here', m: '★', c: '#0B1730', i: 'night-huddle-800' },
+      { n: 'Run with Aria', m: 'R', c: '#00BEF3', i: 'rwa', status: 'iOS and Android' },
+      { n: 'FitMG', m: 'FM', c: '#FF4D5E', i: 'fitmg', status: 'iOS and Android' },
+      { n: 'Your app here', m: '★', c: '#0B1730', i: 'yours' },
     ],
     yourApp: 'Your app here',
     today: 'TODAY',
@@ -456,17 +455,17 @@ const es: ShowcaseCopy = {
     ],
     slides: {
       readiness: {
-        alt: 'Una velocista saliendo de la curva en una pista iluminada.',
+        alt: 'Una atleta con el chándal de su equipo de pie en la pista, mostrando las medallas que lleva al cuello.',
         h: 'Preparación · hoy',
         st: 'Listo para entrenar',
         sleepH: 'Sueño',
         sleepBig: '7 H 40 MIN',
         sleepSub: 'Ánimo: bien · Piernas: algo cargadas',
       },
-      load: { alt: 'Un velocista explotando desde una salida en cuclillas.', h: 'Carga de entrenamiento · esta semana', days: ['L', 'M', 'M', 'J', 'V', 'S', 'D'], st: 'Esfuerzo × minutos' },
-      goal: { alt: 'Un vallista saltando una valla en la pista.', h: 'Meta', text: 'Correr 400 m en menos de 58 s' },
+      load: { alt: 'Una bota de fútbol sobre el balón al inicio de un ejercicio.', h: 'Carga de entrenamiento · esta semana', days: ['L', 'M', 'M', 'J', 'V', 'S', 'D'], st: 'Esfuerzo × minutos' },
+      goal: { alt: 'Una mano con magnesio agarrando una barra.', h: 'Meta', text: 'Correr 400 m en menos de 58 s' },
       checkin: {
-        alt: 'Un atleta en el vestuario después del entrenamiento, con el teléfono en la mano.',
+        alt: 'Un entrenador en la pista mirando el teléfono sobre una tablilla y un cronómetro.',
         who: 'Check-in de Valeria',
         when: 'Hoy, 6:42 am',
         h: 'Check-in',
@@ -480,7 +479,6 @@ const es: ShowcaseCopy = {
         alt: 'Primer plano de la muñeca de un atleta con un reloj deportivo sencillo.',
         apple: 'Apple Health',
         health: 'Health Connect',
-        soon: 'Próximamente: más sincronización con relojes y apps de fitness',
       },
     },
   },
@@ -632,10 +630,9 @@ const es: ShowcaseCopy = {
     link: 'Habla con nosotros sobre tu app',
     chips: ['Tu logo', 'Tus colores', 'Tu nombre'],
     brands: [
-      { n: 'Run with Aria', m: 'R', c: '#00BEF3', i: 'A1-athletes-sprinter-800', status: 'iOS y Android' },
-      { n: 'Aria 12', m: '12', c: '#34D399', i: 'hero3-soccer-academies-big-800', status: 'Próximamente' },
-      { n: 'FitMG', m: 'FM', c: '#FF4D5E', i: 'bd-jumper-flare-800', status: 'Android · iOS beta' },
-      { n: 'Tu app aquí', m: '★', c: '#0B1730', i: 'night-huddle-800' },
+      { n: 'Run with Aria', m: 'R', c: '#00BEF3', i: 'rwa', status: 'iOS y Android' },
+      { n: 'FitMG', m: 'FM', c: '#FF4D5E', i: 'fitmg', status: 'iOS y Android' },
+      { n: 'Tu app aquí', m: '★', c: '#0B1730', i: 'yours' },
     ],
     yourApp: 'Tu app aquí',
     today: 'HOY',

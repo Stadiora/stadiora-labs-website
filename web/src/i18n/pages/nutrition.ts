@@ -13,8 +13,6 @@ const en = {
     emphasis: 'fits the training',
     sub: 'Meal plans from you, a simple food diary for them, and macros you can both see.',
     secondary: 'See how it works',
-    photoAlt:
-      'A teenage athlete in a grey tee photographs her lunch plate of rice, beans, chicken, avocado and mango at a home kitchen counter.',
     meal: {
       label: 'Lunch',
       badge: 'Estimate',
@@ -91,8 +89,6 @@ const es: NutritionCopy = {
     emphasis: 'va con el entrenamiento',
     sub: 'Planes de comidas de tu parte, un diario de comidas sencillo para ellos y macros que ambos pueden ver.',
     secondary: 'Mira cómo funciona',
-    photoAlt:
-      'Una atleta adolescente con camiseta gris fotografía su plato de arroz, frijoles, pollo, aguacate y mango en la cocina de su casa.',
     meal: {
       label: 'Almuerzo',
       badge: 'Estimado',

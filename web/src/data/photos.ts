@@ -3,117 +3,58 @@ import generatedAlt from './photo-alt.json';
 export type PhotoLocale = 'en' | 'es';
 type Alt = Record<PhotoLocale, string>;
 
-/** Fallback alt text, used only for a slot missing from the asset MANIFEST. */
-const fallbackAlt: Record<string, Alt> = {
-  'h1-coaches-big': {
-    en: 'A woman coach giving cues to a sprinter at the start line of a track, stopwatch in hand',
-    es: 'Una entrenadora da indicaciones a una velocista en la línea de salida de una pista, con un cronómetro en la mano',
+/** The owner's event photos (scripts/real-photos.mjs). The text describes only what is in the frame. */
+const realAlt: Record<string, Alt> = {
+  'r01-masters-podium-men': {
+    en: 'Masters sprinters on a podium set out on grass, each holding a national flag',
+    es: 'Velocistas máster en un podio sobre el césped, cada uno con la bandera de su país',
   },
-  'h1-coaches-tile-sq': {
-    en: "A coach's hands holding a phone with a training calendar",
-    es: 'Las manos de un entrenador sostienen un teléfono con un calendario de entrenamiento',
+  'r02-masters-podium-trio': {
+    en: 'Masters athletes on a podium with medals around their necks and flags in hand',
+    es: 'Atletas máster en un podio, con medallas al cuello y banderas en la mano',
   },
-  'h1-coaches-tile-45': {
-    en: 'An athlete nodding while listening to her coach',
-    es: 'Una atleta asiente mientras escucha a su entrenador',
+  'r04-indoor-track-kneeling': {
+    en: 'An athlete kneels on a blue mat at an indoor track beside a water bottle',
+    es: 'Atleta de rodillas sobre una colchoneta azul en una pista cubierta, junto a una botella de agua',
   },
-  'h3-highschool-big': {
-    en: 'A high school track team laughing around their coach on the field',
-    es: 'Un equipo escolar de atletismo ríe alrededor de su entrenador en la pista',
+  'r05-flag-stadium': {
+    en: 'An athlete in a team jacket holds a Costa Rican flag open inside a stadium',
+    es: 'Atleta con chaqueta de equipo extiende una bandera de Costa Rica dentro de un estadio',
   },
-  'h3-highschool-tile-sq': {
-    en: 'A teenage sprinter in the starting blocks with chalked hands',
-    es: 'Una velocista adolescente en los tacos de salida, con las manos con tiza',
+  'r07-medals-on-track': {
+    en: 'An athlete in a blue team kit stands on a red track holding up medals',
+    es: 'Atleta con uniforme azul de pie sobre una pista roja, mostrando sus medallas',
   },
-  'h3-highschool-tile-45': {
-    en: 'A coach on the sideline checking his phone',
-    es: 'Un entrenador en la banda revisa su teléfono',
+  'r08-masters-lineup-aerial': {
+    en: 'Masters sprinters in national team vests line up across a track, seen from above',
+    es: 'Velocistas máster con camisetas de sus selecciones alineados en la pista, vistos desde arriba',
   },
-  'h2-academies-big': {
-    en: 'A youth soccer academy squad in a pre-match huddle',
-    es: 'Un equipo de una academia juvenil de fútbol en un círculo antes del partido',
+  'r09-masters-after-race-aerial': {
+    en: 'Masters sprinters catch their breath on the track after a race, seen from above',
+    es: 'Velocistas máster recuperan el aliento en la pista después de una carrera, vistos desde arriba',
   },
-  'h2-academies-tile-sq': {
-    en: 'A soccer ball at a boot on wet grass',
-    es: 'Un balón de fútbol junto a un botín sobre césped mojado',
+  'r10-group-track-curve-aerial': {
+    en: 'A group of athletes poses side by side on the curve of a track, seen from above',
+    es: 'Un grupo de atletas posa hombro con hombro en la curva de una pista, visto desde arriba',
   },
-  'h2-academies-tile-45': {
-    en: 'A soccer coach with a tactics board',
-    es: 'Un entrenador de fútbol con una pizarra táctica',
+  'r11-women-podium-flags': {
+    en: 'Women athletes on a podium hold up the flags of their countries',
+    es: 'Atletas en un podio sostienen en alto las banderas de sus países',
   },
-  'h4-track-big': {
-    en: 'Track and field athletes warming up with their coach on the infield',
-    es: 'Atletas de pista y campo calientan con su entrenador en el campo interior',
+  'r12-start-blocks': {
+    en: 'A sprinter settles into the starting blocks on an outdoor track',
+    es: 'Velocista se acomoda en los tacos de salida de una pista al aire libre',
   },
-  'h4-track-tile-sq': {
-    en: 'A hurdler clearing a hurdle in training',
-    es: 'Una vallista salta una valla durante el entrenamiento',
+  'r13-lineup-eight-men': {
+    en: 'Sprinters in national team kit stand in a row on a track',
+    es: 'Velocistas con el uniforme de sus selecciones posan en fila sobre una pista',
   },
-  'h4-track-tile-45': {
-    en: 'A jumper preparing for a run-up',
-    es: 'Una saltadora se prepara para la carrera de impulso',
+  'r16-sprint-finish': {
+    en: 'Sprinters lean toward the finish line in front of a full grandstand',
+    es: 'Velocistas se lanzan hacia la meta frente a una tribuna llena',
   },
-  'h5-gyms-big': {
-    en: 'A gym owner spotting a member during a squat',
-    es: 'Una dueña de gimnasio asiste a una clienta durante una sentadilla',
-  },
-  'h5-gyms-tile-sq': {
-    en: 'Chalk on a barbell knurling in close-up',
-    es: 'Tiza sobre el moleteado de una barra, en primer plano',
-  },
-  'h5-gyms-tile-45': {
-    en: 'A small group class lifting kettlebells',
-    es: 'Una clase en grupo pequeño levanta pesas rusas',
-  },
-  'h6-nutrition-big': {
-    en: 'A nutrition coach and an athlete preparing a meal at a kitchen counter',
-    es: 'Una coach de nutrición y un atleta preparan una comida en la encimera de una cocina',
-  },
-  'h6-nutrition-tile-sq': {
-    en: 'An overhead view of a plate being photographed with a phone',
-    es: 'Vista cenital de un plato mientras se fotografía con un teléfono',
-  },
-  'h6-nutrition-tile-45': {
-    en: "An athlete's hands packing a lunch box",
-    es: 'Las manos de un atleta preparan una lonchera',
-  },
-  'h7-universities-big': {
-    en: 'College athletes with a strength coach in a university weight room',
-    es: 'Atletas universitarios con un preparador físico en la sala de pesas de una universidad',
-  },
-  'h7-universities-tile-sq': {
-    en: 'A university athlete resting between sets',
-    es: 'Un atleta universitario descansa entre series',
-  },
-  'h7-universities-tile-45': {
-    en: 'A strength coach reviewing a plan on a tablet',
-    es: 'Un preparador físico revisa un plan en una tableta',
-  },
-  'p1-training': {
-    en: 'A woman middle-distance runner doing strides on a track at sunrise',
-    es: 'Una corredora de medio fondo haciendo progresiones en una pista al amanecer',
-  },
-  'p2-nutrition': {
-    en: 'An athlete logging a meal photo at a café table',
-    es: 'Una atleta registrando la foto de una comida en la mesa de un café',
-  },
-  'p3-readiness': {
-    en: 'An athlete lacing shoes on a bed at dawn',
-    es: 'Una atleta atándose los zapatos sentada en la cama al amanecer',
-  },
-  'p4-team-coaching': {
-    en: 'A soccer coach running a cone drill',
-    es: 'Un entrenador de fútbol dirigiendo un ejercicio con conos',
-  },
-  'e1-engage': {
-    en: 'A teenage soccer player sitting on the grass after training, checking her phone',
-    es: 'Una futbolista adolescente sentada en el césped después del entrenamiento, mirando su teléfono',
-  },
-  'm1-coach': { en: 'A coach timing a sprinter', es: 'Un entrenador cronometrando a un velocista' },
-  'm2-engage': { en: 'Teens gathered around a phone', es: 'Adolescentes reunidos alrededor de un teléfono' },
-  'm3-manage': { en: 'An athletic director with a tablet in a gym', es: 'Un director deportivo con una tableta en un gimnasio' },
-  'm4-scale': { en: 'A gym owner with a tablet in a strength room', es: 'Una dueña de gimnasio con una tableta en una sala de fuerza' },
 };
 
-/** Alt text per slot, EN and ES. `photo-alt.json` comes from the asset lane's MANIFEST.md. */
-export const photoAlt: Record<string, Alt> = { ...fallbackAlt, ...(generatedAlt as Record<string, Alt>) };
+/** Alt text per slot, EN and ES. `photo-alt.json` holds the two kept detail shots (ball and boot, barbell grip); the
+ *  AI-made photos and their alt text were removed (web/IMAGE-SLOTS.md). */
+export const photoAlt: Record<string, Alt> = { ...(generatedAlt as Record<string, Alt>), ...realAlt };

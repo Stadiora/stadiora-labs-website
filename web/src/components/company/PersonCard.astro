@@ -21,13 +21,29 @@ const initials = person.name
   .map((word) => word[0])
   .join('')
   .toUpperCase();
+// No photo: a monogram on the night ground with the logo's orbit drawn through it. The orbit's tilt and colour come
+// from the name, so neighbouring cards differ without anyone picking colours by hand.
+const seed = [...person.name].reduce((n, ch) => (n * 31 + ch.charCodeAt(0)) % 997, 7);
+const orbit = `--tilt:${-40 + (seed % 5) * 16}deg;--tone:${seed % 2 ? '#00BEF3' : '#8B5CF6'}`;
 ---
 
 <details class="person" data-person>
   <summary class="person__summary">
-    <span class="person__avatar" aria-hidden="true">
-      {portrait ? <Image src={portrait} alt="" width={128} height={128} densities={[1, 2]} loading="lazy" /> : <span>{initials}</span>}
-    </span>
+    {
+      portrait ? (
+        <span class="person__avatar" aria-hidden="true">
+          <Image src={portrait} alt="" width={128} height={128} densities={[1, 2]} loading="lazy" />
+        </span>
+      ) : (
+        <span class="person__avatar person__avatar--mono" style={orbit} aria-hidden="true">
+          <svg viewBox="0 0 56 56" class="person__orbit">
+            <ellipse cx="28" cy="28" rx="25" ry="10" />
+            <circle cx="49" cy="22" r="2.6" />
+          </svg>
+          <span class="person__initials">{initials}</span>
+        </span>
+      )
+    }
     <span class="person__id">
       <span class="person__name">{person.name}</span>
       <span class="person__role">{person.role}</span>
@@ -101,6 +117,38 @@ const initials = person.name
     box-shadow:
       0 0 0 2px var(--bg),
       0 0 0 4px var(--cyan);
+  }
+  .person__avatar--mono {
+    position: relative;
+    background: radial-gradient(120% 120% at 30% 20%, #1c2d58 0%, #0a1430 72%);
+    color: #fff;
+    box-shadow:
+      0 0 0 2px var(--bg),
+      0 0 0 4px var(--tone);
+  }
+  .person__orbit {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transform: rotate(var(--tilt));
+    fill: none;
+    stroke: var(--tone);
+    stroke-width: 1.4;
+    opacity: 0.7;
+  }
+  .person__orbit circle {
+    fill: var(--tone);
+    stroke: none;
+  }
+  .person__initials {
+    position: relative;
+    font-family: var(--f-display);
+    font-size: 24px;
+    font-weight: 900;
+    font-stretch: 62%;
+    letter-spacing: 0.04em;
+    line-height: 1;
   }
   .person__avatar :global(img) {
     width: 100%;

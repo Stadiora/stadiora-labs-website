@@ -10,7 +10,16 @@ import { TEXT_FREE_MEDIA } from './home-verify.mjs';
 // verifyHomeMedia fails a clip that is not listed or whose content changed. This guard adds what that cannot see: which
 // clips a coach page actually loads, and that each slot plays the right one.
 
-const heroClip = (slug) => `coach-${slug.replace('-', '')}`; // power-lab renders as coach-powerlab
+/** The clip each page's hero plays, or null where the hero shows a still (a real product capture or a kept photo) because
+ *  its clip was removed. Mirrors coachSlots in src/data/media-slots.ts. */
+export const HERO_CLIP = {
+  programs: null,
+  nutrition: 'coach-nutrition',
+  readiness: null,
+  'power-lab': null,
+};
+/** Where a hero still may come from: real product captures, and the kept photos in public/home/img. */
+const HERO_STILL = /^\/(?:product|home\/img)\/[\w-]+\.(?:webp|avif)$/;
 
 // Every other clip a page plays, one entry per <video> (the AI program stage and the accordion backdrops).
 const stageClips = {
@@ -83,9 +92,12 @@ export function verifyCoachMedia({ html, file, slug, dist, fail }) {
 
   // 3. The expected clip in each slot: this page's own hero, the shared stage clips, the closing night-stadium.
   const of = (kind) => videos.filter((v) => v.kind === kind);
-  const want = heroClip(slug);
+  const want = HERO_CLIP[slug];
   const hero = of('hero');
-  if (hero.length !== 1) fail(`${file}: needs exactly one hero video (found ${hero.length})`);
+  if (!want) {
+    if (hero.length) fail(`${file}: the hero shows a still (HERO_CLIP is null), but it has ${hero.length} video(s)`);
+    verifyHeroStill({ html, file, dist, fail });
+  } else if (hero.length !== 1) fail(`${file}: needs exactly one hero video (found ${hero.length})`);
   else if (hero[0].clip !== want) fail(`${file}: the hero must play ${want} in WebM, MP4 and poster (found ${hero[0].clip ?? 'a mix of clips'})`);
   const final = of('final');
   if (final.length !== 1) fail(`${file}: needs exactly one closing video (found ${final.length})`);
@@ -94,4 +106,17 @@ export function verifyCoachMedia({ html, file, slug, dist, fail }) {
   const expected = [...stageClips[slug]].sort();
   if (stages.join() !== expected.join()) fail(`${file}: stage videos are [${stages.join(', ')}], expected [${expected.join(', ')}]`);
   if (of('none').length) fail(`${file}: a video sits outside every section`);
+}
+
+/** A still hero: one <picture class="still"> in the hero frame, every file it names shipped and from HERO_STILL. */
+function verifyHeroStill({ html, file, dist, fail }) {
+  const frame = html.match(/<div\b[^>]*\bdata-cf-stage="hero"[^>]*>([\s\S]*?)<div class="cf-overlay"/)?.[1] ?? '';
+  const pictures = frame.match(/<picture\b[^>]*\bclass="[^"]*\bstill\b/g) ?? [];
+  if (pictures.length !== 1) return fail(`${file}: the hero frame needs exactly one still <picture class="still"> (found ${pictures.length})`);
+  const urls = [...frame.matchAll(/\b(?:src|srcset)="([^"]+)"/g)].map((m) => m[1]);
+  if (!urls.length) fail(`${file}: the hero still names no file`);
+  for (const url of urls) {
+    if (!HERO_STILL.test(url)) fail(`${file}: the hero still ${url} is not a product capture or a kept photo (/product/ or /home/img/)`);
+    else if (!existsSync(join(dist, url))) fail(`${file}: the hero still ${url} is not in dist`);
+  }
 }

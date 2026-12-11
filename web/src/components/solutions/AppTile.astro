@@ -2,7 +2,6 @@
 import Photo from '../ui/Photo.astro';
 import Phone from '../ui/Phone.astro';
 import Icon from '../ui/Icon.astro';
-import { altFor } from '../../i18n/pages/common';
 import { site } from '../../data/site';
 import { athleteBrands } from './athlete-brands';
 import type { AthletesCopy } from '../../i18n/pages/athletes';
@@ -20,25 +19,23 @@ const brand = athleteBrands[app.id];
 
 const icons: Record<string, string> = {
   run: '/apps/run-with-aria.webp',
-  aria12: '/apps/aria-12.webp',
   fitmg: '/apps/fitmg.webp',
 };
-const stores: Record<string, { ios?: string; android?: string; beta?: string }> = {
+const stores: Record<string, { ios?: string; android?: string }> = {
   run: { ios: site.stores.runIos, android: site.stores.runAndroid },
-  fitmg: { android: site.stores.fitmgAndroid, beta: site.stores.fitmgIosBeta },
+  fitmg: { ios: site.stores.fitmgIos, android: site.stores.fitmgAndroid },
 };
 const links = stores[app.id] ?? {};
 // Each app has its own tint for the session icon on the screen.
 const tint: Record<string, string> = {
   run: 'var(--cyan-tint)',
-  aria12: 'rgb(52 211 153 / 0.22)',
   fitmg: 'rgb(245 158 11 / 0.22)',
 };
 ---
 
 <article class:list={['app', 'rv', `app--${app.id}`]} style={`--bc:${brand.c};--i:${index}`}>
   <div class="app__photo" data-clip-window="y">
-    <Photo slot={app.slot} ratio="3/4" sizes="(max-width: 720px) 92vw, (max-width: 1100px) 46vw, 310px" alt={altFor(app.slot, locale)} />
+    <Photo slot={app.slot} ratio="3/4" sizes="(max-width: 720px) 92vw, (max-width: 1100px) 46vw, 310px" locale={locale} />
     <Phone class="app__phone">
       <div class="ap">
         <div class="ap__head">
@@ -88,12 +85,6 @@ const tint: Record<string, string> = {
           {links.android && (
             <a class="app__badge" href={links.android} rel="noopener" aria-label={`${app.name}: ${copy.badge.android}`}>
               <img src={copy.badgeFiles.android} alt={copy.badge.android} width="135" height="40" loading="lazy" decoding="async" />
-            </a>
-          )}
-          {links.beta && (
-            <a class="link link-arrow app__beta" href={links.beta} rel="noopener">
-              {copy.beta}
-              <Icon name="arrow-right" />
             </a>
           )}
         </div>
@@ -231,9 +222,6 @@ const tint: Record<string, string> = {
     display: block;
     height: 40px;
     width: auto;
-  }
-  .app__beta {
-    padding-inline: 4px;
   }
 
   /* The screen inside the phone: sized in em from --phone-w. */

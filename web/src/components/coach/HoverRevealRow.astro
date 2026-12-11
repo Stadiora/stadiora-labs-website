@@ -5,7 +5,8 @@ import type { Locale } from '../../i18n';
 
 interface Card {
   slot: string;
-  alt: string;
+  /** Defaults to the photo's own alt text in src/data/photos.ts. */
+  alt?: string;
   label: string;
   /** Read aloud instead of the phone, which is decorative. */
   description: string;

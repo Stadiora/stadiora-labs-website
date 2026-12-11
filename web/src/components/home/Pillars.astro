@@ -5,6 +5,8 @@ import type { Locale } from '../../i18n';
 import { hrefFor } from '../../data/nav';
 import { homePillars } from '../../i18n/pages/home-pillars';
 import PillarScenes from './PillarScenes.astro';
+import Still from '../ui/Still.astro';
+import { homeSlots } from '../../data/media-slots';
 
 interface Props {
   locale: Locale;
@@ -81,14 +83,21 @@ const pillars = [
       </div>
       <div class="pil-media rv" style="--pc:#00BEF3" aria-hidden="true">
         {
-          pillars.map((p, k) => (
-            <div class={`pil-clip${k === 0 ? ' on' : ''}`} data-panel>
-              <video muted playsinline loop preload="none" data-clip data-poster={`/home/media/pillar-${p.key}.webp`} tabindex="-1">
-                <source src={`/home/media/pillar-${p.key}.webm`} type="video/webm" />
-                <source src={`/home/media/pillar-${p.key}.mp4`} type="video/mp4" />
-              </video>
-            </div>
-          ))
+          pillars.map((p, k) => {
+            const slot = homeSlots.pillars[p.key];
+            return (
+              <div class={`pil-clip${k === 0 ? ' on' : ''}`} data-panel>
+                {slot.clip ? (
+                  <video muted playsinline loop preload="none" data-clip data-poster={`/home/media/${slot.clip}.webp`} tabindex="-1">
+                    <source src={`/home/media/${slot.clip}.webm`} type="video/webm" />
+                    <source src={`/home/media/${slot.clip}.mp4`} type="video/mp4" />
+                  </video>
+                ) : (
+                  <Still still={slot.still} />
+                )}
+              </div>
+            );
+          })
         }
         <div class="stage-fit" data-fit="1280">
           <div class="stage pm-stage">

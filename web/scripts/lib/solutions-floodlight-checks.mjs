@@ -4,7 +4,7 @@
 //   - the hero, the stage and the final are on the dark stage with the display face, in both locales;
 //   - nothing that moves keeps moving under reduced motion, and the hero swap line keeps running under the pointer and after a click;
 //   - solutions-motion-checks.mjs measures the rendered movement of every autoplayer unit under the pointer and a click (keeps moving), keyboard focus, offscreen and a hidden tab (stops);
-//   - the About "A" window, the clubs feed, the athletes morph and the coaches clip move, and rest on their still frame;
+//   - the About "A" window, the clubs feed and the athletes morph move, and rest on their still frame; the coaches hero is the owner's photo;
 //   - the contact topic thumb glides, the submit burst is decoration;
 //   - no text is cut off by a clipping ancestor.
 import { clipProbe } from './clip-probe.mjs';
@@ -150,28 +150,19 @@ export async function solutionsFloodlightChecks({ open, settle: settleRaw, check
     await mo.context().close();
   }
 
-  // ---------------------------------------------------------- coaches clip plays with motion, rests as a poster under reduced motion
-  {
-    const rm = await open({ width: 1440, height: 900, reduced: true }, '/solutions/coaches/');
-    await settle(rm);
-    await sleep(800);
-    const rmClip = await rm.evaluate(() => {
-      const v = document.querySelector('.sx-clip video[data-clip]');
-      return v ? { paused: v.paused, t: v.currentTime, poster: Boolean(v.poster || v.dataset.poster) } : null;
+  // ---------------------------------------------------------- coaches hero: the owner's photo, loaded, and no clip in the slot
+  // (it was an AI-made clip of a coach until Dec 2026; the slot is a still from src/data/media-slots.ts now)
+  for (const locale of ['en', 'es']) {
+    const page = await open({ width: 1440, height: 900 }, localized(locale, '/solutions/coaches/'));
+    await settle(page);
+    const hero = await page.evaluate(() => {
+      const frame = document.querySelector('.sx-clip');
+      const img = frame?.querySelector('picture.still img');
+      const r = img?.getBoundingClientRect();
+      return frame ? { video: Boolean(frame.querySelector('video')), src: img?.currentSrc ?? null, natural: img?.naturalWidth ?? 0, w: Math.round(r?.width ?? 0), h: Math.round(r?.height ?? 0) } : null;
     });
-    check('solutions-floodlight', 'coaches: the hero clip does not play under reduced motion and has a poster', Boolean(rmClip) && rmClip.paused && rmClip.t === 0 && rmClip.poster, JSON.stringify(rmClip));
-    await rm.context().close();
-
-    const mo = await open({ width: 1440, height: 900 }, '/solutions/coaches/');
-    await settle(mo);
-    await park(mo);
-    await mo.waitForFunction(() => document.querySelector('.sx-clip video[data-clip]')?.currentTime > 0.3, null, { timeout: 8000 }).catch(() => {});
-    const moClip = await mo.evaluate(() => {
-      const v = document.querySelector('.sx-clip video[data-clip]');
-      return v ? { paused: v.paused, t: v.currentTime } : null;
-    });
-    check('solutions-floodlight', 'coaches: the hero clip plays when visible and motion is allowed', Boolean(moClip) && !moClip.paused && moClip.t > 0.3, JSON.stringify(moClip));
-    await mo.context().close();
+    check('solutions-floodlight', `coaches ${locale}: the hero is the owner's photo, loaded and in view, with no clip`, Boolean(hero) && !hero.video && /\/photos\/r\d\d-/.test(hero.src ?? '') && hero.natural > 0 && hero.w > 200 && hero.h > 200, JSON.stringify(hero));
+    await page.context().close();
   }
 
   // ---------------------------------------------------------- clubs team feed

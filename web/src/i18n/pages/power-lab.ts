@@ -14,8 +14,6 @@ const en = {
     emphasis: 'the phone you already have',
     sub: 'Film in slow motion, mark take-off and landing, and see the numbers.',
     secondary: 'How it works',
-    photoAlt:
-      'A teen soccer player at the peak of a countermovement jump in a school gym while a teammate kneels and films it with a phone.',
   },
   flow: {
     id: 'how',
@@ -80,8 +78,6 @@ const es: PowerLabCopy = {
     emphasis: 'el teléfono que ya tienes',
     sub: 'Graba en cámara lenta, marca el despegue y el aterrizaje, y mira los números.',
     secondary: 'Cómo funciona',
-    photoAlt:
-      'Una futbolista adolescente en el punto más alto de un salto con contramovimiento en un gimnasio escolar mientras una compañera, arrodillada, lo graba con un teléfono.',
   },
   flow: {
     id: 'how',

@@ -15,6 +15,7 @@ import { verifyNoDemoWording } from './lib/no-demo-wording.mjs';
 import { verifySolutions } from './lib/verify-solutions.mjs';
 import { verifySolutionsFloodlight } from './lib/solutions-floodlight-verify.mjs';
 import { verifyHomeClaims, verifyHomeMedia, verifyHomeSelectors, verifyHomeVideos } from './lib/home-verify.mjs';
+import { verifyRemovedMedia } from './lib/removed-media.mjs';
 
 // DIST_DIR points the run at another build (a mutation copy), so the real dist/ stays untouched.
 const dist = process.env.DIST_DIR ? `${resolve(process.env.DIST_DIR)}/` : fileURLToPath(new URL('../dist/', import.meta.url));
@@ -108,6 +109,7 @@ verifyCoachPages({ dist, fail });
 verifyCutover({ dist, fail });
 verifyLegalVerbatim({ dist, fail });
 verifyNoDemoWording({ dist, fail });
+verifyRemovedMedia({ dist, fail });
 
 // Budgets from DESIGN.md section 7: hero photos 180 KB, videos 1.5 MB, per delivered file.
 const assets = join(dist, '_astro');

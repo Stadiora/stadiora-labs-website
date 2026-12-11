@@ -26,7 +26,7 @@ export const site = {
     runIos: 'https://apps.apple.com/app/id6760048203',
     runAndroid: 'https://play.google.com/store/apps/details?id=com.runwitharia.mobile',
     fitmgAndroid: 'https://play.google.com/store/apps/details?id=com.fitmg.stadiora',
-    fitmgIosBeta: 'https://testflight.apple.com/join/eDc3hw5D',
+    fitmgIos: 'https://apps.apple.com/us/app/fitmg/id6807440335',
   },
 } as const;
 

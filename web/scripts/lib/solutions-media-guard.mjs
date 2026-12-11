@@ -10,15 +10,16 @@ import { TEXT_FREE_MEDIA } from './home-verify.mjs';
 // Clips that carry no words. A clip is added here only after someone has watched it end to end; the pillar-* clips have
 // their titles baked into the picture, so a page that uses one cannot translate it. Clips under /home/media must also be
 // on the home's hashed list (TEXT_FREE_MEDIA), which verifyHomeMedia checks byte for byte.
-export const TEXT_FREE_CLIPS = new Set(['night-stadium', 'ai-bg', 'engage-bg', 'tile-chalk', 'tile-hurdler', 'reel', 'sx-coaches']);
+export const TEXT_FREE_CLIPS = new Set(['night-stadium', 'ai-bg']);
 
 // The clip each kind of slot plays on each page, one entry per <video> in that slot. Slots: the hero section, a stage
-// section beyond it, and the final CTA band.
+// section beyond it, and the final CTA band. The coaches hero and the clubs squad feed show one of the owner's photos
+// (solutionSlots in src/data/media-slots.ts) where an AI-made clip used to play.
 const NIGHT = ['night-stadium'];
 export const SLOT_CLIPS = {
   '/solutions/schools/': { hero: [], stage: [], final: NIGHT },
-  '/solutions/coaches/': { hero: ['sx-coaches'], stage: [], final: NIGHT },
-  '/solutions/teams-and-clubs/': { hero: [], stage: ['engage-bg'], final: NIGHT },
+  '/solutions/coaches/': { hero: [], stage: [], final: NIGHT },
+  '/solutions/teams-and-clubs/': { hero: [], stage: [], final: NIGHT },
   '/solutions/athletes/': { hero: [], stage: [], final: NIGHT },
   '/resources/case-studies/': { hero: [], stage: [], final: NIGHT },
   '/about/': { hero: [], stage: [], final: NIGHT },

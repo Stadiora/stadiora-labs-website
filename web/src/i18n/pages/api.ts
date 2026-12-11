@@ -66,7 +66,7 @@ export const en = {
   caps: {
     eyebrow: 'What the API will do',
     h2: ['Six capabilities.', 'One intelligence layer.'],
-    lead: 'Every capability is planned on the same sport-science-validated method behind Aria, Aria for Coaches and Aria 12. None of it is callable by outside developers yet.',
+    lead: 'Every capability is planned on the same sport-science-validated method behind Aria and Aria for Coaches. None of it is callable by outside developers yet.',
     planned: 'Planned',
     note: 'Every capability is planned',
     tiers: ['Full', 'Modified', 'Recovery', 'Unavailable'],
@@ -304,7 +304,7 @@ export const es: ApiCopy = {
   caps: {
     eyebrow: 'Lo que hará la API',
     h2: ['Seis capacidades.', 'Una capa de inteligencia.'],
-    lead: 'Cada capacidad está planificada sobre el mismo método validado por ciencia deportiva que usan Aria, Aria for Coaches y Aria 12. Nada de esto se puede llamar desde fuera todavía.',
+    lead: 'Cada capacidad está planificada sobre el mismo método validado por ciencia deportiva que usan Aria y Aria for Coaches. Nada de esto se puede llamar desde fuera todavía.',
     planned: 'Planificado',
     note: 'Todas las capacidades son planificadas',
     tiers: ['Completo', 'Modificado', 'Recuperación', 'No disponible'],

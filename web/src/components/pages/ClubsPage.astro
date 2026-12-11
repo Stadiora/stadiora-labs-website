@@ -48,11 +48,6 @@ const fx = solutionsFx[locale];
             <li class="pcard rv" style={`--i:${i}`}>
               <h3 class="pcard__title">{col.title}</h3>
               <p class="focus__text">{col.text}</p>
-              {col.soon && (
-                <p class="focus__soon">
-                  <strong>{col.soon.name}</strong> · <span class="focus__tag">{col.soon.tag}</span> <span class="focus__soon-note">({col.soon.text})</span>
-                </p>
-              )}
             </li>
           ))
         }
@@ -82,22 +77,6 @@ const fx = solutionsFx[locale];
     color: var(--ink-2);
     font-size: 17px;
     line-height: 26px;
-  }
-  .focus__soon {
-    margin-top: 14px;
-    font-size: 16px;
-    line-height: 24px;
-  }
-  .focus__tag {
-    padding: 2px 10px;
-    border-radius: 999px;
-    background: var(--cyan-tint);
-    color: var(--cyan-ink);
-    font-size: 14px;
-    font-weight: 600;
-  }
-  .focus__soon-note {
-    color: var(--ink-2);
   }
   @media (max-width: 1100px) {
     .focus__cols {

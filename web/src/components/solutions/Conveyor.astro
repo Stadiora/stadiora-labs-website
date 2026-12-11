@@ -2,18 +2,17 @@
 // The photo conveyor (M4). `mini` is the schools one: two side lanes that loop and a centre lane that steps one block
 // per swapped word (scripts/solutions/swap.ts moves it). `grid` is the clubs one: three lanes that only loop.
 // Every photo is decorative (alt=""); no words are baked into any of them.
-import type { ConveyorTile } from './conveyors';
+import type { ConveyorBlock, ConveyorTile } from './conveyors';
 
 interface Props {
   variant: 'mini' | 'grid';
   laneA: ConveyorTile[];
   laneB: ConveyorTile[];
   laneC?: ConveyorTile[];
-  /** mini: one photo set slug per swap word. */
-  blocks?: string[];
+  /** mini: one photo block per swap word. */
+  blocks?: ConveyorBlock[];
 }
 const { variant, laneA, laneB, laneC, blocks = [] } = Astro.props;
-const IMG = '/home/img/';
 const copies = [0, 1, 2];
 // Centre lane: [clone of the last block] + one block per word + [clones of the first two], so the step after the last word keeps going down.
 const mid = blocks.length ? [blocks.length - 1, ...blocks.map((_, i) => i), 0, 1] : [];
@@ -45,14 +44,14 @@ const lanes =
           {mid.map((j, bi) => (
             <>
               <div class:list={['sx-tile', 'sm', 'sq', { on: bi === ACTIVE }]}>
-                <img src={`${IMG}${blocks[j]}-tile-1x1-480.webp`} alt="" width="480" height="480" loading={bi === ACTIVE ? 'eager' : 'lazy'} decoding="async" />
+                <img src={blocks[j].sm.src} alt="" width={blocks[j].sm.w} height={blocks[j].sm.h} loading={bi === ACTIVE ? 'eager' : 'lazy'} decoding="async" />
               </div>
               <div class:list={['sx-tile', 'big', { on: bi === ACTIVE }]} data-big>
                 <img
-                  src={`${IMG}${blocks[j]}-big-560.webp`}
+                  src={blocks[j].big.src}
                   alt=""
-                  width="560"
-                  height="700"
+                  width={blocks[j].big.w}
+                  height={blocks[j].big.h}
                   loading={bi === ACTIVE || bi === ACTIVE + 1 ? 'eager' : 'lazy'}
                   fetchpriority={bi === ACTIVE ? 'high' : undefined}
                   decoding="async"
@@ -60,7 +59,7 @@ const lanes =
                 <i class="sx-sweep"></i>
               </div>
               <div class:list={['sx-tile', 'sm', 'p45', { on: bi === ACTIVE }]}>
-                <img src={`${IMG}${blocks[j]}-tile-4x5-480.webp`} alt="" width="480" height="600" loading={bi === ACTIVE ? 'eager' : 'lazy'} decoding="async" />
+                <img src={blocks[j].p45.src} alt="" width={blocks[j].p45.w} height={blocks[j].p45.h} loading={bi === ACTIVE ? 'eager' : 'lazy'} decoding="async" />
               </div>
             </>
           ))}

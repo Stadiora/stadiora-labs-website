@@ -13,10 +13,11 @@ import { TEXT_FREE_MEDIA } from './home-verify.mjs';
 // verifyHomeMedia fails a clip that is not listed or whose content changed. This guard adds what that cannot see: which clips an
 // engage page actually loads, and that each slot plays the right one.
 
-/** The clip each page's hero plays (null: the hero has no video). Every page closes with FINAL_CLIP. */
+/** The clip each page's hero plays (null: the hero has no video). Every page closes with FINAL_CLIP. The messaging and
+ *  guardian heroes show one of the owner's photos instead (engageSlots in src/data/media-slots.ts). */
 export const HERO_CLIP = {
-  messaging: 'engage-bg',
-  'guardian-portal': 'tile-hurdler',
+  messaging: null,
+  'guardian-portal': null,
   teams: 'night-stadium',
   'custom-branded-apps': null,
   integrations: null,

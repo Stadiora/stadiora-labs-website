@@ -1,12 +1,15 @@
-// Build guards for the API and legal pages: the URL contract (flat files, one sitemap entry, language switch pair) and the API
+// Build guards for the API and legal pages: the URL contract (flat files, legal pages in the sitemap once, the API pages
+// noindex and out of it, language switch pair) and the API
 // honesty rules (not available yet, early access by email only, no fake signup, never "replaces coaches").
 // Runs from verify-dist.mjs. Failure messages start with a stable assertion id, which the mutation battery reports.
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
-import { scanTags } from './html-scan.mjs';
+import { isNoindex, scanTags } from './html-scan.mjs';
 
 const origin = 'https://stadioralabs.com';
 const FLAT = ['api.html', 'api-es.html', 'privacy.html', 'terms.html'];
+// The API reference stays reachable but out of search results until outside developers can call it.
+const NOINDEX = ['api.html', 'api-es.html'];
 const MAIL = 'mailto:api@stadioralabs.com?subject=Aria%20Intelligence%20API%20early%20access';
 
 // The two lines the design removed because they over-claimed, and the wording that implies Aria replaces coaches.
@@ -36,7 +39,8 @@ export function verifyApiPages({ dist, fail }) {
   const urls = sitemaps.flatMap((f) => [...readFileSync(join(dist, f), 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]));
   for (const f of FLAT) {
     const n = urls.filter((u) => u === `${origin}/${f}`).length;
-    if (n !== 1) fail(`urls.sitemap-once: ${origin}/${f} is listed ${n} times in the sitemap, expected exactly once`);
+    const want = NOINDEX.includes(f) ? 0 : 1;
+    if (n !== want) fail(`urls.sitemap-once: ${origin}/${f} is listed ${n} times in the sitemap, expected ${want ? 'exactly once' : 'none (noindex)'}`);
   }
   if (urls.some((u) => /\.html\/$/.test(u))) fail('urls.sitemap-once: the sitemap lists a trailing-slash .html URL');
 
@@ -49,6 +53,7 @@ export function verifyApiPages({ dist, fail }) {
   if (hrefOf(es, 'en') !== '/api.html') fail(`urls.lang-switch: /api-es.html switches to ${hrefOf(es, 'en') ?? 'nothing'}, expected /api.html`);
   const alt = (html, lang) => scanTags(html).find((t) => t.name === 'link' && t.attrs.rel === 'alternate' && t.attrs.hreflang === lang)?.attrs.href;
   for (const [name, html] of [['api.html', en], ['api-es.html', es]]) {
+    if (html && !isNoindex(html)) fail(`urls.api-noindex: ${name} has no active robots noindex tag; the API reference stays out of search results`);
     if (alt(html, 'en') !== `${origin}/api.html` || alt(html, 'es') !== `${origin}/api-es.html`) fail(`urls.hreflang: ${name} needs hreflang en -> /api.html and es -> /api-es.html`);
   }
 

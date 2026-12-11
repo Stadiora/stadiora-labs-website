@@ -26,7 +26,7 @@ const en: HomeProofCopy = {
   role: 'M45 national champion',
   chip: 'Stadiora advisor',
   initials: 'MS',
-  photoAlt: 'Stand-in photo: a masters sprinter seen from behind, walking down the track after a race.',
+  photoAlt: 'A masters sprinter seen from behind, walking down the track after a race.',
   story: {
     title: 'Coaching on Aria?',
     text: 'Tell us how it’s going. Your story could be the next one here.',
@@ -44,7 +44,7 @@ const es: HomeProofCopy = {
   role: 'Campeón nacional M45',
   chip: 'Asesor de Stadiora',
   initials: 'MS',
-  photoAlt: 'Foto de referencia: un velocista máster visto de espaldas, caminando por la pista después de una carrera.',
+  photoAlt: 'Un velocista máster visto de espaldas, caminando por la pista después de una carrera.',
   story: {
     title: 'Tu historia con Aria',
     text: 'Cuéntanos cómo te va. Tu historia podría ser la próxima que aparezca aquí.',

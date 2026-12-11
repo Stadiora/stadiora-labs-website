@@ -1,0 +1,30 @@
+---
+// A still from src/data/media-slots.ts: AVIF first when the slot has one, WebP otherwise. A still cut from one of the
+// owner's photos takes that photo's alt text unless the caller passes `alt` (pass `alt=""` for pure decoration).
+import type { Still } from '../../data/media-slots';
+import { photoAlt } from '../../data/photos';
+import { getLocale } from '../../i18n';
+
+interface Props {
+  still: Still;
+  alt?: string;
+  eager?: boolean;
+  priority?: 'high' | 'auto';
+  class?: string;
+}
+const { still, alt, eager = false, priority = 'auto', class: cls } = Astro.props;
+const text = alt ?? (still.photo ? photoAlt[still.photo]?.[getLocale(Astro.currentLocale)] : undefined) ?? '';
+---
+
+<picture class:list={['still', cls]}>
+  {still.avif && <source srcset={still.avif} type="image/avif" />}
+  <img
+    src={still.src}
+    alt={text}
+    width={still.w}
+    height={still.h}
+    loading={eager ? 'eager' : 'lazy'}
+    fetchpriority={eager ? priority : undefined}
+    decoding="async"
+  />
+</picture>

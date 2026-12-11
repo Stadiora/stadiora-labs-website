@@ -103,13 +103,9 @@ export function verifyEngagePages({ dist, fail, pending = new Map() }) {
       if (re.test(copy)) fail(`${page.file}: contains an unsupported claim (${what})`);
     }
     if (competitors.test(html)) fail(`${page.file}: contains a competitor name`);
-    // Garmin, Strava and Polar are named once, as plain text with no logo and no date, and only on Integrations.
-    if (integrationBrands.test(copy) && page.slug !== 'integrations') fail(`${page.file}: names Garmin, Strava or Polar outside Integrations`);
+    // Garmin, Strava and Polar are not connected, so no platform page names them (the old "Coming" line promised them).
+    if (integrationBrands.test(copy)) fail(`${page.file}: names Garmin, Strava or Polar, which Aria does not connect to`);
     if (page.slug === 'integrations') {
-      const coming = copy.match(/(coming|pr[oó]ximamente)[:\s][^.]{0,70}(garmin|strava|polar)[^.]{0,40}/i)?.[0] ?? '';
-      if (!coming) fail(`${page.file}: the "Coming" line for Garmin, Strava and Polar is missing`);
-      if (/20\d\d|Q[1-4]|\bsoon\b|pronto|\bweeks?\b|\bmonths?\b/i.test(coming)) fail(`${page.file}: dates or promises a launch for Garmin, Strava or Polar`);
-      if (/<img[^>]*(garmin|strava|polar)/i.test(html)) fail(`${page.file}: shows a Garmin, Strava or Polar logo`);
       for (const needle of ['Apple Health', 'Health Connect']) if (!copy.includes(needle)) fail(`${page.file}: does not name ${needle}`);
     }
     // Prices come from src/data/prices.ts (the one table /pricing also reads) and are checked against the hand-typed

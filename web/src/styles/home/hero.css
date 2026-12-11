@@ -1,4 +1,4 @@
-/* Hero (round-4 Floodlight): word swap synced with the photo conveyor, live cards, customer marquee.
+/* Hero (round-4 Floodlight): word swap, the product shot between two lanes of detail shots, live cards, customer marquee.
    Ported from proto home.css. Everything is scoped under .hero and prefixed hero-; the page-level
    tokens, .mesh, .orbits, .marquee, .pop, .glass, .dring and .dot-live come from floodlight.css. */
 
@@ -144,7 +144,7 @@
   color: #93a0b6;
 }
 
-/* conveyor: the side lanes loop slowly, the centre lane steps one block per word */
+/* the side lanes of detail shots loop slowly behind the product shot in the centre */
 .hero-cv {
   position: absolute;
   z-index: 2;
@@ -153,7 +153,7 @@
   right: -1vw;
   width: min(40vw, 640px);
   display: grid;
-  grid-template-columns: 0.6fr 1fr 0.6fr;
+  grid-template-columns: 0.5fr 1.5fr 0.5fr;
   gap: 14px;
   -webkit-mask: linear-gradient(180deg, transparent 0, #000 13%, #000 78%, transparent 96%);
   mask: linear-gradient(180deg, transparent 0, #000 13%, #000 78%, transparent 96%);
@@ -177,6 +177,7 @@
 }
 .hero-run > .hero-tile {
   margin-bottom: 14px;
+  filter: saturate(0.8) brightness(0.72);
 }
 @keyframes heroLane {
   to {
@@ -235,66 +236,52 @@
     padding: 5px 6px;
   }
 }
-.hero-mid {
+.hero-prod {
+  position: relative;
   container-type: size;
+  z-index: 1;
 }
-.hero-col {
-  /* the no-JS position of block 1: lane half-height minus (two blocks of tiles up to the middle of the big tile) */
-  --y: calc(50cqh - 4.02cqw - 56px);
+/* the product in the centre: the coaches' web dashboard, framed as a browser window, with the athlete app in front */
+.hero-shot {
   position: absolute;
-  left: 0;
-  right: 0;
-  top: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 14px;
-  transform: translateY(var(--y));
-  will-change: transform;
+  margin: 0;
 }
-.hero-col.anim {
-  transition: transform 1150ms var(--e-slam);
-}
-.hero-col .hero-tile {
-  transition:
-    filter 800ms,
-    opacity 800ms;
-  filter: saturate(0.7) brightness(0.62);
-}
-.hero-col .hero-tile.sm {
-  width: 66%;
-}
-.hero-col .hero-tile.big {
+.hero-shot img {
+  display: block;
   width: 100%;
-  aspect-ratio: 4 / 5;
-  border-radius: 22px;
+  height: auto;
 }
-.hero-col .hero-tile.big img {
-  transform: scale(1.14);
-  transition: transform 7s linear;
+.hero-shot--web {
+  left: 50%;
+  top: 19%;
+  width: min(150cqw, 120cqh);
+  translate: -50% 0;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #0b1730;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    0 40px 90px -30px rgba(0, 0, 0, 0.85),
+    0 0 0 6px rgba(255, 255, 255, 0.03);
 }
-.hero-col .hero-tile.on {
-  filter: none;
+.hero-bar {
+  display: flex;
+  gap: 6px;
+  padding: 9px 12px;
+  background: #111b2e;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
-.hero-col .hero-tile.big.on img {
-  transform: scale(1);
+.hero-bar i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.22);
 }
-.hero-col .hero-tile.big::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0);
-  transition: box-shadow 600ms;
-}
-.hero-col .hero-tile.big.on::after {
-  box-shadow: inset 0 0 0 2px rgba(0, 190, 243, 0.9);
-}
-/* the jump back from the clone to the real first block must not fade anything */
-.hero-col.snap .hero-tile,
-.hero-col.snap .hero-tile.big img,
-.hero-col.snap .hero-tile.big::after {
-  transition: none;
+.hero-shot--phone {
+  right: -14cqw;
+  top: 33%;
+  width: min(54cqw, 30cqh);
+  filter: drop-shadow(0 36px 46px rgba(0, 0, 0, 0.7));
 }
 .hero-sweep {
   position: absolute;
@@ -453,7 +440,7 @@
     width: auto;
     left: 0;
     right: 0;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: 0.5fr 1.6fr 0.5fr;
     -webkit-mask: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
     mask: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
     padding: 0 var(--gutter);
@@ -505,16 +492,27 @@
   }
   .hero-cv {
     height: 380px;
-    grid-template-columns: 0.55fr 1fr 0.55fr;
     gap: 10px;
     padding: 0 12px;
   }
   .hero-run > .hero-tile {
     margin-bottom: 10px;
   }
-  .hero-col {
-    --y: calc(50cqh - 4.02cqw - 40px);
-    gap: 10px;
+  .hero-shot--web {
+    top: 6%;
+    border-radius: 10px;
+  }
+  .hero-bar {
+    padding: 6px 8px;
+    gap: 4px;
+  }
+  .hero-bar i {
+    width: 5px;
+    height: 5px;
+  }
+  .hero-shot--phone {
+    top: 30%;
+    right: -10cqw;
   }
   .hero-chip--ready {
     bottom: calc(var(--band-h) + 26px);
@@ -533,18 +531,14 @@
   }
 }
 
-/* reduced motion: the first word and the first block stay put; the logos become a wrapped row */
+/* reduced motion: the first word stays put; the logos become a wrapped row */
 @media (prefers-reduced-motion: reduce) {
   .hero-run,
   .hero-w::after {
     animation: none;
   }
   .hero-cv,
-  .hero-chip,
-  .hero-col,
-  .hero-col .hero-tile,
-  .hero-col .hero-tile.big img,
-  .hero-col .hero-tile.big::after {
+  .hero-chip {
     transition: none;
   }
   /* the band is as tall as its wrapped logos need: one row wide, two or three rows once the row no longer fits */
