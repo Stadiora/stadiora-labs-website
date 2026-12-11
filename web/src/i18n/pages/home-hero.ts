@@ -12,7 +12,6 @@ export interface HomeHeroCopy {
   call: string;
   note: string;
   ready: { label: string; status: string };
-  live: string;
   /** One toast per word, same order as `words`. */
   toasts: { title: string; text: string }[];
   customers: { label: string; listLabel: string };
@@ -28,7 +27,6 @@ const en: HomeHeroCopy = {
   call: 'Book a call',
   note: 'Free for one coach and up to 10 athletes. No card needed.',
   ready: { label: 'Readiness', status: 'Ready to train' },
-  live: 'Live',
   toasts: [
     { title: 'Program sent', text: 'Sprint group · 18 athletes' },
     { title: 'Travel consent · Signed ✓', text: 'Girls’ soccer · Your School' },
@@ -51,7 +49,6 @@ const es: HomeHeroCopy = {
   call: 'Agenda una llamada',
   note: 'Gratis para un entrenador y hasta 10 atletas. Sin tarjeta.',
   ready: { label: 'Preparación', status: 'Listo para entrenar' },
-  live: 'En vivo',
   toasts: [
     { title: 'Programa enviado', text: 'Grupo de velocidad · 18 atletas' },
     { title: 'Permiso de viaje · Firmado ✓', text: 'Fútbol femenino · Tu colegio' },

@@ -1,5 +1,6 @@
 ---
 import Photo from '../../ui/Photo.astro';
+import { photoSlots } from '../../../data/media-slots';
 import CoachIcon from '../CoachIcon.astro';
 import type { Locale } from '../../../i18n';
 import type { PowerLabCopy } from '../../../i18n/pages/power-lab';
@@ -15,7 +16,7 @@ const tiles = [0, 1, 2, 3, 4, 5, 6];
 <!-- Frame-by-frame marking. Decorative, so the strip carries no focusable controls. -->
 <div class="pf" aria-hidden="true">
   <div class="pf__view">
-    <Photo slot="f4-powerlab" alt="" ratio="1600/612" sizes="260px" widths={[320, 480]} locale={locale} class="pf__img" />
+    <Photo slot={photoSlots.powerLab.frame} alt="" ratio="1600/612" sizes="260px" widths={[320, 480]} locale={locale} pos="50% 50%" class="pf__img" />
   </div>
   <div class="pf__strip">
     <span class="pf__pause"><CoachIcon name="pause" size={14} /></span>

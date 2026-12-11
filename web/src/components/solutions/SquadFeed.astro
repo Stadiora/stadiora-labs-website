@@ -2,6 +2,8 @@
 // The team-feed phone on the clubs stage: what a squad's families and players see for the week. Every line is the
 // squad's own data from clubs.ts, so it follows the squad tabs. Decorative (aria-hidden); the same facts are in
 // the squad card beside it. scripts/solutions/feed.ts plays the loop; the markup is the finished frame.
+import Still from '../ui/Still.astro';
+import { solutionSlots, type Slot } from '../../data/media-slots';
 import type { ClubsCopy } from '../../i18n/pages/clubs';
 import type { SolutionsFxCopy } from '../../i18n/pages/solutions-fx';
 
@@ -11,14 +13,21 @@ interface Props {
 }
 const { copy, fx } = Astro.props;
 const w = copy.week;
+const backdrop: Slot = solutionSlots.clubsFeed;
 const initials = (label: string) => (label.includes(' ') ? label.split(' ').map((p) => p[0]).join('').slice(0, 2) : label.slice(0, 3)).toUpperCase();
 ---
 
 <div class="media-frame sq-phone" data-sx-feed aria-hidden="true">
-  <video muted playsinline loop preload="none" data-clip data-poster="/home/media/engage-bg.webp">
-    <source src="/home/media/engage-bg.webm" type="video/webm" />
-    <source src="/home/media/engage-bg.mp4" type="video/mp4" />
-  </video>
+  {
+    backdrop.still ? (
+      <Still still={backdrop.still} alt="" />
+    ) : (
+      <video muted playsinline loop preload="none" data-clip data-poster={`/home/media/${backdrop.clip}.webp`}>
+        <source src={`/home/media/${backdrop.clip}.webm`} type="video/webm" />
+        <source src={`/home/media/${backdrop.clip}.mp4`} type="video/mp4" />
+      </video>
+    )
+  }
   <div class="vid-shade"></div>
   <div class="dphone">
     <div class="scr">

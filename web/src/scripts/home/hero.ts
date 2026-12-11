@@ -1,9 +1,9 @@
-// Hero (DESIGN-4 M3 + M4): the word swap and the photo conveyor step together; the side lanes loop in CSS.
-// The page ships the first word and the whole conveyor as HTML; this only positions the centre lane, builds the
-// next words and steps them. One autoplayer (host #hero, keyboard focus on the copy) starts and stops the cycle. While it is
-// off nothing in the hero moves: the step's timeouts are held, and every transition and Web Animation in flight is paused
-// where it is (CSS keyframes are held by hero.css), then both carry on from there.
-import { $, $$, autoplayer, isReduced, onMotionChange } from '../motion/kit';
+// Hero (DESIGN-4 M3 + M4): the word swap and the toast step together, and a light sweep crosses the product shot; the
+// side lanes loop in CSS. The page ships the first word as HTML; this builds the next words and steps them. One
+// autoplayer (host #hero, keyboard focus on the copy) starts and stops the cycle. While it is off nothing in the hero
+// moves: the step's timeouts are held, and every transition and Web Animation in flight is paused where it is (CSS
+// keyframes are held by hero.css), then both carry on from there.
+import { $, autoplayer, isReduced, onMotionChange } from '../motion/kit';
 
 const CYCLE_MS = 2800;
 const EASE = 'cubic-bezier(0.2, 0.7, 0.2, 1)';
@@ -41,23 +41,18 @@ export function initHero() {
   const heroEl = $('#hero');
   const slotEl = $('[data-hero-words]');
   const copyEl = $('[data-hero-copy]');
-  const colEl = $('[data-hero-col]');
   const cvEl = $('[data-hero-cv]');
-  if (!heroEl || !slotEl || !copyEl || !colEl || !cvEl) return;
+  if (!heroEl || !slotEl || !copyEl || !cvEl) return;
   // re-bound as plain HTMLElements so the narrowing holds inside the helper functions below
   const hero: HTMLElement = heroEl;
   const slot: HTMLElement = slotEl;
   const copy: HTMLElement = copyEl;
-  const col: HTMLElement = colEl;
   const cv: HTMLElement = cvEl;
 
   const words: string[] = JSON.parse(slot.dataset.words ?? '[]');
   const toast = $('[data-toast]');
   const toasts: { title: string; text: string }[] = JSON.parse(toast?.dataset.toasts ?? '[]');
-  const lane = col.parentElement as HTMLElement;
-  const tiles = [...col.children] as HTMLElement[];
-  const bigs = $$('[data-big]', col);
-  let pos = 1; // block 0 is a clone of the last photo, block 1 is the first word's
+  const shot = $('[data-hero-prod] .hero-sweep');
   let wi = 0;
   let timer = 0;
   // Every step finishes through short timeouts. They are held while the hero is paused (the time left is kept), and
@@ -105,32 +100,8 @@ export function initHero() {
     for (const job of pending) arm(job);
   };
 
-  /** Centres the big tile of block `p` in the lane. */
-  function place(p: number, animate: boolean) {
-    const big = bigs[p];
-    if (!big) return;
-    col.classList.toggle('anim', animate);
-    col.style.setProperty('--y', `${(lane.clientHeight / 2 - (big.offsetTop + big.offsetHeight / 2)).toFixed(1)}px`);
-    tiles.forEach((t, k) => t.classList.toggle('on', Math.floor(k / 3) === p));
-  }
-  /** Fetches the next blocks before the lane steps onto them (lazy images in a clipped lane would pop in late). */
-  function warm(p: number) {
-    for (let b = p; b <= p + 2 && b < bigs.length; b++) {
-      for (const t of tiles.slice(b * 3, b * 3 + 3)) {
-        const img = $<HTMLImageElement>('img', t);
-        if (img && img.loading === 'lazy') img.loading = 'eager';
-      }
-    }
-  }
-  const settle = () => place(pos, false);
-  new ResizeObserver(settle).observe(lane);
-  window.addEventListener('load', settle);
-  document.fonts?.ready.then(settle);
-  settle();
-  warm(pos);
-
-  const sweep = (big: HTMLElement) => {
-    $<HTMLElement>('.hero-sweep', big)?.animate(
+  const sweep = () => {
+    shot?.animate(
       [
         { transform: 'translateX(-100%)', opacity: 1 },
         { transform: 'translateX(100%)', opacity: 1 },
@@ -173,28 +144,14 @@ export function initHero() {
     if (!old) return;
     wi = (wi + 1) % words.length;
     old.classList.add('out');
-    later(() => {
-      pos++;
-      place(pos, true);
-      warm(pos);
-      sweep(bigs[pos]);
-      if (pos === words.length + 1) {
-        // the clone of the first photo is on screen: jump back to the real one without a transition
-        later(() => {
-          col.classList.add('snap');
-          pos = 1;
-          place(pos, false);
-          requestAnimationFrame(() => requestAnimationFrame(() => col.classList.remove('snap')));
-        }, 1250);
-      }
-    }, 120);
+    later(sweep, 120);
     later(() => {
       swapWord(old);
       swapToast(wi);
     }, 300);
   }
 
-  // Reduced motion mid-cycle: back to the first word, its photo and its toast, which is what the page ships (and what a page
+  // Reduced motion mid-cycle: back to the first word and its toast, which is what the page ships (and what a page
   // loaded with reduced motion shows).
   const stillFrame = () => {
     pending.forEach((job) => window.clearTimeout(job.id));
@@ -204,9 +161,6 @@ export function initHero() {
     first.dataset.active = '';
     slot.replaceChildren(first);
     wi = 0;
-    pos = 1;
-    col.classList.remove('snap');
-    place(pos, false);
     const t = toasts[0];
     if (toast && t) {
       const b = $('b', toast);
@@ -214,7 +168,7 @@ export function initHero() {
       if (b) b.textContent = t.title;
       if (sp) sp.textContent = t.text;
     }
-    for (const el of [toast, ...$$('.hero-sweep', col)]) el?.getAnimations().forEach((a) => a.cancel());
+    for (const el of [toast, shot]) el?.getAnimations().forEach((a) => a.cancel());
     cv.style.removeProperty('--cvx');
     cv.style.removeProperty('--cvy');
   };
@@ -235,7 +189,7 @@ export function initHero() {
     },
   });
 
-  // pointer parallax on the conveyor: mouse only, one frame at a time
+  // pointer parallax on the lanes and the product shot: mouse only, one frame at a time
   let raf = 0;
   window.addEventListener(
     'pointermove',

@@ -38,7 +38,7 @@ const en = {
   focus: 'Soccer first. Track and field too.',
   cols: [
     { title: 'Coaches', text: "Set the week's fixtures and practices, and see who is available before game day." },
-    { title: 'Players', text: "Players join through their coach's invite in the athlete app and check in each day.", soon: { name: 'Aria 12', tag: 'Coming soon', text: 'our soccer app' } },
+    { title: 'Players', text: "Players join through their coach's invite in the athlete app and check in each day." },
     { title: 'Families', text: 'Aria for Families keeps guardians in the loop. Included in Core and Performance.' },
   ],
   price: { text: 'Priced by athletes, not by squads. Core from {price}/mo.', quote: 'Priced by athletes, not by squads. Talk to us for a quote.', link: 'See pricing' },
@@ -86,7 +86,7 @@ const es: ClubsCopy = {
   focus: 'Primero fútbol. Y también atletismo.',
   cols: [
     { title: 'Entrenadores', text: 'Define los partidos y las prácticas de la semana, y mira quién está disponible antes del día de partido.' },
-    { title: 'Jugadores', text: 'Los jugadores se unen con la invitación de su entrenador en la app para atletas y hacen su registro diario.', soon: { name: 'Aria 12', tag: 'Próximamente', text: 'nuestra app de fútbol' } },
+    { title: 'Jugadores', text: 'Los jugadores se unen con la invitación de su entrenador en la app para atletas y hacen su registro diario.' },
     { title: 'Familias', text: 'Aria for Families mantiene informados a los tutores. Incluido en Core y Performance.' },
   ],
   price: { text: 'Precio por atleta, no por equipo. Core desde {price}/mes.', quote: 'Precio por atleta, no por equipo. Escríbenos para una cotización.', link: 'Ver precios' },

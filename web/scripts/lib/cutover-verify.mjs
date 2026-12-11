@@ -43,11 +43,12 @@ const walk = (dir, out = []) => {
   return out;
 };
 
-// Pages that must stay out of search results and out of the sitemap.
-export const noindexPages = ['/anthony/index.html', '/ian/index.html'];
+// Pages that must stay out of search results and out of the sitemap. The API reference is noindex while the API is not
+// open to outside developers; its URLs still work.
+export const noindexPages = ['/anthony/index.html', '/ian/index.html', '/api.html', '/api-es.html'];
 // Carried legacy pages that are indexed: canonical, listed in the sitemap.
-const indexableLegacy = ['/connect.html', '/api.html', '/api-es.html', '/lead-magnet.html', '/lead-magnet-es.html', '/privacy.html', '/terms.html'];
-const hreflangPairs = { '/api.html': ['/api.html', '/api-es.html'], '/api-es.html': ['/api.html', '/api-es.html'], '/lead-magnet.html': ['/lead-magnet.html', '/lead-magnet-es.html'], '/lead-magnet-es.html': ['/lead-magnet.html', '/lead-magnet-es.html'] };
+const indexableLegacy = ['/connect.html', '/lead-magnet.html', '/lead-magnet-es.html', '/privacy.html', '/terms.html'];
+const hreflangPairs = { '/lead-magnet.html': ['/lead-magnet.html', '/lead-magnet-es.html'], '/lead-magnet-es.html': ['/lead-magnet.html', '/lead-magnet-es.html'] };
 
 const ogTypeFor = (urlPath) => {
   const route = urlPath.replace(/^\/es(?=\/)/, '') || '/';

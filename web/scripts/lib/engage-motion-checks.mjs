@@ -10,9 +10,10 @@ import { engageMovementChecks } from './engage-movement-checks.mjs';
 
 const group = 'engage-motion';
 
+// Messaging and Guardian lost their hero clip (it showed AI-made people), so each has one host fewer: the hero is a still.
 const pages = [
-  { slug: 'messaging', hosts: 3, tabs: 1 },
-  { slug: 'guardian-portal', hosts: 4, tabs: 1 },
+  { slug: 'messaging', hosts: 2, tabs: 1 },
+  { slug: 'guardian-portal', hosts: 3, tabs: 1 },
   { slug: 'teams', hosts: 3, tabs: 0 },
   { slug: 'custom-branded-apps', hosts: 2, tabs: 0 },
   { slug: 'integrations', hosts: 2, tabs: 0 },

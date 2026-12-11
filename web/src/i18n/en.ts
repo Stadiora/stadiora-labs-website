@@ -35,7 +35,7 @@ export const en = {
     platform: 'Platform',
     solutions: 'Solutions',
     pricing: 'Pricing',
-    resources: 'Resources',
+    about: 'About',
     signIn: 'Sign in',
     startFree: 'Start free',
     newToAria: 'New to Aria?',
@@ -46,7 +46,6 @@ export const en = {
       scale: 'Scale',
       audiences: 'For',
       apps: 'Athlete apps',
-      learn: 'Learn',
     },
     items: {
       programs: { name: 'Programs and AI program builder', desc: 'Plan and adjust training' },
@@ -65,12 +64,11 @@ export const en = {
       athletes: { name: 'Athletes', desc: 'Free to download' },
       caseStudies: { name: 'Case studies', desc: 'Stories by outcome' },
       help: { name: 'Help', desc: 'Guides and answers' },
-      api: { name: 'API', desc: 'In development' },
+      api: { name: 'API', desc: 'Developer reference' },
     },
     apps: {
       run: { name: 'Run with Aria', status: 'iOS and Android' },
-      aria12: { name: 'Aria 12', status: 'Coming soon' },
-      fitmg: { name: 'FitMG', status: 'Android · iOS beta' },
+      fitmg: { name: 'FitMG', status: 'iOS and Android' },
     },
   },
   hero: {
@@ -122,22 +120,18 @@ export const en = {
       training: {
         tab: 'Training programs',
         copy: 'Plan a season, a block or a single session. Push it to one athlete or the whole team.',
-        photoAlt: 'A woman middle-distance runner doing strides on a track at sunrise',
       },
       nutrition: {
         tab: 'Nutrition',
         copy: 'Meal plans, macros and a food diary, plus meal photos athletes can log in seconds.',
-        photoAlt: 'An athlete logging a meal photo at a café table',
       },
       readiness: {
         tab: 'Readiness and wellbeing',
         copy: 'Sleep, steps, check-ins and mindfulness in one daily picture.',
-        photoAlt: 'An athlete lacing shoes on a bed at dawn',
       },
       sport: {
         tab: 'Sport and team coaching',
         copy: 'Rosters, team calendars and sport tools like Power Lab jump tests.',
-        photoAlt: 'A soccer coach running a cone drill',
       },
     },
     screens: {
@@ -162,7 +156,6 @@ export const en = {
     },
   },
   engage: {
-    photoAlt: 'A teenage soccer player sitting on the grass after training, checking her phone',
     readiness: { label: 'Readiness', value: '82', status: 'Ready to train' },
     load: {
       label: 'Training load · this week',
@@ -203,7 +196,6 @@ export const en = {
       time: 'Today',
       post: 'Strides looked sharp today. Great work, everyone.',
       likes: '12',
-      photoAlt: 'A team photo shared in the feed',
     },
     broadcast: {
       to: 'Sprint Group · 8 athletes',
@@ -227,11 +219,10 @@ export const en = {
     title: 'Put your program in its own app.',
     sub: 'One platform behind every app. Ask us about a custom-branded app.',
     cta: 'Talk to us about your app',
-    store: { ios: 'iOS', android: 'Android', iosBeta: 'iOS beta' },
+    store: { ios: 'iOS', android: 'Android' },
     screen: {
       today: 'Today',
       run: { title: 'Track workout', session: '6 × 800 m', note: '@ 3:25 to 3:30', cta: 'Start session' },
-      aria12: { title: "Today's session", session: 'Technical training', note: 'Ball control · Small sided', cta: 'Start session' },
       fitmg: { title: "Today's workout", rows: ['Bench press', 'Pull ups', 'Dumbbell row', 'Plank'], sets: ['4 × 6', '3 × 8', '3 × 10', '3 × 45 s'] },
     },
   },
@@ -244,7 +235,6 @@ export const en = {
       disclosure: 'Stadiora advisor',
       initials: 'MS',
     },
-    placeholder: 'Placeholder',
   },
   cta: {
     title: 'Get your team set up for the season ahead.',
@@ -260,7 +250,6 @@ export const en = {
     columns: {
       platform: 'Platform',
       solutions: 'Solutions',
-      resources: 'Resources',
       company: 'Company',
     },
     links: {
@@ -272,11 +261,9 @@ export const en = {
       clubs: 'Teams and clubs',
       schools: 'Schools',
       athletes: 'Athletes',
-      caseStudies: 'Case studies',
-      help: 'Help',
-      api: 'API',
       about: 'About',
       contact: 'Contact',
+      linkedin: 'LinkedIn',
     },
     contactLabel: 'Contact',
     email: 'Email',

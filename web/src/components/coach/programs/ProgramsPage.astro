@@ -2,6 +2,7 @@
 import { programsCopy } from '../../../i18n/pages/programs';
 import type { Locale } from '../../../i18n';
 import CoachHero from '../CoachHero.astro';
+import { coachSlots } from '../../../data/media-slots';
 import CoachFinal from '../CoachFinal.astro';
 import AiProgram from '../../home/AiProgram.astro';
 import Accordion from '../Accordion.astro';
@@ -26,7 +27,7 @@ const items = c.rows.map((r) => ({ title: r.title, body: r.body, ai: r.key === '
 ---
 
 <div class="cf-page pg" data-accent="cyan">
-  <CoachHero locale={locale} eyebrow={c.hero.eyebrow} title={c.hero.title} secondary={{ label: c.hero.secondary, href: `#${c.proof.id}` }} clip="coach-programs">
+  <CoachHero locale={locale} eyebrow={c.hero.eyebrow} title={c.hero.title} secondary={{ label: c.hero.secondary, href: `#${c.proof.id}` }} media={coachSlots.programs}>
     <Fragment slot="overlay">
       <div class="cf-chip glass" style="left:5%;top:8%" data-depth="12">
         <CoachIcon name="sparkle" size={22} />

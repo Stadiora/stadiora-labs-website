@@ -25,8 +25,9 @@ const pages = [
 ];
 const localized = (locale, path) => (locale === 'es' ? `/es${path}` : path);
 // How many pause scopes each page carries today (hero copy, media frame, day-in-the-life stage, athlete morph, marquee, contact stage,
-// closing band): fewer than this means a unit dropped out of the guard rather than that it passed.
-const knownUnits = { schools: 2, coaches: 4, clubs: 3, athletes: 2, 'case-studies': 1, about: 3, contact: 2 };
+// closing band): fewer than this means a unit dropped out of the guard rather than that it passed. Coaches lost its hero clip with
+// the AI-made media (the hero is a still now), so it has one scope fewer.
+const knownUnits = { schools: 2, coaches: 3, clubs: 3, athletes: 2, 'case-studies': 1, about: 3, contact: 2 };
 
 // Shared page decoration (mesh and grain behind the page, orbit lines, the shifting colour of a headline, the header). It keeps
 // its own offscreen and hidden-tab rules in floodlight.css and is not one of this lane's autoplayers.

@@ -1,5 +1,6 @@
 ---
 import type { ShowcaseCopy } from '../../../i18n/pages/home-showcase';
+import { homeSlots } from '../../../data/media-slots';
 interface Props {
   t: ShowcaseCopy['head'];
 }
@@ -31,7 +32,7 @@ const rows = [
     <p class="lead">{t.lead}</p>
   </div>
   <div class="mosaic rv" data-mosaic>
-    <img src="/home/img/night-huddle-800.webp" alt="" width="800" height="533" loading="lazy" decoding="async" />
+    <img src={homeSlots.mosaic.src} alt="" width={homeSlots.mosaic.w} height={homeSlots.mosaic.h} loading="lazy" decoding="async" />
     <canvas width="640" height="512" aria-hidden="true"></canvas>
     <span class="lbl">{t.mosaicLabel}</span>
   </div>

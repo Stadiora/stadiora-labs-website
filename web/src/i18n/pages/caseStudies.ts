@@ -1,14 +1,16 @@
 // Copy for /resources/case-studies/ and the dev-only story template (DESIGN.md section 5, DESIGN-2.md section 12).
-// No real stories exist yet. The production page shows an honest "coming soon" state. The placeholder cards and
+// No real stories exist yet. The production page says so plainly and asks for one. The placeholder cards and
 // the story template below are only ever rendered by `astro dev` (import.meta.env.DEV) and carry "XX" stats.
+import { photoSlots } from '../../data/media-slots';
+
 const en = {
   meta: {
     title: 'Case studies | Stadiora Labs',
     description:
-      'Stories from coaches and schools using Aria. First stories coming soon. Using Aria with your team? Tell us your story.',
+      'Stories from coaches and schools using Aria. Using Aria with your team? Tell us your story.',
   },
   title: 'Stories from coaches and schools',
-  sub: 'How coaches and schools use Aria. First stories coming soon.',
+  sub: 'How coaches and schools use Aria. We publish a story once the coach has read and approved it.',
   filterLabel: 'I want to…',
   filterGroup: 'Filter stories by what you want to do',
   outcomes: [
@@ -20,18 +22,18 @@ const en = {
     { id: 'overload', label: 'Prevent overload' },
   ],
   empty: {
-    all: 'First stories coming soon.',
+    all: 'No stories published yet.',
     outcome: 'No stories for “{outcome}” yet.',
     hint: 'Using Aria this way? Tell us your story.',
   },
   share: { title: 'Using Aria with your team? Tell us your story.', cta: 'Share your story' },
   dev: {
     stamp: 'Placeholder',
-    featured: { outcome: 'school', title: 'How a school track program put every athlete on one plan', meta: 'Track and field · High school', stat: 'XX%', label: 'athletes logging weekly', slot: 'h3-highschool-big' },
+    featured: { outcome: 'school', title: 'How a school track program put every athlete on one plan', meta: 'Track and field · High school', stat: 'XX%', label: 'athletes logging weekly', slot: photoSlots.caseStudies.school },
     cards: [
-      { outcome: 'team', title: 'How a youth academy keeps players on track', meta: 'Soccer · Club', stat: 'XX', label: 'athletes more consistent', slot: 'p4-team-coaching' },
-      { outcome: 'engaged', title: 'How a nutrition coach supports stronger seasons', meta: 'Nutrition · High school', stat: 'XX', label: 'athletes building better habits', slot: 'h6-nutrition-big' },
-      { outcome: 'overload', title: 'How a strength coach reduces overload risk', meta: 'Strength and conditioning · High school', stat: 'XX', label: 'fewer missed training days', slot: 'h5-gyms-big' },
+      { outcome: 'team', title: 'How a youth academy keeps players on track', meta: 'Soccer · Club', stat: 'XX', label: 'athletes more consistent', slot: photoSlots.caseStudies.team },
+      { outcome: 'engaged', title: 'How a nutrition coach supports stronger seasons', meta: 'Nutrition · High school', stat: 'XX', label: 'athletes building better habits', slot: photoSlots.caseStudies.engaged },
+      { outcome: 'overload', title: 'How a strength coach reduces overload risk', meta: 'Strength and conditioning · High school', stat: 'XX', label: 'fewer missed training days', slot: photoSlots.caseStudies.overload },
     ],
     story: {
       banner: 'Placeholder story · not for publication',
@@ -61,10 +63,10 @@ const es: CaseStudiesCopy = {
   meta: {
     title: 'Casos de éxito | Stadiora Labs',
     description:
-      'Historias de entrenadores y colegios que usan Aria. Pronto, las primeras historias. Usas Aria con tu equipo? Cuéntanos tu historia.',
+      'Historias de entrenadores y colegios que usan Aria. ¿Usas Aria con tu equipo? Cuéntanos tu historia.',
   },
   title: 'Historias de entrenadores y colegios',
-  sub: 'Cómo usan Aria entrenadores y colegios. Pronto, las primeras historias.',
+  sub: 'Cómo usan Aria entrenadores y colegios. Publicamos cada historia cuando el entrenador la ha leído y aprobado.',
   filterLabel: 'Quiero…',
   filterGroup: 'Filtra las historias según lo que quieres hacer',
   outcomes: [
@@ -76,18 +78,18 @@ const es: CaseStudiesCopy = {
     { id: 'overload', label: 'Prevenir la sobrecarga' },
   ],
   empty: {
-    all: 'Pronto, las primeras historias.',
+    all: 'Todavía no hay historias publicadas.',
     outcome: 'Aún no hay historias sobre “{outcome}”.',
-    hint: 'Usas Aria así? Cuéntanos tu historia.',
+    hint: '¿Usas Aria así? Cuéntanos tu historia.',
   },
-  share: { title: 'Usas Aria con tu equipo? Cuéntanos tu historia.', cta: 'Comparte tu historia' },
+  share: { title: '¿Usas Aria con tu equipo? Cuéntanos tu historia.', cta: 'Comparte tu historia' },
   dev: {
     stamp: 'Marcador',
-    featured: { outcome: 'school', title: 'Cómo un programa de atletismo escolar puso a cada atleta en un mismo plan', meta: 'Atletismo · Colegio', stat: 'XX%', label: 'atletas que registran cada semana', slot: 'h3-highschool-big' },
+    featured: { outcome: 'school', title: 'Cómo un programa de atletismo escolar puso a cada atleta en un mismo plan', meta: 'Atletismo · Colegio', stat: 'XX%', label: 'atletas que registran cada semana', slot: photoSlots.caseStudies.school },
     cards: [
-      { outcome: 'team', title: 'Cómo una academia juvenil mantiene a sus jugadores en camino', meta: 'Fútbol · Club', stat: 'XX', label: 'atletas más constantes', slot: 'p4-team-coaching' },
-      { outcome: 'engaged', title: 'Cómo una nutricionista apoya temporadas más fuertes', meta: 'Nutrición · Colegio', stat: 'XX', label: 'atletas con mejores hábitos', slot: 'h6-nutrition-big' },
-      { outcome: 'overload', title: 'Cómo un preparador de fuerza reduce el riesgo de sobrecarga', meta: 'Fuerza y acondicionamiento · Colegio', stat: 'XX', label: 'menos días de entrenamiento perdidos', slot: 'h5-gyms-big' },
+      { outcome: 'team', title: 'Cómo una academia juvenil mantiene a sus jugadores en camino', meta: 'Fútbol · Club', stat: 'XX', label: 'atletas más constantes', slot: photoSlots.caseStudies.team },
+      { outcome: 'engaged', title: 'Cómo una nutricionista apoya temporadas más fuertes', meta: 'Nutrición · Colegio', stat: 'XX', label: 'atletas con mejores hábitos', slot: photoSlots.caseStudies.engaged },
+      { outcome: 'overload', title: 'Cómo un preparador de fuerza reduce el riesgo de sobrecarga', meta: 'Fuerza y acondicionamiento · Colegio', stat: 'XX', label: 'menos días de entrenamiento perdidos', slot: photoSlots.caseStudies.overload },
     ],
     story: {
       banner: 'Historia de marcador · no publicar',

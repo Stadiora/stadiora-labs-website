@@ -9,6 +9,10 @@ import { altFor } from '../../i18n/pages/common';
 import LogoMarquee from '../ui/LogoMarquee.astro';
 import { useDict, type Locale } from '../../i18n';
 import { hrefFor } from '../../data/nav';
+import { site } from '../../data/site';
+import Photo from '../ui/Photo.astro';
+import { photoSlots } from '../../data/media-slots';
+import Icon from '../ui/Icon.astro';
 
 interface Props {
   locale: Locale;
@@ -16,6 +20,10 @@ interface Props {
 const { locale } = Astro.props;
 const c = about[locale];
 const t = useDict(locale);
+const regions = [
+  { key: 'us', label: t.footer.regions.us, who: site.contacts.us },
+  { key: 'latam', label: t.footer.regions.latam, who: site.contacts.latam },
+] as const;
 const icons = {
   science: 'M9 3h6M10 3v6.2L4.6 18.4A2 2 0 0 0 6.3 21.4h11.4a2 2 0 0 0 1.7-3L14 9.2V3M7.5 15h9',
   access: 'M4 20V13M10 20V9M16 20V5M22 20H2',
@@ -85,6 +93,35 @@ const missionText = c.mission.startsWith(c.missionLead) ? c.mission.slice(c.miss
           ))
         }
       </ul>
+    </div>
+  </section>
+
+  <section class="sx-sec sx-reach" aria-labelledby="reach-title">
+    <div class="wrap sx-reach__grid">
+      <figure class="sx-reach__ph rv">
+        <Photo slot={photoSlots.about} ratio="4/3" sizes="(max-width: 900px) 92vw, 560px" widths={[480, 800, 1120]} pos="50% 40%" locale={locale} />
+      </figure>
+      <div class="sx-reach__body">
+        <h2 id="reach-title" class="d lines"><span><span>{c.reach.title}</span></span></h2>
+        <p class="sx-reach__text rv">{c.reach.text}</p>
+        <ul class="sx-reach__regions">
+          {
+            regions.map((r, i) => (
+              <li class="sx-reach__region rv" style={`--i:${i}`} data-contact-region={r.key}>
+                <p class="sx-reach__label"><span>{r.label}</span> · {r.who.name}</p>
+                <a href={`mailto:${r.who.email}`}><Icon name="mail" size={18} />{r.who.email}</a>
+                <a href={`tel:${r.who.tel}`}><Icon name="phone" size={18} /><span class="num">{r.who.phone}</span></a>
+                {'whatsapp' in r.who && (
+                  <a href={r.who.whatsapp} target="_blank" rel="noopener noreferrer"><Icon name="arrow-right" size={18} />{t.footer.whatsapp}</a>
+                )}
+              </li>
+            ))
+          }
+        </ul>
+        <a class="link-arrow sx-reach__li rv" href={site.linkedin} target="_blank" rel="noopener noreferrer">
+          {c.reach.linkedin}<Icon name="arrow-right" size={16} />
+        </a>
+      </div>
     </div>
   </section>
 

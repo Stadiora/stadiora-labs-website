@@ -37,7 +37,7 @@ export const es: Dict = {
     platform: 'Plataforma',
     solutions: 'Soluciones',
     pricing: 'Precios',
-    resources: 'Recursos',
+    about: 'Nosotros',
     signIn: 'Iniciar sesión',
     startFree: 'Empieza gratis',
     newToAria: 'Nuevo en Aria?',
@@ -48,7 +48,6 @@ export const es: Dict = {
       scale: 'Crece',
       audiences: 'Para',
       apps: 'Apps para atletas',
-      learn: 'Aprende',
     },
     items: {
       programs: { name: 'Programas y creador de programas con IA', desc: 'Planifica y ajusta el entrenamiento' },
@@ -67,12 +66,11 @@ export const es: Dict = {
       athletes: { name: 'Atletas', desc: 'Descarga gratis' },
       caseStudies: { name: 'Casos de éxito', desc: 'Historias por resultado' },
       help: { name: 'Ayuda', desc: 'Guías y respuestas' },
-      api: { name: 'API', desc: 'En desarrollo' },
+      api: { name: 'API', desc: 'Referencia para desarrolladores' },
     },
     apps: {
       run: { name: 'Run with Aria', status: 'iOS y Android' },
-      aria12: { name: 'Aria 12', status: 'Próximamente' },
-      fitmg: { name: 'FitMG', status: 'Android · iOS beta' },
+      fitmg: { name: 'FitMG', status: 'iOS y Android' },
     },
   },
   hero: {
@@ -124,22 +122,18 @@ export const es: Dict = {
       training: {
         tab: 'Programas de entrenamiento',
         copy: 'Planifica una temporada, un bloque o una sola sesión. Envíala a un atleta o a todo el equipo.',
-        photoAlt: 'Una corredora de medio fondo haciendo progresiones en una pista al amanecer',
       },
       nutrition: {
         tab: 'Nutrición',
         copy: 'Planes de comidas, macros y un diario de alimentos, además de fotos de comidas que los atletas registran en segundos.',
-        photoAlt: 'Una atleta registrando la foto de una comida en la mesa de un café',
       },
       readiness: {
         tab: 'Preparación y bienestar',
         copy: 'Sueño, pasos, registros diarios y atención plena en una sola imagen diaria.',
-        photoAlt: 'Una atleta atándose los zapatos sentada en la cama al amanecer',
       },
       sport: {
         tab: 'Deporte y equipos',
         copy: 'Planteles, calendarios de equipo y herramientas por deporte, como las pruebas de salto de Power Lab.',
-        photoAlt: 'Un entrenador de fútbol dirigiendo un ejercicio con conos',
       },
     },
     screens: {
@@ -164,7 +158,6 @@ export const es: Dict = {
     },
   },
   engage: {
-    photoAlt: 'Una futbolista adolescente sentada en el césped después del entrenamiento, mirando su teléfono',
     readiness: { label: 'Preparación', value: '82', status: 'Listo para entrenar' },
     load: {
       label: 'Carga de entrenamiento · esta semana',
@@ -205,7 +198,6 @@ export const es: Dict = {
       time: 'Hoy',
       post: 'Las progresiones salieron muy bien hoy. Buen trabajo, equipo.',
       likes: '12',
-      photoAlt: 'Una foto del equipo compartida en el muro',
     },
     broadcast: {
       to: 'Grupo de velocidad · 8 atletas',
@@ -229,11 +221,10 @@ export const es: Dict = {
     title: 'Tu programa, en una app propia.',
     sub: 'Una plataforma detrás de cada app. Pregúntanos por una app con tu marca.',
     cta: 'Habla con nosotros sobre tu app',
-    store: { ios: 'iOS', android: 'Android', iosBeta: 'iOS beta' },
+    store: { ios: 'iOS', android: 'Android' },
     screen: {
       today: 'Hoy',
       run: { title: 'Entrenamiento en pista', session: '6 × 800 m', note: 'a 3:25 a 3:30', cta: 'Iniciar sesión' },
-      aria12: { title: 'Sesión de hoy', session: 'Entrenamiento técnico', note: 'Control de balón · Juego reducido', cta: 'Iniciar sesión' },
       fitmg: { title: 'Entrenamiento de hoy', rows: ['Press de banca', 'Dominadas', 'Remo con mancuerna', 'Plancha'], sets: ['4 × 6', '3 × 8', '3 × 10', '3 × 45 s'] },
     },
   },
@@ -246,7 +237,6 @@ export const es: Dict = {
       disclosure: 'Asesor de Stadiora',
       initials: 'MS',
     },
-    placeholder: 'Marcador de posición',
   },
   cta: {
     title: 'Prepara a tu equipo para la temporada.',
@@ -262,7 +252,6 @@ export const es: Dict = {
     columns: {
       platform: 'Plataforma',
       solutions: 'Soluciones',
-      resources: 'Recursos',
       company: 'Compañía',
     },
     links: {
@@ -274,11 +263,9 @@ export const es: Dict = {
       clubs: 'Equipos y clubes',
       schools: 'Colegios',
       athletes: 'Atletas',
-      caseStudies: 'Casos de éxito',
-      help: 'Ayuda',
-      api: 'API',
       about: 'Nosotros',
       contact: 'Contacto',
+      linkedin: 'LinkedIn',
     },
     contactLabel: 'Contacto',
     email: 'Correo',

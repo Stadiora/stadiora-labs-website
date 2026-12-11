@@ -12,7 +12,6 @@ const en = {
     eyebrow: 'Programs and AI program builder',
     title: 'Plan training once. Adjust it for every athlete.',
     secondary: 'See it in action',
-    photoAlt: 'A coach planning on a laptop on the bleachers while athletes warm up on the track.',
   },
   rowsLabel: 'What you can do with programs',
   rows: [
@@ -134,7 +133,6 @@ const es: ProgramsCopy = {
     eyebrow: 'Programas y creador de programas con IA',
     title: 'Planifica el entrenamiento una vez. Ajústalo para cada atleta.',
     secondary: 'Míralo en acción',
-    photoAlt: 'Una entrenadora planifica en su laptop en las gradas mientras los atletas calientan en la pista.',
   },
   rowsLabel: 'Lo que puedes hacer con los programas',
   rows: [

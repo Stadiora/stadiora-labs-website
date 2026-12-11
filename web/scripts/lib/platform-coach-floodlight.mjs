@@ -2,7 +2,7 @@
 // platform-coach-verify.mjs calls verifyCoachFloodlight once per built page and verifyCoachStyles once per run.
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { verifyCoachMedia } from './coach-media-guard.mjs';
+import { HERO_CLIP, verifyCoachMedia } from './coach-media-guard.mjs';
 
 const sectionOpen = /<section\b[^>]*\bclass="([^"]*)"[^>]*>/g;
 
@@ -21,8 +21,10 @@ export function verifyCoachFloodlight({ html, file, slug, lang, dist, fail }) {
     const heroHtml = html.slice(hero.at, next?.at ?? html.length);
     if (!/class="mesh"/.test(heroHtml)) fail(`${file}: the hero has no .mesh background`);
     if (!/class="orbits"/.test(heroHtml)) fail(`${file}: the hero has no .orbits`);
-    // The right-hand media must move: a video that starts on visibility, not a still image.
-    if (!/<video\b[^>]*\bdata-clip\b/.test(heroHtml)) fail(`${file}: the hero media must be a moving clip (found no video[data-clip])`);
+    // The right-hand media moves (a video that starts on visibility) unless its clip was removed: then HERO_CLIP is null
+    // and it is a still, a real product capture or a kept photo (checked in coach-media-guard.mjs).
+    if (HERO_CLIP[slug] && !/<video\b[^>]*\bdata-clip\b/.test(heroHtml)) fail(`${file}: the hero media must be a moving clip (found no video[data-clip])`);
+    if (!HERO_CLIP[slug] && !/<picture\b[^>]*\bclass="[^"]*\bstill\b/.test(heroHtml)) fail(`${file}: the hero media must be a still (HERO_CLIP is null), found none`);
   }
 
   // Hero, one dark stage at least, and the closing call to action.

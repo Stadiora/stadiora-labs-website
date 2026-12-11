@@ -119,9 +119,9 @@ and `body:hover`, descendant hover pause, and a behavior-neutral legacy control.
   `morph.ts` (athletes app morph), `contact.ts` (topic thumb, submit burst). Each one only animates away from the finished still
   frame, uses `autoplayer()` (so it stops on keyboard focus, off screen, in a hidden tab and under reduced motion, never under the mouse) and never writes
   copy: the contact burst is ten decorative dots that fire only after a 202, and the status text is checked against `contact-contract.mjs`.
-  The Coaches hero clip is `public/solutions/media/sx-coaches.{webm,mp4,webp}` (lane clips are named `sx-*`, carry no words, and
-  follow the clip markup and budget above; the home clips `night-stadium`, `ai-bg`, `engage-bg`, `tile-chalk`, `tile-hurdler`
-  and `reel` are the only other text-free clips, and the `pillar-*` clips have titles baked in, so a page may not use them).
+  The Coaches hero is a still (the owner's after-race photo) and the lane ships no clip of its own; a future lane clip goes in
+  `public/solutions/media/` as `sx-*`, carries no words and follows the clip markup and budget above. The home clips
+  `night-stadium` and `ai-bg` are the only text-free clips a solutions page may use (`pillar-nutrition` has its title baked in).
   `scripts/lib/solutions-floodlight-verify.mjs` (run by `npm run verify`) fails the build on a missing mesh or orbits, an H1
   that is not the display face, too few dark surfaces, a final that is not on the night-stadium clip or sits after the footer,
   a swap line a screen reader cannot read as one sentence,
@@ -201,8 +201,13 @@ and `body:hover`, descendant hover pause, and a behavior-neutral legacy control.
   dark stages, final CTA, footer) are dark in both themes, and `.reading` panels follow the page theme. Text uses the `*-ink` tokens
   (`--cyan-ink` is `#0077A8` on light); the vivid brand colours are fills and decoration only. `floodlight.css` holds the shared
   Floodlight components (glass pill nav styles, buttons, reveal, mesh and orbit motif, marquee), `motion.css` the reduced-motion rules.
-- Photos: drop a file named after its slot into `src/assets/photos/`; `src/data/photo-alt.json` holds EN and ES alt text.
-  A missing slot renders a labelled placeholder and `npm run verify` fails on it.
+- Photos: every photo slot is listed in `web/IMAGE-SLOTS.md` (page, ratio, minimum size, the kind of photo it needs and what
+  fills it now) and filled from one place, `src/data/media-slots.ts`. The owner's event photos are cut by
+  `node scripts/real-photos.mjs <originals dir>` (sharp re-encodes them, so no EXIF or GPS reaches the repo); their EN and ES
+  alt text is `realAlt` in `src/data/photos.ts`, the two kept detail tiles take theirs from `src/data/photo-alt.json`.
+  A missing slot renders a labelled placeholder and `npm run verify` fails on it. The AI-made people photos and clips that
+  used to fill these slots were deleted; `scripts/lib/removed-media.mjs` (run by `npm run verify`) fails the build if dist
+  still names one.
 - Platform Coach pages (`src/pages/{,es/}platform/{programs,nutrition,readiness,power-lab}/`): thin wrappers (they pass `hero` to `Base`
   for the transparent nav) around `src/components/coach/{programs,nutrition,readiness,power-lab}/*Page.astro`; all copy is in
   `src/i18n/pages/` (EN and ES, ES typed against EN). Every page is the Floodlight pattern: `CoachHero` (dark `.impact` hero with mesh,

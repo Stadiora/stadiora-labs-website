@@ -5,6 +5,8 @@ import { site } from '../../data/site';
 import LogoMarquee from '../ui/LogoMarquee.astro';
 import { contactHref } from '../../lib/links';
 import { homeHero } from '../../i18n/pages/home-hero';
+import { homeSlots } from '../../data/media-slots';
+import Still from '../ui/Still.astro';
 
 interface Props {
   locale: Locale;
@@ -12,40 +14,10 @@ interface Props {
 const { locale } = Astro.props;
 const t = homeHero[locale];
 
-const IMG = '/home/img/';
-const MEDIA = '/home/media/';
-const slugs = ['hero1-coaches', 'hero2-high-school-teams', 'hero3-soccer-academies', 'hero4-track-and-field', 'hero5-gyms-and-studios', 'hero6-nutrition-coaches', 'hero7-universities'];
-
-// Centre lane: [clone of the last block] + 7 blocks + [clones of the first two], so the step after the last word keeps going down.
-const blocks = [slugs.length - 1, ...slugs.map((_, i) => i), 0, 1];
-const ACTIVE = 1;
-
-// Side lanes loop three copies of their tiles (the run moves by exactly one copy). The only clip is the chalk tile in copy 0;
-// every other tile of it shows the poster, so at most one clip decodes in the hero.
-interface SideTile {
-  src: string;
-  shape: 'sq' | 'p45';
-  w: number;
-  h: number;
-  clip?: string;
-  tag?: boolean;
-}
-const laneA: SideTile[] = [
-  { src: `${IMG}bd-coach-cyan-800.webp`, shape: 'p45', w: 800, h: 1200 },
-  { src: `${IMG}cv-bowl-flash-480.webp`, shape: 'sq', w: 480, h: 480 },
-  { src: `${MEDIA}tile-chalk.webp`, shape: 'p45', w: 480, h: 600, clip: 'tile-chalk', tag: true },
-  { src: `${IMG}hero5-gyms-and-studios-tile-1x1-480.webp`, shape: 'sq', w: 480, h: 480 },
-  { src: `${IMG}bd-soccer-mint-800.webp`, shape: 'p45', w: 800, h: 1200 },
-  { src: `${IMG}hero6-nutrition-coaches-tile-1x1-480.webp`, shape: 'sq', w: 480, h: 480 },
-];
-const laneB: SideTile[] = [
-  { src: `${IMG}cv-spikes-480.webp`, shape: 'sq', w: 480, h: 720 },
-  { src: `${IMG}bd-sprinter-violet-800.webp`, shape: 'p45', w: 800, h: 1200 },
-  { src: `${IMG}hero2-high-school-teams-tile-1x1-480.webp`, shape: 'sq', w: 480, h: 480 },
-  { src: `${MEDIA}tile-hurdler.webp`, shape: 'p45', w: 480, h: 600 },
-  { src: `${IMG}hero3-soccer-academies-tile-1x1-480.webp`, shape: 'sq', w: 480, h: 480 },
-  { src: `${IMG}bd-jumper-flare-800.webp`, shape: 'p45', w: 800, h: 1200 },
-];
+// The side lanes loop three copies of their kept detail shots (the run moves by exactly one copy). The centre is the
+// product itself: the coaches' web dashboard with the athlete app in front. Both slots are set in media-slots.ts.
+const laneA = homeSlots.heroLaneA;
+const laneB = homeSlots.heroLaneB;
 const copies = [0, 1, 2];
 
 // The first word, split into letters exactly the way hero.ts builds the next ones (letter index k colours the word along the gradient).
@@ -76,47 +48,21 @@ const first = split(t.words[0]);
           copies.map((c) =>
             laneA.map((tile, i) => (
               <div class={`hero-tile ${tile.shape}`}>
-                {tile.clip && c === 0 ? (
-                  <video muted playsinline loop preload="none" data-clip data-ap-within="#hero .hero-copy" poster={tile.src} width={tile.w} height={tile.h}>
-                    <source src={`${MEDIA}${tile.clip}.webm`} type="video/webm" />
-                    <source src={`${MEDIA}${tile.clip}.mp4`} type="video/mp4" />
-                  </video>
-                ) : (
-                  <img src={tile.src} alt="" width={tile.w} height={tile.h} loading={c === 0 && i < 2 ? 'eager' : 'lazy'} decoding="async" />
-                )}
-                {tile.tag && <span class="hero-tag">● {t.live}</span>}
+                <img src={tile.src} alt="" width={tile.w} height={tile.h} loading={c === 0 && i < 2 ? 'eager' : 'lazy'} decoding="async" />
               </div>
             )),
           )
         }
       </div>
     </div>
-    <div class="hero-lane hero-mid" data-clip-window="y">
-      <div class="hero-col" data-hero-col>
-        {
-          blocks.map((j, bi) => (
-            <>
-              <div class:list={['hero-tile', 'sm', 'sq', { on: bi === ACTIVE }]}>
-                <img src={`${IMG}${slugs[j]}-tile-1x1-480.webp`} alt="" width="480" height="480" loading={bi === ACTIVE ? 'eager' : 'lazy'} decoding="async" />
-              </div>
-              <div class:list={['hero-tile', 'big', { on: bi === ACTIVE }]} data-big>
-                <img
-                  src={`${IMG}${slugs[j]}-big-560.webp`}
-                  alt=""
-                  width="560"
-                  height="700"
-                  loading={bi === ACTIVE || bi === ACTIVE + 1 ? 'eager' : 'lazy'}
-                  fetchpriority={bi === ACTIVE ? 'high' : undefined}
-                  decoding="async"
-                />
-                <i class="hero-sweep"></i>
-              </div>
-              <div class:list={['hero-tile', 'sm', 'p45', { on: bi === ACTIVE }]}>
-                <img src={`${IMG}${slugs[j]}-tile-4x5-480.webp`} alt="" width="480" height="600" loading={bi === ACTIVE ? 'eager' : 'lazy'} decoding="async" />
-              </div>
-            </>
-          ))
-        }
+    <div class="hero-prod" data-hero-prod>
+      <div class="hero-shot hero-shot--web">
+        <span class="hero-bar"><i></i><i></i><i></i></span>
+        <Still still={homeSlots.heroWeb} eager priority="high" />
+        <i class="hero-sweep"></i>
+      </div>
+      <div class="hero-shot hero-shot--phone">
+        <Still still={homeSlots.heroPhone} eager priority="high" />
       </div>
     </div>
     <div class="hero-lane" data-clip-window="y">

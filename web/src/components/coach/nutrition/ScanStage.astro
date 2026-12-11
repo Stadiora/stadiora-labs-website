@@ -1,5 +1,6 @@
 ---
-import Photo from '../../ui/Photo.astro';
+import Still from '../../ui/Still.astro';
+import { kept } from '../../../data/media-slots';
 import CoachIcon from '../CoachIcon.astro';
 import type { Locale } from '../../../i18n';
 import type { NutritionCopy } from '../../../i18n/pages/nutrition';
@@ -19,7 +20,7 @@ const macros = meal.macros.map((m) => ({ ...m, ...split(m.value) }));
 <div class="ns" data-cf-stage="scan" aria-hidden="true">
   <div class="ns__phone" data-depth="10">
     <div class="ns__screen">
-      <Photo slot="f2-nutrition" alt="" ratio="3/4" sizes="260px" widths={[320, 480]} locale={locale} class="ns__photo" />
+      <Still still={kept.mealPhoto} alt="" class="ns__photo" />
       <i class="ns__brk ns__brk--a"></i><i class="ns__brk ns__brk--b"></i><i class="ns__brk ns__brk--c"></i><i class="ns__brk ns__brk--d"></i>
       <i class="ns__line"></i>
       <span class="ns__snap"><CoachIcon name="camera" size={16} />{snap}</span>
@@ -72,14 +73,14 @@ const macros = meal.macros.map((m) => ({ ...m, ...split(m.value) }));
     border-radius: 30px;
     background: #000;
   }
-  .ns__screen :global(.ns__photo) {
+  .ns__screen :global(.ns__photo img) {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
     aspect-ratio: auto !important;
     object-fit: cover;
-    object-position: 50% 40%;
+    object-position: 50% 50%;
     animation: nsPan 8s ease-in-out infinite alternate;
   }
   .ns__screen :global(picture) {

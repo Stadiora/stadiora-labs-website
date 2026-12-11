@@ -116,7 +116,7 @@ for (const url of noindexPages) {
   check('noindex', `${url}: an active <meta name="robots"> carries noindex`, robots.some((c) => c.toLowerCase().split(',').map((d) => d.trim()).includes('noindex')), robots.join(' | ') || 'no active robots tag');
   await context.close();
 }
-for (const url of ['/api.html', '/lead-magnet.html', '/privacy.html', '/terms.html', '/connect.html']) {
+for (const url of ['/lead-magnet.html', '/privacy.html', '/terms.html', '/connect.html']) {
   const { page, context } = await open(url);
   // Robots directives are case-insensitive ("NOINDEX" counts), so normalise them exactly as the noindex check above does.
   const robots = await page.locator('meta[name="robots"]').evaluateAll((els) => els.map((el) => el.getAttribute('content') ?? ''));
@@ -142,7 +142,7 @@ for (const { url, lang, sections } of flatPages) {
   const hrefs = await page.locator('footer a[href]').evaluateAll((as) => as.map((a) => a.getAttribute('href')).filter((h) => h && h.startsWith('/')));
   const prefix = lang === 'es' ? '/es' : '';
   const expected = ['/solutions/athletes/', '/solutions/coaches/', '/platform/programs/', '/about/'].map((p) => `${prefix}${p}`);
-  check('flat-pages', `${url}: the site footer carries the Aria 12, Aria for Coaches, Programs and About links`, expected.every((h) => hrefs.includes(h)), hrefs.join(' '));
+  check('flat-pages', `${url}: the site footer carries the Aria, Aria for Coaches, Programs and About links`, expected.every((h) => hrefs.includes(h)), hrefs.join(' '));
   for (const href of new Set(hrefs)) {
     const target = new URL(href, server.url);
     const res = await page.goto(target.href, { waitUntil: 'load' });

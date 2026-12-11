@@ -2,6 +2,7 @@
 // No journal text is ever shown to the coach, so the roster has no free-text column.
 import type { Locale } from '../index';
 import type { PageMeta } from './coach-common';
+import { photoSlots } from '../../data/media-slots';
 
 const en = {
   meta: {
@@ -14,7 +15,6 @@ const en = {
     emphasis: 'before practice',
     sub: 'Sleep, steps, check-ins and mindfulness in one daily picture.',
     secondary: 'See how it works',
-    photoAlt: 'A woman athlete lacing her shoes on the edge of a bed at dawn, phone beside her.',
     card: { label: 'Readiness', value: '82', status: 'Ready to train' },
   },
   tracks: {
@@ -99,23 +99,20 @@ const en = {
     rowLabel: 'Mindfulness features',
     cards: [
       {
-        slot: 'f3a-readiness-breathing',
+        slot: photoSlots.readinessCalm[0],
         label: 'Breathing',
-        alt: 'A teenage boy sits cross-legged on a track infield with his eyes closed, taking a slow breath at sunset.',
         description: 'A breathing exercise with the cue "Breathe in" and a 3 minute timer.',
         screen: { title: 'Breathing', cue: 'Breathe in', timer: '3:00' },
       },
       {
-        slot: 'f3b-readiness-journal',
+        slot: photoSlots.readinessCalm[1],
         label: 'Journal',
-        alt: 'A teenage girl writes in a notebook on a locker-room bench with her sports bag beside her.',
         description: 'A journal screen with the prompt "How did practice feel today?"',
         screen: { title: 'Journal', prompt: 'How did practice feel today?', placeholder: 'Write here…' },
       },
       {
-        slot: 'f3c-readiness-mood-checkin',
+        slot: photoSlots.readinessCalm[2],
         label: 'Mood check-in',
-        alt: 'A young woman with earphones looks at her phone from a bus seat on team travel.',
         description: 'A mood check-in screen with five faces to pick from.',
         screen: { title: 'Mood check-in', prompt: 'How are you feeling?', faces: ['Very low', 'Low', 'Okay', 'Good', 'Great'], picked: 3 },
       },
@@ -155,7 +152,6 @@ const es: ReadinessCopy = {
     emphasis: 'antes de que empiece el entrenamiento',
     sub: 'Sueño, pasos, registros diarios y atención plena en una sola imagen diaria.',
     secondary: 'Mira cómo funciona',
-    photoAlt: 'Una atleta se ata los zapatos al borde de la cama al amanecer, con el teléfono a su lado.',
     card: { label: 'Preparación', value: '82', status: 'Listo para entrenar' },
   },
   tracks: {
@@ -240,23 +236,20 @@ const es: ReadinessCopy = {
     rowLabel: 'Funciones de atención plena',
     cards: [
       {
-        slot: 'f3a-readiness-breathing',
+        slot: photoSlots.readinessCalm[0],
         label: 'Respiración',
-        alt: 'Un adolescente sentado con las piernas cruzadas en el césped de la pista, con los ojos cerrados, respira despacio al atardecer.',
         description: 'Un ejercicio de respiración con la indicación "Inhala" y un temporizador de 3 minutos.',
         screen: { title: 'Respiración', cue: 'Inhala', timer: '3:00' },
       },
       {
-        slot: 'f3b-readiness-journal',
+        slot: photoSlots.readinessCalm[1],
         label: 'Diario',
-        alt: 'Una adolescente escribe en un cuaderno en una banca del vestidor, con su bolso deportivo al lado.',
         description: 'Una pantalla de diario con la pregunta "Cómo se sintió el entrenamiento de hoy?"',
         screen: { title: 'Diario', prompt: 'Cómo se sintió el entrenamiento de hoy?', placeholder: 'Escribe aquí…' },
       },
       {
-        slot: 'f3c-readiness-mood-checkin',
+        slot: photoSlots.readinessCalm[2],
         label: 'Registro de ánimo',
-        alt: 'Una joven con audífonos mira su teléfono desde un asiento del autobús durante un viaje del equipo.',
         description: 'Una pantalla de registro de ánimo con cinco caritas para elegir.',
         screen: { title: 'Registro de ánimo', prompt: 'Cómo te sientes?', faces: ['Muy bajo', 'Bajo', 'Normal', 'Bien', 'Muy bien'], picked: 3 },
       },

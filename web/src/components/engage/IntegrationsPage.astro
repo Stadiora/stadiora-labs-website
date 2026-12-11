@@ -6,6 +6,7 @@ import { useEngage } from '../../i18n/pages/engage';
 import { site } from '../../data/site';
 import { contactHref } from './links';
 import Photo from '../ui/Photo.astro';
+import { engageSlots, photoSlots } from '../../data/media-slots';
 import EngageHero from './EngageHero.astro';
 import EngageFinal from './EngageFinal.astro';
 import AlsoInAria from './AlsoInAria.astro';
@@ -27,12 +28,8 @@ const bars = [86, 64, 74];
   sub={g.sub}
   ctas={[{ label: g.ctaPrimary, href: site.signUp }]}
 >
-  <div slot="after">
-    <p class="live__coming">{g.coming}</p>
-  </div>
-
   <div slot="media" class="media-frame eg-ih" aria-hidden="true">
-    <img class="eg-ih__bg" src="/home/img/panel-wrist-closeup-800.webp" alt="" width="800" height="1200" loading="eager" decoding="async" />
+    <img class="eg-ih__bg" src={engageSlots.integrations.src} alt="" width={engageSlots.integrations.w} height={engageSlots.integrations.h} loading="eager" decoding="async" />
     <div class="vid-shade"></div>
     <span class="eg-ih__live"><i class="dot-live"></i>{g.liveLabel}</span>
     <div class="int-orbit eg-ih__orbit">
@@ -95,7 +92,7 @@ const bars = [86, 64, 74];
       </div>
       <div class="eg-mine__photo rv">
         <div class="eg-mine__clip">
-          <Photo slot="f9-integrations" ratio="4/3" sizes="(max-width: 1024px) 90vw, 520px" widths={[480, 800, 1200]} alt={g.photoAlt} locale={locale} />
+          <Photo slot={photoSlots.integrations} ratio="4/3" sizes="(max-width: 1024px) 90vw, 520px" widths={[480, 800, 1200]} pos="55% 28%" locale={locale} />
         </div>
       </div>
     </article>

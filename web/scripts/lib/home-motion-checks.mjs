@@ -10,6 +10,12 @@
 // Groups (HOME_ONLY): "autoplay" (behaviour meter), "hidden-tab" (CSS loops against a hidden tab), "flip" (reduced
 // motion switched on mid-scene), "hero-pointer" (the hero under the pointer, at a fixed phase of its cycle), "iris" (the CTA ring turns, by pixel diff). HOME_HOSTS=hero,pil-grid narrows the meter to hosts whose label contains one of them.
 
+// The fewest autoplayer hosts and clips the home may have (also read by home-checks.mjs). Seven clips came off with the
+// AI-made media (engage-bg, the two hero tiles, the reel and three pillar clips), leaving ai-bg, pillar-nutrition and the
+// two night-stadium clips.
+export const MIN_HOSTS = 17;
+export const MIN_CLIPS = 4;
+
 // ---- in-page functions (serialised into the page, so they must stay self-contained)
 
 // Start counting everything that moves inside the host. Read it back with meterRead. With `cssLoops` false the CSS keyframe
@@ -463,7 +469,7 @@ export async function motionChecks({ open, check, sleep, metrics, on, pathFor, h
     });
 
     const n = hosts.length;
-    check('autoplay', `behaviour: every autoplayer visibly moves while it is running (${n} hosts measured)`, (n >= 20 || wanted) && problems.control.length === 0, problems.control.join('; ') || `${n - notShown.length} hosts${notShown.length ? `; ${notShown.length} clips on unselected tabs are hidden and left to their tab list` : ''}`);
+    check('autoplay', `behaviour: every autoplayer visibly moves while it is running (${n} hosts measured)`, (n >= MIN_HOSTS || wanted) && problems.control.length === 0, problems.control.join('; ') || `${n - notShown.length} hosts${notShown.length ? `; ${notShown.length} clips on unselected tabs are hidden and left to their tab list` : ''}`);
     check('autoplay', 'behaviour: every autoplayer shows activity again after each pause (measured, not the data-ap flag)', problems.resume.length === 0, problems.resume.join('; '));
     check('autoplay', `behaviour: everything inside an autoplayer keeps moving, changing, playing and advancing while the pointer is over it (data-ap stays on; ${probed.hover} hosts probed, ${probed.loopOnly.length} of them held to their CSS loops only)`, problems.hover.length === 0 && (probed.hover >= 15 || wanted), problems.hover.join('; ') || `${probed.hover} hosts`);
     check('autoplay', `behaviour: everything inside an autoplayer keeps moving after a mouse click in it, and a click on a tab selects it (${probed.click} hosts clicked, ${probed.tabs} on a tab; at least 15 and 1 expected)`, problems.click.length === 0 && ((probed.click >= 15 && probed.tabs >= 1) || wanted), `${problems.click.join('; ') || `${probed.click} hosts clicked`}${probed.clickSkipped.length ? ` [no safe click point: ${probed.clickSkipped.join(', ')}]` : ''}`);

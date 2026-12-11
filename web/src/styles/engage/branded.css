@@ -282,7 +282,7 @@
 }
 
 @media (max-width: 720px) {
-  /* three icons share one row, spread edge to edge */
+  /* the app icons share one row, spread edge to edge */
   .eg-same__icons {
     flex-wrap: nowrap;
     gap: 12px;

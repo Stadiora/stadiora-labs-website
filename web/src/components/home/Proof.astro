@@ -3,12 +3,14 @@ import '../../styles/home/proof.css';
 import type { Locale } from '../../i18n';
 import { contactHref } from '../../lib/links';
 import { homeProof } from '../../i18n/pages/home-proof';
+import { homeSlots } from '../../data/media-slots';
 
 interface Props {
   locale: Locale;
 }
 const { locale } = Astro.props;
 const t = homeProof[locale];
+const { lg, sm } = homeSlots.proof;
 
 // Words are real text separated by real spaces; the script only dims and lights them.
 const words = t.quote.split(' ').map((w) => ({ w, hl: t.highlight.includes(w.toLowerCase()) }));
@@ -31,12 +33,12 @@ const words = t.quote.split(' ').map((w) => ({ w, hl: t.highlight.includes(w.toL
     <div class="proof-card rv">
       <div class="proof-photo">
         <img
-          src="/home/img/proof-masters-back-800.webp"
-          srcset="/home/img/proof-masters-back-480.webp 480w, /home/img/proof-masters-back-800.webp 800w"
+          src={lg.src}
+          srcset={`${sm.src} ${sm.w}w, ${lg.src} ${lg.w}w`}
           sizes="(max-width: 1080px) 100vw, 36vw"
           alt={t.photoAlt}
-          width="800"
-          height="1200"
+          width={lg.w}
+          height={lg.h}
           loading="lazy"
           decoding="async"
         />

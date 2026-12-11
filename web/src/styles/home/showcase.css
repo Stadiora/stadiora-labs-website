@@ -157,7 +157,6 @@
 .int-orbit .sat .ic{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;flex:none}
 .int-orbit .ic-apple{background:#FFE4EA}
 .int-orbit .ic-hc{background:#E3F6EA}
-.int-soon{position:absolute;left:12px;right:12px;bottom:22px;text-align:center;font-size:13px;color:#C9D2E0;text-shadow:0 1px 8px rgba(0,0,0,.6)}
 
 /* ---------- engage: live phone ---------- */
 .en-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:stretch}
@@ -262,7 +261,8 @@
 .app-scr .tc-s{display:block;color:#5B6678}
 .app-scr .tc-ready{display:flex;align-items:center;gap:10px}
 .app-scr .tc-ok{display:block;color:#047857;font-weight:600}
-.app-scr .hl{height:110px;border-radius:16px;margin-top:12px;background-color:rgba(255,255,255,.2);background-image:var(--img);background-size:cover;background-position:center}
+/* The app's header photo (--img), over a drawn header for a brand without one: the bend of a track in white lanes. */
+.app-scr .hl{height:110px;border-radius:16px;margin-top:12px;background-color:rgba(255,255,255,.14);background-image:var(--img),repeating-radial-gradient(ellipse 150% 130% at 0 135%,transparent 0 13px,rgba(255,255,255,.34) 13px 15px),linear-gradient(135deg,rgba(255,255,255,.26),rgba(255,255,255,0) 70%);background-size:cover,auto,auto;background-position:center}
 .ap-labels{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:28px 0 0;padding:0;list-style:none}
 .ap-lab{display:flex;flex-direction:column;gap:4px;padding:14px 16px;border-radius:16px;border:1px solid var(--panel-line);transition:border-color 300ms,background-color 300ms}
 .ap-lab:last-child:nth-child(odd){grid-column:1/-1}

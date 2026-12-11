@@ -7,13 +7,14 @@ export interface Person {
   bio: string;
   /** Profile link; people without a public profile omit it and the card shows no link. */
   href?: string;
-  /** Portraits exist only for four people. The rest use initials, never a generated face. */
+  /** Portraits exist only for three people. The rest use initials, never a generated face. */
   portrait?: 'anthony' | 'ian' | 'joel';
 }
 
 const links = {
   anthony: 'https://www.linkedin.com/in/anthonyrugama',
   ian: 'https://www.linkedin.com/in/irowe12',
+  brandon: 'https://worldathletics.org/athletes/mexico/brandon-heredia-14903309',
   joel: 'https://www.transfermarkt.com/joel-campbell/profil/spieler/131248',
   michelle: 'https://www.linkedin.com/in/michelle-allen-cr',
   marco: 'https://www.linkedin.com/in/marco-saenz-605aba42',
@@ -67,7 +68,8 @@ const en = {
         id: 'brandon',
         name: 'Brandon Heredia',
         role: 'Chief Performance Officer',
-        bio: "Mexican Olympic athlete with a master's in high performance.",
+        bio: "Mexican sprinter, five-time national champion, with a master's in high performance.",
+        href: links.brandon,
       },
       {
         id: 'joel',
@@ -135,6 +137,11 @@ const en = {
       },
     ] as Person[],
   },
+  reach: {
+    title: 'Talk to us',
+    text: 'Each region has one person to write to or call.',
+    linkedin: 'Stadiora Labs on LinkedIn',
+  },
   work: {
     title: 'Work with us',
     text: 'If you coach, run a school or a club, or want to partner or invest, write to us.',
@@ -186,7 +193,8 @@ const es: AboutCopy = {
         id: 'brandon',
         name: 'Brandon Heredia',
         role: 'Director de Rendimiento',
-        bio: 'Atleta olímpico mexicano con maestría en alto rendimiento.',
+        bio: 'Velocista mexicano, cinco veces campeón nacional, con maestría en alto rendimiento.',
+        href: links.brandon,
       },
       {
         id: 'joel',
@@ -253,6 +261,11 @@ const es: AboutCopy = {
         href: links.charlie,
       },
     ],
+  },
+  reach: {
+    title: 'Habla con nosotros',
+    text: 'Cada región tiene una persona a quien escribir o llamar.',
+    linkedin: 'Stadiora Labs en LinkedIn',
   },
   work: {
     title: 'Trabaja con nosotros',

@@ -1,53 +1,34 @@
-// Photo sets for the two hero conveyors (all of them already ship in public/home/img; none has words in it).
-const IMG = '/home/img/';
+// Photo sets for the two hero conveyors: the owner's event photos and kept detail shots from src/data/media-slots.ts.
+// No photo appears twice on a page (each lane loops its own tiles; that repeat is the animation, not a second photo).
+import { kept, real, type Still } from '../../data/media-slots';
 
-export interface ConveyorTile {
-  src: string;
+export interface ConveyorTile extends Still {
   shape: 'sq' | 'p45';
-  w: number;
-  h: number;
 }
-const t = (name: string, shape: 'sq' | 'p45', w: number, h: number): ConveyorTile => ({ src: `${IMG}${name}.webp`, shape, w, h });
+const sq = (s: Still): ConveyorTile => ({ ...s, shape: 'sq' });
+const p45 = (s: Still): ConveyorTile => ({ ...s, shape: 'p45' });
+
+/** One centre-lane block on the schools hero: a small square, the big 4:5 photo the lane centres, a small 4:5. */
+export interface ConveyorBlock {
+  sm: Still;
+  big: Still;
+  p45: Still;
+}
 
 /** Schools: the centre lane steps through one block per swapped team word (track, soccer, strength); the side lanes are the school day. */
 export const schoolsConveyor = {
-  blocks: ['hero4-track-and-field', 'hero3-soccer-academies', 'hero5-gyms-and-studios'],
-  laneA: [
-    t('hero2-high-school-teams-tile-4x5-480', 'p45', 480, 600),
-    t('S1-schools-800', 'sq', 800, 600),
-    t('hero7-universities-tile-4x5-480', 'p45', 480, 600),
-    t('night-huddle-800', 'sq', 800, 533),
-    t('bd-coach-cyan-800', 'p45', 800, 1200),
-    t('hero2-high-school-teams-tile-1x1-480', 'sq', 480, 480),
-  ],
-  laneB: [
-    t('hero2-high-school-teams-big-560', 'p45', 560, 700),
-    t('hero4-track-and-field-tile-1x1-480', 'sq', 480, 480),
-    t('bd-sprinter-violet-800', 'p45', 800, 1200),
-    t('hero3-soccer-academies-tile-1x1-480', 'sq', 480, 480),
-    t('proof-masters-back-480', 'p45', 480, 720),
-    t('hero5-gyms-and-studios-tile-1x1-480', 'sq', 480, 480),
-  ],
+  blocks: [
+    { sm: real.sprintFinish.sq, big: real.medals.big, p45: real.blocks.p45 },
+    { sm: kept.soccerBoot, big: real.afterRace.p45Lg, p45: real.womenPodium.p45 },
+    { sm: kept.barbellGrip, big: real.kneeling.big, p45: kept.mastersBackSm },
+  ] satisfies ConveyorBlock[],
+  laneA: [p45(real.podiumTrio.p45), sq(kept.bowl), p45(real.flag.p45), sq(kept.clipboard)],
+  laneB: [p45(kept.spikes), sq(real.group.sq), p45(kept.wrist), sq(kept.mealPhoto)],
 };
 
-/** Teams and clubs: three lanes of soccer-led photos (no swap on that page, so every lane just loops). */
+/** Teams and clubs: three lanes that only loop (no swap on that page). The start-blocks photo is the squad-feed backdrop. */
 export const clubsConveyor = {
-  laneA: [
-    t('hero3-soccer-academies-big-560', 'p45', 560, 700),
-    t('cv-bowl-flash-480', 'sq', 480, 480),
-    t('bd-soccer-mint-800', 'p45', 800, 1200),
-    t('hero3-soccer-academies-tile-1x1-480', 'sq', 480, 480),
-  ],
-  laneB: [
-    t('night-huddle-800', 'sq', 800, 533),
-    t('hero3-soccer-academies-tile-4x5-480', 'p45', 480, 600),
-    t('hero2-high-school-teams-tile-1x1-480', 'sq', 480, 480),
-    t('hero1-coaches-big-560', 'p45', 560, 700),
-  ],
-  laneC: [
-    t('bd-soccer-mint-800', 'p45', 800, 1200),
-    t('hero3-soccer-academies-tile-1x1-480', 'sq', 480, 480),
-    t('hero3-soccer-academies-big-560', 'p45', 560, 700),
-    t('cv-bowl-flash-480', 'sq', 480, 480),
-  ],
+  laneA: [p45(real.afterRace.p45), sq(kept.soccerBoot), p45(real.womenPodium.p45), sq(kept.bowl)],
+  laneB: [sq(real.group.sq), p45(real.medals.p45), sq(kept.barbellGrip), p45(real.podiumTrio.p45)],
+  laneC: [sq(real.sprintFinish.sq), p45(real.flag.p45), sq(kept.clipboard), p45(real.kneeling.p45)],
 };

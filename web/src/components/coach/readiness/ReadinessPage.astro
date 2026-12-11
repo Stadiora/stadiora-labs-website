@@ -3,6 +3,7 @@ import { readinessCopy } from '../../../i18n/pages/readiness';
 import type { Locale } from '../../../i18n';
 import ReadinessCard from '../../ui/ReadinessCard.astro';
 import CoachHero from '../CoachHero.astro';
+import { coachSlots } from '../../../data/media-slots';
 import CoachFinal from '../CoachFinal.astro';
 import Accordion from '../Accordion.astro';
 import HoverRevealRow from '../HoverRevealRow.astro';
@@ -34,12 +35,10 @@ const p = c.phones;
     emphasis={c.hero.emphasis}
     sub={c.hero.sub}
     secondary={{ label: c.hero.secondary, href: `#${c.tracks.id}` }}
-    clip="coach-readiness"
+    media={coachSlots.readiness}
   >
     <Fragment slot="overlay">
-      <div class="rd-pop reading" data-depth="14">
-        <ReadinessCard label={c.hero.card.label} value={c.hero.card.value} status={c.hero.card.status} animate />
-      </div>
+      {/* The hero frame is a real Readiness by Aria capture, so its own score stands in for a drawn card here. */}
       <div class="cf-chip glass rd-breath" style="right:5%;top:9%;--fd:-3s" data-depth="18">
         <i class="rd-breath__orb"></i>
         <span><b>{c.calm.cards[0].label}</b><small>{c.calm.cards[0].screen.cue}</small></span>
@@ -113,23 +112,6 @@ const p = c.phones;
 </div>
 
 <style>
-  .rd-pop {
-    position: absolute;
-    left: 5%;
-    bottom: 15%;
-    width: min(236px, 62%);
-    border-radius: var(--r-md);
-    background: none;
-    animation: cfFloat 7s ease-in-out infinite;
-  }
-  .rd-pop :global(.rcard) {
-    width: 100%;
-    padding: 14px 18px 16px;
-  }
-  .rd-pop :global(.rcard__value) {
-    font-size: 48px;
-    line-height: 54px;
-  }
   .rd-stage-pop {
     position: absolute;
     left: 4%;
@@ -198,7 +180,6 @@ const p = c.phones;
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    .rd-pop,
     .rd-stage-pop,
     .rd-breath__orb {
       animation: none;

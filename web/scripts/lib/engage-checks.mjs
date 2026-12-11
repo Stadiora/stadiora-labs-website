@@ -260,22 +260,19 @@ export async function engageChecks({ open, check, shot, sleep, settle, checksOnl
       await page.context().close();
     }
 
-    // Integrations: Coming line has no links and no logos.
+    // Integrations: no promise of a connection Aria does not have (the old "Coming: Garmin, Strava, Polar" line).
     if (on('integrations')) {
       const page = await open({ width: 1440, height: 900 }, `${base}/platform/integrations/`);
-      const coming = await page.evaluate(() => {
-        const p = [...document.querySelectorAll('p')].find((x) => /garmin/i.test(x.textContent));
-        return { text: p?.textContent?.trim() ?? '', links: p?.querySelectorAll('a, img, svg').length ?? -1 };
-      });
-      check(group, `${lang}/integrations: Garmin, Strava and Polar are plain text, no links or logos`, coming.links === 0 && /garmin.*strava.*polar/i.test(coming.text), JSON.stringify(coming));
+      const named = await page.evaluate(() => document.querySelector('main')?.innerText.match(/garmin|strava|polar|coming|pr[oó]ximamente/gi) ?? []);
+      check(group, `${lang}/integrations: names no unconnected service and promises nothing as coming`, named.length === 0, named.join(', '));
       await page.context().close();
     }
 
-    // Branded: the fan shows the three apps.
+    // Branded: the fan shows the two live apps.
     if (on('custom-branded-apps')) {
       const page = await open({ width: 1440, height: 900 }, `${base}/platform/custom-branded-apps/`);
       const apps = await page.evaluate(() => [...document.querySelectorAll('.fan__item')].map((li) => li.querySelector('.bp__name')?.textContent?.trim()));
-      check(group, `${lang}/branded: the fan shows Run with Aria, Aria 12 and FitMG, in that order`, JSON.stringify(apps) === JSON.stringify(['Run with Aria', 'Aria 12', 'FitMG']), apps.join(' | '));
+      check(group, `${lang}/branded: the fan shows Run with Aria and FitMG, in that order`, JSON.stringify(apps) === JSON.stringify(['Run with Aria', 'FitMG']), apps.join(' | '));
       await page.context().close();
     }
   }

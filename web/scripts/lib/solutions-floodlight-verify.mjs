@@ -27,10 +27,11 @@ const decode = (s) => s.replaceAll('&quot;', '"').replaceAll('&#39;', "'").repla
 const textOf = (s) => s.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
 
 export function verifySolutionsFloodlight({ dist, fail }) {
-  // ---- the lane's own clips (public/solutions/media): WebM, MP4 and a WebP poster each, inside the budget
+  // ---- the lane's own clips (public/solutions/media): WebM, MP4 and a WebP poster each, inside the budget. The lane has
+  // none since the AI-made sx-coaches clip came off; a page that points at /solutions/media/ then fails the per-video
+  // file check below, so a missing folder is fine on its own.
   const mediaDir = join(dist, 'solutions', 'media');
-  if (!existsSync(mediaDir)) fail('solutions/media: missing (the lane clips are served from dist/solutions/media)');
-  else {
+  if (existsSync(mediaDir)) {
     const files = readdirSync(mediaDir);
     for (const stem of new Set(files.map((f) => f.replace(/\.(webm|mp4|webp)$/, '')))) {
       if (!stem.startsWith('sx-')) fail(`solutions/media/${stem}: lane clips are named sx-*`);

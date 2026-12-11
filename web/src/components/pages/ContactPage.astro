@@ -3,9 +3,10 @@ import SolutionsPage from '../../layouts/SolutionsPage.astro';
 import SxHero from '../solutions/SxHero.astro';
 import FinalNight from '../solutions/FinalNight.astro';
 import Photo from '../ui/Photo.astro';
+import { photoSlots } from '../../data/media-slots';
 import Icon from '../ui/Icon.astro';
 import { contact } from '../../i18n/pages/contact';
-import { altFor, common } from '../../i18n/pages/common';
+import { common } from '../../i18n/pages/common';
 import { SHOW_PRICING, site } from '../../data/site';
 import { hrefFor } from '../../data/nav';
 import { useDict, type Locale } from '../../i18n';
@@ -122,7 +123,7 @@ const regions = [
 
       <aside class="contact__side" aria-label={c.chat.title} data-section data-sx-contact>
         <figure class="sx-ph">
-          <Photo slot="c2-contact-coach" ratio="4/5" sizes="(max-width: 900px) 92vw, 640px" alt={altFor('c2-contact-coach', locale)} />
+          <Photo slot={photoSlots.contact} ratio="4/5" sizes="(max-width: 900px) 92vw, 640px" pos="50% 30%" locale={locale} />
           <svg class="sx-ph__ring" viewBox="0 0 400 500" aria-hidden="true" data-decorative>
             <ellipse cx="200" cy="250" rx="190" ry="140"></ellipse>
             <circle class="sx-ph__dot" r="8" fill="#00BEF3"></circle>

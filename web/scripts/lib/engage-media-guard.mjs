@@ -7,21 +7,28 @@
 // browser (engage-motion-checks.mjs), so a script that swaps a source at runtime is caught as well as a markup edit.
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
+import { judgeHeroStill } from './hero-still.mjs';
 import { TEXT_FREE_MEDIA } from './home-verify.mjs';
 
 // The text-free list is the home's (scripts/lib/home-verify.mjs): it holds a hash of every clip's WebM, MP4 and poster, and
 // verifyHomeMedia fails a clip that is not listed or whose content changed. This guard adds what that cannot see: which clips an
 // engage page actually loads, and that each slot plays the right one.
 
-/** The clip each page's hero plays (null: the hero has no video). Every page closes with FINAL_CLIP. */
+/** The clip each page's hero plays (null: the hero has no video). Every page closes with FINAL_CLIP. The messaging and
+ *  guardian heroes show one of the owner's photos instead (engageSlots in src/data/media-slots.ts). */
 export const HERO_CLIP = {
-  messaging: 'engage-bg',
-  'guardian-portal': 'tile-hurdler',
+  messaging: null,
+  'guardian-portal': null,
   teams: 'night-stadium',
   'custom-branded-apps': null,
   integrations: null,
 };
 export const FINAL_CLIP = 'night-stadium';
+/** The photo a clip-less hero shows in place of its removed clip, exactly as engageSlots names it. */
+export const HERO_STILL = {
+  messaging: { webp: '/photos/r10-group-track-curve-aerial-l1610-1200.webp', avif: '/photos/r10-group-track-curve-aerial-l1610-1200.avif' },
+  'guardian-portal': { webp: '/photos/r05-flag-stadium-l1610-1200.webp', avif: '/photos/r05-flag-stadium-l1610-1200.avif' },
+};
 
 const mediaFile = /^\/home\/media\/([\w-]+)\.(webm|mp4|webp)$/;
 const sameType = { webm: 'video/webm', mp4: 'video/mp4' };
@@ -109,4 +116,11 @@ export function verifyEngageMedia({ html, file, slug, dist, fail }) {
   const count = (kind) => videos.filter((v) => v.kind === kind).length;
   if (count('hero') !== (HERO_CLIP[slug] ? 1 : 0)) fail(`${file}: the hero needs ${HERO_CLIP[slug] ? `one ${HERO_CLIP[slug]} video` : 'no video'} (found ${count('hero')})`);
   if (count('final') !== 1) fail(`${file}: needs exactly one closing video (found ${count('final')})`);
+
+  // 3. A hero whose clip was removed shows the replacement photo, and only that one.
+  if (HERO_STILL[slug]) {
+    const hero = html.match(/<section\b[^>]*\bclass="[^"]*\beg-hero\b[^"]*"[^>]*>[\s\S]*?<\/section>/)?.[0] ?? '';
+    if (!hero) fail(`${file}: no .eg-hero section`);
+    else for (const problem of judgeHeroStill(hero, HERO_STILL[slug], exists)) fail(`${file}: the hero ${problem}`);
+  }
 }

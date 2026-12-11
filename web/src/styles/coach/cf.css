@@ -98,6 +98,19 @@ html:not(.js) .cf-page .rv-mask {
 .cf-frame > .vid-shade {
   background: linear-gradient(180deg, rgb(4 10 26 / 0.05), rgb(4 10 26 / 0.5));
 }
+/* A product capture (coachSlots `contain` in src/data/media-slots.ts) shows whole on the frame's dark ground, lit by the
+   page accent, with no shade over the screen. */
+.cf-frame:has(> .cf-still--contain) {
+  background: radial-gradient(70% 80% at 50% 60%, color-mix(in srgb, var(--ac) 30%, #040a1a), #040a1a);
+}
+.cf-frame > .cf-still--contain img {
+  box-sizing: border-box;
+  padding: 6% 5%;
+  object-fit: contain;
+}
+.cf-frame > .cf-still--contain + .vid-shade {
+  display: none;
+}
 .cf-frame .cf-overlay {
   position: absolute;
   inset: 0;

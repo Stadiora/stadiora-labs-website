@@ -3,6 +3,7 @@ import { nutritionCopy } from '../../../i18n/pages/nutrition';
 import { coachCommon } from '../../../i18n/pages/coach-common';
 import type { Locale } from '../../../i18n';
 import CoachHero from '../CoachHero.astro';
+import { coachSlots } from '../../../data/media-slots';
 import CoachFinal from '../CoachFinal.astro';
 import StepFlow from '../StepFlow.astro';
 import AlsoInAria from '../AlsoInAria.astro';
@@ -29,7 +30,7 @@ const common = coachCommon[locale];
     emphasis={c.hero.emphasis}
     sub={c.hero.sub}
     secondary={{ label: c.hero.secondary, href: `#${c.flow.id}` }}
-    clip="coach-nutrition"
+    media={coachSlots.nutrition}
   >
     <div slot="overlay" class="nu-meal reading" data-depth="14">
       <MealPopCard copy={c.hero.meal} />

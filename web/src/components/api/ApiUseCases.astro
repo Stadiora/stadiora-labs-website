@@ -1,13 +1,13 @@
 ---
 import type { ApiCopy } from '../../i18n/pages/api';
+import { apiSlots } from '../../data/media-slots';
 
 interface Props {
   copy: ApiCopy;
 }
 const t = Astro.props.copy.uc;
 const num = (i: number) => String(i + 1).padStart(2, '0');
-const img = (n: string) => ({ src: `/home/img/${n}-800.webp`, big: n.startsWith('hero3') ? `/home/img/${n}-800.webp` : `/home/img/${n}-1600.webp` });
-const photos = ['panel-phone-locker', 'cine-team-floodlight', 'panel-wrist-closeup', 'cine-readiness', 'panel-sprinter-night', 'hero3-soccer-academies-big'];
+const photos = apiSlots.useCases;
 const pos = ['--tx:-34px;--ty:52%', '--tx:-34px;--ty:56%', '--tx:-34px;--ty:50%', '--tx:-34px;--ty:54%', '--tx:-34px;--ty:54%', '--tx:-34px;--ty:56%'];
 ---
 
@@ -45,13 +45,13 @@ const pos = ['--tx:-34px;--ty:52%', '--tx:-34px;--ty:56%', '--tx:-34px;--ty:50%'
       <div class="uc-media media-frame" aria-hidden="true">
         {
           t.pops.map((p, i) => {
-            const im = img(photos[i]);
+            const im = photos[i];
             return (
               <figure class:list={['uc-fig', i === 0 && 'on']} data-uc-fig>
                 {i === 0 ? (
-                  <img src={im.src} srcset={`${im.src} 800w, ${im.big} 1600w`} sizes="(max-width:900px) 100vw, 640px" width="800" height="1000" alt="" loading="lazy" decoding="async" />
+                  <img src={im.src} width={im.w} height={im.h} alt="" loading="lazy" decoding="async" />
                 ) : (
-                  <img data-src={im.big} alt="" decoding="async" style={i === 3 ? 'object-position:70% 50%' : undefined} />
+                  <img data-src={im.src} alt="" decoding="async" />
                 )}
                 <div class="pop uc-pop" style={pos[i]} data-depth="24">
                   <p class="pk">{p.k}</p>

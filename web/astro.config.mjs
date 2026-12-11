@@ -51,8 +51,8 @@ export default defineConfig({
       // The case-study index is noindex until there is a real story to show, so it stays out of the sitemap.
       // The pricing URLs are redirect stubs while SHOW_PRICING is false, so they stay out too.
       filter: (page) => !page.includes('/resources/case-studies/') && !page.endsWith('/404/') && !/\.html\/$/.test(page) && (SHOW_PRICING || !/\/pricing\/$/.test(page)),
-      // The flat .html pages are listed here once (their directory-style twins are filtered above). The carried legacy pages that should be indexed (connect is the public link hub). Investors, the business cards and the redirect stubs stay out.
-      customPages: ['connect.html', 'lead-magnet.html', 'lead-magnet-es.html', 'api.html', 'api-es.html', 'privacy.html', 'terms.html'].map((p) => `https://stadioralabs.com/${p}`),
+      // The flat .html pages are listed here once (their directory-style twins are filtered above). The carried legacy pages that should be indexed (connect is the public link hub). Investors, the business cards and the redirect stubs stay out, and so does the API reference (api.html, api-es.html), which is noindex while the API is not open to outside developers.
+      customPages: ['connect.html', 'lead-magnet.html', 'lead-magnet-es.html', 'privacy.html', 'terms.html'].map((p) => `https://stadioralabs.com/${p}`),
       i18n: { defaultLocale: 'en', locales: { en: 'en', es: 'es' } },
     }),
   ],

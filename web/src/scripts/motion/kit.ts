@@ -344,7 +344,8 @@ export interface AutoTabs {
   readonly index: number;
 }
 
-export function autotabs(rootEl: HTMLElement): AutoTabs {
+/** `freeze` holds the panels' own transitions while the tabs are paused (see AutoplayerOptions.freeze). */
+export function autotabs(rootEl: HTMLElement, freeze?: AutoplayerOptions['freeze']): AutoTabs {
   const tabs = $$<HTMLElement>('[role="tab"]', rootEl);
   const panels = $$<HTMLElement>('[data-panel]', rootEl);
   const dur = Number(rootEl.dataset.at) || 6000;
@@ -376,6 +377,7 @@ export function autotabs(rootEl: HTMLElement): AutoTabs {
       }
     });
     rootEl.dispatchEvent(new CustomEvent('at:change', { detail: { i, user } }));
+    ap.hold();
   };
 
   const loop = (t: number) => {
@@ -390,6 +392,7 @@ export function autotabs(rootEl: HTMLElement): AutoTabs {
 
   const ap = autoplayer(rootEl, {
     threshold: 0.35,
+    freeze,
     play: () => {
       last = 0;
       raf = requestAnimationFrame(loop);

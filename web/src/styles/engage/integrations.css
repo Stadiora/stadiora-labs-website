@@ -72,13 +72,6 @@
   opacity: 0;
   white-space: nowrap;
 }
-.live__coming {
-  margin: 22px 0 0;
-  color: #b7c2d4;
-  font-size: 18px;
-  line-height: 26px;
-}
-
 /* source cards */
 .eg-int__grid {
   display: grid;
