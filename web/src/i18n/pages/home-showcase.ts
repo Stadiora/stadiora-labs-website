@@ -173,7 +173,7 @@ const en: ShowcaseCopy = {
   },
   measure: {
     label: 'Measure and adapt',
-    title: 'Track, analyze, adapt. Every session.',
+    title: 'Track every session and adapt the plan.',
     tabsLabel: 'What you can track',
     tabs: [
       { t: 'Readiness', p: 'Sleep, soreness and mood in one daily picture, before practice starts.' },
@@ -290,7 +290,7 @@ const en: ShowcaseCopy = {
       h: 'Guardian portal',
       p: 'Keep families in the loop.',
       child: 'Mateo · U16',
-      week: 'This week: 4 sessions',
+      week: '4 sessions this week',
       coach: 'Coach Ana',
       msg: 'Great effort on Tuesday!',
       consent: 'Travel consent',
@@ -445,13 +445,13 @@ const es: ShowcaseCopy = {
   },
   measure: {
     label: 'Mide y adapta',
-    title: 'Mide, analiza, adapta. En cada sesión.',
+    title: 'Mide cada sesión y adapta el plan.',
     tabsLabel: 'Qué puedes medir',
     tabs: [
       { t: 'Preparación', p: 'Sueño, molestias y ánimo en una sola imagen diaria, antes de empezar el entrenamiento.' },
       { t: 'Carga de entrenamiento', p: 'Mira cómo se acumula la carga de la semana antes de que sea demasiado.' },
       { t: 'Metas', p: 'Fija una meta con el atleta y mira cómo se llena el anillo.' },
-      { t: 'Check-ins', p: 'El check-in diario pregunta por el sueño, el ánimo y cómo están las piernas. Toma segundos.' },
+      { t: 'Registros diarios', p: 'El registro diario pregunta por el sueño, el ánimo y cómo están las piernas. Toma segundos.' },
       { t: 'Integraciones', p: 'Se sincroniza con Apple Health y Health Connect.' },
     ],
     slides: {
@@ -467,9 +467,9 @@ const es: ShowcaseCopy = {
       goal: { alt: 'Un vallista saltando una valla en la pista.', h: 'Meta', text: 'Correr 400 m en menos de 58 s' },
       checkin: {
         alt: 'Un atleta en el vestuario después del entrenamiento, con el teléfono en la mano.',
-        who: 'Check-in de Valeria',
+        who: 'Registro de Valeria',
         when: 'Hoy, 6:42 am',
-        h: 'Check-in',
+        h: 'Registro diario',
         rows: [
           ['Sueño', '7 h 40 min'],
           ['Ánimo', 'Bien'],
@@ -492,9 +492,9 @@ const es: ShowcaseCopy = {
     tabs: ['Chat 1:1', 'Muro del equipo', 'Difusión a grupos', 'Anuncios'],
     phone: {
       chat: {
-        name: 'Coach Daniela',
+        name: 'Entrenadora Daniela',
         sub: 'Grupo de velocidad',
-        who: 'Coach Daniela',
+        who: 'Entrenadora Daniela',
         m1: 'Trote suave hoy, 30 min. Cómo van esas piernas?',
         m2: 'Aún algo cargadas, pero lista para el jueves 💪',
         m3: 'Perfecto. Hielo al terminar y a dormir temprano.',
@@ -503,7 +503,7 @@ const es: ShowcaseCopy = {
       feed: {
         name: 'Muro del equipo',
         sub: 'Grupo de velocidad · 18',
-        author: 'Coach Daniela',
+        author: 'Entrenadora Daniela',
         post: 'Grandes relevos esta noche. Orgullosa de este grupo.',
         marta: 'Marta',
         comment: 'Qué último tramo 🚀',
@@ -562,8 +562,8 @@ const es: ShowcaseCopy = {
       h: 'Portal de tutores',
       p: 'Mantén a las familias al tanto.',
       child: 'Mateo · Sub-16',
-      week: 'Esta semana: 4 sesiones',
-      coach: 'Coach Ana',
+      week: '4 sesiones esta semana',
+      coach: 'Entrenadora Ana',
       msg: 'Gran esfuerzo el martes!',
       consent: 'Permiso de viaje',
       signed: 'Firmado ✓',
@@ -575,7 +575,7 @@ const es: ShowcaseCopy = {
       p: 'Los tutores dan el consentimiento. Los administradores no pueden anularlo.',
       rows: [
         { name: 'Consentimiento del tutor', st: 'Dado', tone: 'ok' },
-        { name: 'Comparte preparación con', st: 'Coach Ana', tone: 'cyan' },
+        { name: 'Comparte preparación con', st: 'Entrenadora Ana', tone: 'cyan' },
         { name: 'Comparte nutrición con', st: 'Nadie', tone: 'grey' },
       ],
     },
@@ -604,12 +604,12 @@ const es: ShowcaseCopy = {
         h: 'Plantilla · Fútbol femenino',
         rows: [
           ['Ana R.', 'Lista', 'ok'],
-          ['Lucía M.', 'Falta check-in', 'warn'],
+          ['Lucía M.', 'Falta el registro', 'warn'],
           ['Sofía P.', 'Lista', 'ok'],
         ],
       },
       checkin: {
-        h: 'Formulario de check-in',
+        h: 'Formulario de registro diario',
         rows: [
           ['Sueño', '7 h 40 min'],
           ['Ánimo', 'Bien'],
@@ -640,7 +640,7 @@ const es: ShowcaseCopy = {
     yourApp: 'Tu app aquí',
     today: 'HOY',
     session: 'Tempo · 6 × 200 m',
-    coach: 'Coach Daniela · 4:30 pm',
+    coach: 'Entrenadora Daniela · 4:30 pm',
     readiness: 'Preparación 82',
     ready: 'Listo para entrenar',
   },

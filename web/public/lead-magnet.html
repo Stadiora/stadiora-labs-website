@@ -792,7 +792,7 @@ const PATHS = {
           label: 'Ready to push',
           headline: "You are ready for high-intensity work today.",
           sub: "Sleep, fueling, leg freshness and mental state all look good. Today is a good day to run fast.",
-          rec: "→ <strong>Today's recommendation:</strong> Speed work, acceleration blocks, or competition-pace reps.",
+          rec: "→ <strong>Today</strong>, choose speed work, acceleration blocks, or competition-pace reps.",
           urgency: "<strong>Green days are for speed work.</strong> A daily readiness check shows you when to push and when to back off."
         },
         yellow: {
@@ -801,7 +801,7 @@ const PATHS = {
           label: 'Train with caution',
           headline: "You can train today, but not at full intensity.",
           sub: "One or more signals are below optimal. Pushing max velocity or heavy lifting today carries a higher injury risk for little performance gain.",
-          rec: "→ <strong>Today's recommendation:</strong> Tempo runs, technical drills, or event-specific skill work at 70-80% intensity.",
+          rec: "→ <strong>Today</strong>, choose tempo runs, technical drills, or event-specific skill work at 70-80% intensity.",
           urgency: "<strong>Hard training on a yellow day can delay your next green day.</strong> Keep today easy so the next hard session counts."
         },
         red: {
@@ -810,7 +810,7 @@ const PATHS = {
           label: 'Recovery day',
           headline: "Pushing through today will cost you more than it gives you.",
           sub: "Multiple signals indicate your body hasn't completed its recovery cycle. Hamstring, calf and Achilles injuries are more likely on days like this.",
-          rec: "→ <strong>Today's recommendation:</strong> Active recovery, mobility, pool session, or full rest.",
+          rec: "→ <strong>Today</strong>, choose active recovery, mobility, a pool session, or full rest.",
           urgency: "<strong>Treat a rest day as part of the plan.</strong> Your body adapts while it recovers."
         }
       };
@@ -943,21 +943,21 @@ const PATHS = {
           badge: 'status-green', dotClass: 'dot-green', label: 'Full training',
           headline: "You're ready. Train at full intensity.",
           sub: "Your recovery signals are aligned. Sleep, physical state, match load, and mental readiness are all pointing toward a productive session.",
-          rec: "→ <strong>Today:</strong> Full training at full intensity.",
+          rec: "→ <strong>Today</strong>, run full training at full intensity.",
           urgency: "<strong>Most players train the same way every day.</strong> They miss the days they could push and overload the days they should hold back."
         },
         yellow: {
           badge: 'status-yellow', dotClass: 'dot-yellow', label: 'Modified training',
           headline: "Train today, at lower intensity.",
           sub: "You can train today, but one or more recovery signals suggest full-intensity work carries extra risk for little benefit.",
-          rec: "→ <strong>Today:</strong> Technical work, reduced sprint volume, or positional drills at 70%. Avoid repeated sprint sets.",
+          rec: "→ <strong>Today</strong>, choose technical work, reduced sprint volume, or positional drills at 70%. Avoid repeated sprint sets.",
           urgency: "<strong>Modified training is part of periodisation.</strong> Players who ease off on yellow days avoid more soft tissue injuries."
         },
         red: {
           badge: 'status-red', dotClass: 'dot-red', label: 'Recovery needed',
           headline: "Your body needs recovery, not more load.",
           sub: "Multiple signals indicate your recovery cycle hasn't completed. Training at full intensity today increases soft tissue injury risk significantly.",
-          rec: "→ <strong>Today:</strong> Active recovery, pool work, mobility, or full rest. Protect your next match availability.",
+          rec: "→ <strong>Today</strong>, choose active recovery, pool work, mobility, or full rest. Protect your next match availability.",
           urgency: "<strong>One missed session is easy to make up. Six weeks out with a hamstring injury is not.</strong>"
         }
       };
@@ -1089,21 +1089,21 @@ const PATHS = {
           badge: 'status-green', dotClass: 'dot-green', label: 'Squad in good shape',
           headline: "Your squad is in good shape.",
           sub: `With ${squadSize} athletes under management, your squad health signals are solid. Compliance is high, fatigue load is manageable, and injury burden is low. The risk now is complacency.`,
-          rec: "→ <strong>This week:</strong> Maintain check-in discipline. Monitor the athletes closest to competition. Document what's working.",
+          rec: "→ <strong>This week</strong>, keep up check-in discipline. Monitor the athletes closest to competition. Document what's working.",
           urgency: "<strong>Squad health can change in a week.</strong> Keep the check-ins going. One missed check-in cycle is when a small issue becomes a missed competition."
         },
         yellow: {
           badge: 'status-yellow', dotClass: 'dot-yellow', label: 'Several athletes need monitoring',
           headline: "Signals are mixed. You have athletes who need attention today.",
           sub: `Within your squad of ${squadSize}, ${attentionNeeded} may be carrying more load than your current monitoring reveals. Without a structured system, these signals stay invisible until something breaks.`,
-          rec: "→ <strong>This week:</strong> Prioritise 1-on-1 check-ins with your highest-load athletes before your next session.",
+          rec: "→ <strong>This week</strong>, prioritise 1-on-1 check-ins with your highest-load athletes before your next session.",
           urgency: "<strong>Gut feel does not scale to a full roster.</strong> You can't check in meaningfully with 15 athletes in the 10 minutes before a session starts."
         },
         red: {
           badge: 'status-red', dotClass: 'dot-red', label: 'High attention needed',
           headline: "Multiple athletes are at risk. Your monitoring system has blind spots.",
-          sub: `Your squad is showing multiple warning signals: fatigue spread, compliance gaps${injuredCount > 0 ? `, and ${injuredCount} athlete${injuredCount > 1 ? 's' : ''} in injury management` : ''}. Without a structured readiness system, these compound silently.`,
-          rec: "→ <strong>This week:</strong> Do not run high-intensity sessions until you have a clear readiness picture for each athlete.",
+          sub: `Your squad is showing multiple warning signals, including fatigue spread, compliance gaps${injuredCount > 0 ? `, and ${injuredCount} athlete${injuredCount > 1 ? 's' : ''} in injury management` : ''}. Without a structured readiness system, these compound silently.`,
+          rec: "→ <strong>This week</strong>, do not run high-intensity sessions until you have a clear readiness picture for each athlete.",
           urgency: "<strong>Soft tissue injuries often show warning signs days before they happen.</strong> By the time an athlete tells you something is wrong, it may be too late to prevent it."
         }
       };
@@ -1235,21 +1235,21 @@ const PATHS = {
           badge: 'status-green', dotClass: 'dot-green', label: 'Availability well managed',
           headline: "Your squad availability picture looks solid.",
           sub: `With ${squadSize} players in your squad, your current signals suggest manageable load and reasonable readiness. The infrastructure to make good availability decisions appears to be in place.`,
-          rec: `→ <strong>Today:</strong> ${matchTomorrow ? 'Match day tomorrow. Run final availability checks and confirm each player\'s status.' : 'Maintain check-in discipline. Document which players need modified sessions before you confirm the training plan.'}`,
+          rec: `→ ${matchTomorrow ? '<strong>Match day tomorrow.</strong> Run final availability checks today and confirm each player\'s status.' : '<strong>Today</strong>, keep up check-in discipline. Document which players need modified sessions before you confirm the training plan.'}`,
           urgency: "<strong>Keep the daily process going.</strong> A short check-in every day is how you keep knowing who is ready."
         },
         yellow: {
           badge: 'status-yellow', dotClass: 'dot-yellow', label: 'Moderate availability risk',
           headline: "You have players who need attention before today's session.",
           sub: `Your squad is showing mixed signals. Without a clear readiness picture for each player, you're making session and selection decisions on incomplete information, and that risk grows as match day gets closer.`,
-          rec: `→ <strong>Before training today:</strong> ${matchTomorrow ? 'Match tomorrow. Do not run high-intensity work without confirming readiness for each player.' : 'Conduct player check-ins before confirming the session plan. Identify who needs modification.'}`,
+          rec: `→ ${matchTomorrow ? '<strong>Match tomorrow.</strong> Do not run high-intensity work without confirming readiness for each player.' : '<strong>Before training today</strong>, check in with each player before you confirm the session plan. Identify who needs modification.'}`,
           urgency: "<strong>Some players may need a modified session today.</strong> Find out which ones before the session starts, not after something goes wrong."
         },
         red: {
           badge: 'status-red', dotClass: 'dot-red', label: 'High availability risk',
           headline: "Your squad has significant availability blind spots.",
           sub: "Several signals point to higher player risk (high load, fatigue spread, injury burden or a reactive-only monitoring approach). With this profile, soft tissue injuries and early returns from injury are more likely.",
-          rec: `→ <strong>Immediate action:</strong> ${matchTomorrow ? 'Match tomorrow. Do not select players until each one is confirmed ready. A wrong call tomorrow can cost 4-6 weeks.' : 'Pause high-intensity training until you have a current readiness picture for every player. A modified session today prevents a 6-week absence next month.'}`,
+          rec: `→ ${matchTomorrow ? '<strong>Match tomorrow.</strong> Do not select players until each one is confirmed ready. A wrong call tomorrow can cost 4-6 weeks.' : '<strong>Pause high-intensity training</strong> until you have a current readiness picture for every player.'}`,
           urgency: "<strong>Players, especially young ones, often hide fatigue or minor pain for fear of losing their place.</strong> A daily check-in catches what they don't say."
         }
       };

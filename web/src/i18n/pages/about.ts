@@ -38,7 +38,7 @@ const en = {
   mission: 'Our mission is to make performance intelligence affordable for everyone.',
   values: [
     { id: 'science', title: 'Evidence first', text: 'We build on evidence from sports science.' },
-    { id: 'coaches', title: 'Built with coaches', text: 'We design every feature with coaches and athletes.' },
+    { id: 'coaches', title: 'Built with coaches', text: 'We build Aria with coaches and athletes.' },
     { id: 'access', title: 'Priced for everyone', text: 'The athlete app is free, and coaches can start free.' },
   ],
   team: {
@@ -157,7 +157,7 @@ const es: AboutCopy = {
   mission: 'Nuestra misión es que la inteligencia de rendimiento esté al alcance de todos.',
   values: [
     { id: 'science', title: 'Primero la evidencia', text: 'Partimos de lo que dice la ciencia del deporte.' },
-    { id: 'coaches', title: 'Hecho con entrenadores', text: 'Diseñamos cada función con entrenadores y atletas.' },
+    { id: 'coaches', title: 'Hecho con entrenadores', text: 'Creamos Aria con entrenadores y atletas.' },
     { id: 'access', title: 'Un precio para todos', text: 'La app para atletas es gratis y los entrenadores pueden empezar gratis.' },
   ],
   team: {

@@ -106,7 +106,7 @@ export function verifyEngagePages({ dist, fail, pending = new Map() }) {
     // Garmin, Strava and Polar are named once, as plain text with no logo and no date, and only on Integrations.
     if (integrationBrands.test(copy) && page.slug !== 'integrations') fail(`${page.file}: names Garmin, Strava or Polar outside Integrations`);
     if (page.slug === 'integrations') {
-      const coming = copy.match(/garmin, strava (and|y) polar (are|est[aá]n) (on the way|en camino)/i)?.[0] ?? '';
+      const coming = copy.match(/[^.]{0,70}garmin, strava (and|y) polar (are|est[aá]n) (on the way|en camino)[^.]{0,40}/i)?.[0] ?? '';
       if (!coming) fail(`${page.file}: the "Coming" line for Garmin, Strava and Polar is missing`);
       if (/20\d\d|Q[1-4]|\bsoon\b|pronto|\bweeks?\b|\bmonths?\b/i.test(coming)) fail(`${page.file}: dates or promises a launch for Garmin, Strava or Polar`);
       if (/<img[^>]*(garmin|strava|polar)/i.test(html)) fail(`${page.file}: shows a Garmin, Strava or Polar logo`);
@@ -136,7 +136,7 @@ export function verifyEngagePages({ dist, fail, pending = new Map() }) {
       if (!/included in Core and Performance|incluido en Core y Performance/i.test(block)) fail(`${page.file}: the pricing block does not say Aria for Families is included in Core and Performance ("${block.trim()}")`);
       if (/clubs and academies|clubes y academias|talk to us|habla con nosotros/i.test(block)) fail(`${page.file}: the pricing block still sets clubs and academies apart or sends them to "talk to us" ("${block.trim()}")`);
       for (const line of page.lang === 'es'
-        ? ['Los tutores dan el consentimiento por los menores', 'Los atletas eligen qué ve cada coach', 'Los administradores no pueden anular el consentimiento']
+        ? ['Los tutores dan el consentimiento por los menores', 'Los atletas eligen qué ve cada entrenador', 'Los administradores no pueden anular el consentimiento']
         : ['Guardians give consent for minors', 'Athletes choose what each coach sees', 'Admins can’t override consent']) {
         if (!copy.includes(line)) fail(`${page.file}: the consent promise "${line}" is missing`);
       }

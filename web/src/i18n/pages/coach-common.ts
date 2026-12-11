@@ -14,7 +14,7 @@ export type CoachCommon = typeof en;
 const es: CoachCommon = {
   startFree: 'Empieza gratis',
   also: 'También en Aria',
-  cta: { title: 'Prepara a tu equipo para la temporada.', coach: 'Empieza como coach', call: 'Agenda una llamada' },
+  cta: { title: 'Prepara a tu equipo para la temporada.', coach: 'Empieza como entrenador', call: 'Agenda una llamada' },
   stepWord: 'Paso',
 };
 

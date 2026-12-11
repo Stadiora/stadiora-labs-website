@@ -80,8 +80,8 @@ const es: HomePillarsCopy = {
   items: [
     { tab: 'Programas de entrenamiento', text: 'Planifica una temporada, un bloque o una sola sesión. Envíala a un atleta o a todo el equipo.' },
     { tab: 'Nutrición', text: 'Planes de comidas, macros y un diario de alimentos, además de fotos de comidas que los atletas registran en segundos.' },
-    { tab: 'Preparación y bienestar', text: 'Sueño, pasos, check-ins y mindfulness en una sola imagen diaria.' },
-    { tab: 'Coaching deportivo y de equipos', text: 'Planteles, calendarios de equipo y herramientas por deporte, como las pruebas de salto de Power Lab.' },
+    { tab: 'Preparación y bienestar', text: 'Sueño, pasos, registros diarios y atención plena en una sola imagen diaria.' },
+    { tab: 'Deporte y equipos', text: 'Planteles, calendarios de equipo y herramientas por deporte, como las pruebas de salto de Power Lab.' },
   ],
   scenes: {
     training: {
@@ -95,7 +95,7 @@ const es: HomePillarsCopy = {
       ],
       send: 'Enviar al grupo →',
       sent: { title: 'Programa enviado', sub: 'Grupo de velocidad · 18 atletas' },
-      coach: { name: 'Coach Daniela', sub: 'Planificando la semana 3' },
+      coach: { name: 'Entrenadora Daniela', sub: 'Planificando la semana 3' },
     },
     nutrition: {
       snap: 'Fotografía tu comida',
@@ -106,7 +106,7 @@ const es: HomePillarsCopy = {
         { name: 'Carbohidratos', value: '78 g' },
         { name: 'Grasas', value: '16 g' },
       ],
-      logged: { title: 'Registrado · Almuerzo', sub: 'Compartido con Coach Ana' },
+      logged: { title: 'Registrado · Almuerzo', sub: 'Compartido con la entrenadora Ana' },
     },
     readiness: {
       head: 'Preparación · hoy',
@@ -122,7 +122,7 @@ const es: HomePillarsCopy = {
       best: '▲ Mejor marca del mes',
       rosterHead: 'Fútbol femenino · hoy',
       ready: 'Lista',
-      checkIn: 'Check-in',
+      checkIn: 'Registro diario',
       match: { day: 'SÁB', title: 'Día de partido · 10:00', sub: 'Calendario del equipo · Sub-16' },
     },
   },

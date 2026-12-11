@@ -18,9 +18,9 @@ const en: HomeFinalCopy = {
 
 const es: HomeFinalCopy = {
   title: ['Prepara a tu equipo', 'para la temporada.'],
-  lead: 'Empieza gratis con un coach y hasta 10 atletas. Sin tarjeta.',
+  lead: 'Empieza gratis con un entrenador y hasta 10 atletas. Sin tarjeta.',
   download: 'Descarga la app',
-  coach: 'Empieza como coach',
+  coach: 'Empieza como entrenador',
   call: 'Agenda una llamada',
 };
 

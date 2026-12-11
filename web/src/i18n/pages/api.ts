@@ -400,7 +400,7 @@ export const es: ApiCopy = {
       },
       {
         h: 'Un atleta o una academia entera',
-        p: 'Desde un perfil de atleta hasta el roster completo de una academia, con endpoints para un atleta o para todo el equipo.',
+        p: 'Desde un perfil de atleta hasta el plantel completo de una academia, con endpoints para un atleta o para todo el equipo.',
       },
     ],
     pillsLabel: 'Principios de diseño',
