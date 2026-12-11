@@ -21,6 +21,9 @@ export const product = {
   dashboard: { src: `${P}coaches-dashboard.webp`, avif: `${P}coaches-dashboard.avif`, w: 1000, h: 666 },
   /** Readiness by Aria, iPhone: Aria Intelligence score and its contributors, studio background cut out. */
   readinessPhone: { src: `${P}rwa-readiness-phone-cut.webp`, avif: `${P}rwa-readiness-phone-cut.avif`, w: 560, h: 1208 },
+  /** The same cut-out at 360 px, for the home hero, where the phone renders at most 178 CSS px wide. The 560 px file
+   *  was the home's mobile LCP element and pushed it over budget. */
+  readinessPhoneSmall: { src: `${P}rwa-readiness-phone-cut-360.webp`, avif: `${P}rwa-readiness-phone-cut-360.avif`, w: 360, h: 777 },
   /** Readiness by Aria, iPhone: the same capture on its black studio background (4:5). */
   readinessPhoneDark: { src: `${P}rwa-readiness-phone.webp`, avif: `${P}rwa-readiness-phone.avif`, w: 900, h: 1125 },
   /** Readiness by Aria, iPhone: Rehab tab with signal coverage and rehab plans ready to review. */
@@ -143,7 +146,7 @@ const typed = <T>(value: T): T => value;
 export const homeSlots = {
   /** Home hero, centre: the product composition (dashboard behind, phone in front). */
   heroWeb: product.dashboard,
-  heroPhone: product.readinessPhone,
+  heroPhone: product.readinessPhoneSmall,
   /** Home hero side lanes, looping. `p45` tiles are 4:5, `sq` tiles 1:1. The lanes are decoration, so their tiles carry
    *  no alt text; the loop repeats each lane three times. Four tiles a lane: every photo on the home page is used once
    *  outside the loop, and a longer lane would have to repeat one. */

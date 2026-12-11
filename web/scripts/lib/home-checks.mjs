@@ -8,7 +8,7 @@
 // Called from evidence.mjs with its page opener and recorder.
 import { clipProbe } from './clip-probe.mjs';
 import { contrastProbe } from './contrast.mjs';
-import { apState, motionChecks } from './home-motion-checks.mjs';
+import { apState, MIN_CLIPS, MIN_HOSTS, motionChecks } from './home-motion-checks.mjs';
 
 export const homeSections = ['hero', 'ai', 'pillars', 'brand', 'showcase', 'proof', 'final'];
 
@@ -197,15 +197,16 @@ export async function homeChecks({ open, check, sleep, settle, metrics }) {
   }
 
   // ------------------------------------------------------------ 2. every autoplayer: starts visible, keeps running under the pointer and a click, pauses on keyboard focus and offscreen
+  // MIN_HOSTS and MIN_CLIPS (home-motion-checks.mjs) are floors, so a section that silently drops off the motion kit still fails.
   // HOME_HOSTS (see home-motion-checks.mjs) narrows the measured behaviour to a few hosts; the flag walk is skipped then.
   if (on('autoplay') && !process.env.HOME_HOSTS) {
     const page = await open({ width: 1440, height: 900 }, '/');
     await page.mouse.move(2, 2);
     await settle(page);
     const hosts = await page.evaluate(tagHosts);
-    check('autoplay', `the home registers autoplayers through the kit (${hosts.length} found, at least 20 expected)`, hosts.length >= 20, hosts.map((h) => h.label).join(' | '));
+    check('autoplay', `the home registers autoplayers through the kit (${hosts.length} found, at least ${MIN_HOSTS} expected)`, hosts.length >= MIN_HOSTS, hosts.map((h) => h.label).join(' | '));
     const videos = await page.evaluate(() => document.querySelectorAll('video[data-clip]').length);
-    check('autoplay', 'every clip is an autoplayer host', hosts.filter((h) => h.isVideo).length === videos && videos >= 8, `${hosts.filter((h) => h.isVideo).length} of ${videos} clips`);
+    check('autoplay', 'every clip is an autoplayer host', hosts.filter((h) => h.isVideo).length === videos && videos >= MIN_CLIPS, `${hosts.filter((h) => h.isVideo).length} of ${videos} clips`);
     const problems = { start: [], offscreen: [], hover: [], click: [], focus: [], resume: [], noFocusable: [] };
     const probed = { hover: 0, click: 0, tabs: 0, clickSkipped: [] };
     for (const h of hosts) {
@@ -261,7 +262,7 @@ export async function homeChecks({ open, check, sleep, settle, metrics }) {
     }
     check('autoplay', 'every autoplayer starts once it is on screen', problems.start.length === 0, problems.start.join('; '));
     check('autoplay', 'every autoplayer pauses when it leaves the screen', problems.offscreen.length === 0, problems.offscreen.join('; '));
-    check('autoplay', `every autoplayer keeps running under the pointer (data-ap stays on, no data-ap-why=hover) and is still running after the pointer leaves (${probed.hover} hosts probed, at least 20 expected)`, problems.hover.length === 0 && probed.hover >= 20, problems.hover.join('; ') || `${probed.hover} hosts held on`);
+    check('autoplay', `every autoplayer keeps running under the pointer (data-ap stays on, no data-ap-why=hover) and is still running after the pointer leaves (${probed.hover} hosts probed, at least ${MIN_HOSTS} expected)`, problems.hover.length === 0 && probed.hover >= MIN_HOSTS, problems.hover.join('; ') || `${probed.hover} hosts held on`);
     check('autoplay', `every autoplayer keeps running after a mouse click in its scope (data-ap stays on, a click leaves no focus pause), and a click on a tab selects it (${probed.click} hosts clicked, ${probed.tabs} on a tab; at least 15 and 1 expected)`, problems.click.length === 0 && probed.click >= 15 && probed.tabs >= 1, `${problems.click.join('; ') || `${probed.click} hosts clicked`}${probed.clickSkipped.length ? ` [no safe click point: ${probed.clickSkipped.join(', ')}]` : ''}`);
     check('autoplay', 'every autoplayer still pauses while keyboard focus is inside its scope (data-ap-why=focus) and resumes on blur', problems.focus.length === 0 && problems.resume.length === 0, `${[...problems.focus, ...problems.resume].join('; ')}${problems.noFocusable.length ? ` [${problems.noFocusable.length} hosts have no focusable control in their scope]` : ''}`);
     metrics['autoplayers'] = { hosts: hosts.length, clips: videos, hoverProbed: probed.hover, clicked: probed.click, tabsClicked: probed.tabs, withoutFocusableScope: problems.noFocusable.length };
@@ -328,8 +329,8 @@ export async function homeChecks({ open, check, sleep, settle, metrics }) {
         smooth: getComputedStyle(document.documentElement).scrollBehavior,
       };
     });
-    check('reduced-motion', `${locale}: every autoplayer is off with data-ap-why=reduced (${rm.hosts} hosts)`, rm.hosts >= 20 && rm.notReduced.length === 0, rm.notReduced.slice(0, 6).join(', '));
-    check('reduced-motion', `${locale}: no clip plays and none has moved off its first frame (${rm.videos} clips)`, rm.videos >= 8 && rm.playing === 0 && rm.advanced === 0, `${rm.playing} playing, ${rm.advanced} advanced`);
+    check('reduced-motion', `${locale}: every autoplayer is off with data-ap-why=reduced (${rm.hosts} hosts)`, rm.hosts >= MIN_HOSTS && rm.notReduced.length === 0, rm.notReduced.slice(0, 6).join(', '));
+    check('reduced-motion', `${locale}: no clip plays and none has moved off its first frame (${rm.videos} clips)`, rm.videos >= MIN_CLIPS && rm.playing === 0 && rm.advanced === 0, `${rm.playing} playing, ${rm.advanced} advanced`);
     check('reduced-motion', `${locale}: every clip shows its poster`, rm.noPoster.length === 0, rm.noPoster.join(', '));
     check('reduced-motion', `${locale}: no infinite animation is running`, rm.infinite.length === 0, rm.infinite.join(','));
     check('reduced-motion', `${locale}: nothing animates at rest (a settled page runs no animation)`, rm.running.length === 0, rm.running.slice(0, 8).join(','));

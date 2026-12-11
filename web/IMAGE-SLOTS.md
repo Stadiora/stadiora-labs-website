@@ -59,7 +59,7 @@ not as a second use of a photo.
 | Slot | Component | Ratio | Min size | Kind of photo | Fills it now |
 | --- | --- | --- | --- | --- | --- |
 | `homeSlots.heroWeb` | `home/Hero.astro` | 3:2 | 1000 | Product capture, coach web app | Coaches dashboard (`coaches-dashboard`) |
-| `homeSlots.heroPhone` | `home/Hero.astro` | about 1:2.2, cut out | 560 | Product capture, athlete phone | Readiness by Aria, iPhone (`rwa-readiness-phone-cut`) |
+| `homeSlots.heroPhone` | `home/Hero.astro` | about 1:2.2, cut out | 360 | Product capture, athlete phone | Readiness by Aria, iPhone (`rwa-readiness-phone-cut-360`, renders at most 178 px wide) |
 | `homeSlots.heroLaneA` | `home/Hero.astro` side lane (decoration, no alt) | 1:1 and 4:5 tiles, about 122 px wide | 480 | Any event or detail photo | r16 sq, r05 flag p45, r10 sq, r02 podium trio p45 |
 | `homeSlots.heroLaneB` | same | same | 480 | same | r12 start blocks p45, meal photo (kept), r11 women's podium p45, bowl (kept) |
 | `homeSlots.pillars.training` | `home/Pillars.astro` | 16:10 | 480 | Training detail, cards sit over it | Spikes (kept, `cv-spikes`) |

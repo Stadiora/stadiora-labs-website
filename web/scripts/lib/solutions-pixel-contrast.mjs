@@ -148,6 +148,8 @@ const enumerate = () => {
     const cs = getComputedStyle(el);
     // screen-reader text (a 1px clipped box) paints nothing, so what lies under its overflow belongs to other text
     if (cs.visibility === 'hidden' || cs.display === 'none' || opacityOf(el) < 0.05 || clipped(el)) continue;
+    // a closed <details> lays out its body but paints none of it (only the summary), so those rects hold other pixels
+    if (el.closest('details:not([open])') && !el.closest('summary')) continue;
     range.selectNodeContents(t);
     const rects = [...range.getClientRects()]
       .filter((r) => r.width >= 2 && r.height >= 2)
@@ -493,10 +495,11 @@ async function stepMorph(page, tag, scheme, width, { check, sleep, metrics, grou
     for (const n of failures(scored)) bad.push({ ...n, app: k });
   }
   metrics[`pixel-contrast-morph-${tag}-${scheme}-${width}`] = { apps, stepped, lowestVsNeeded: Number(worst.toFixed(2)) };
+  // Two apps since Aria 12 came off the morph (Run with Aria, FitMG): one step past the reduced-motion frame still has to run.
   check(
     group,
     `${tag} ${scheme} ${width}px: the athlete morph keeps AA on every app (${apps} apps, ${stepped} stepped to)`,
-    bad.length === 0 && apps >= 3 && stepped === apps - 1,
+    bad.length === 0 && apps >= 2 && stepped === apps - 1,
     bad.length ? `${bad.length} failing: ${bad.slice(0, 4).map((n) => `${describe(n)} app ${n.app}`).join('; ')}` : `lowest ${worst.toFixed(2)}x of the needed ratio`,
   );
 }

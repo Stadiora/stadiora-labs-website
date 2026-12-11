@@ -6,7 +6,8 @@ export function initMeasure() {
   if (!root) return;
   const slides = $$<HTMLElement>('.ms-slide', root);
   const bars = $$<HTMLElement>('[role="tab"]', root).map((t) => $<HTMLElement>('.at-bar i', t)!);
-  const tabs = autotabs(root);
+  // Each slide's photo eases in over 6 s; pausing the tabs holds that ease where it is.
+  const tabs = autotabs(root, { hold: '.ms-slide > img' });
   // The kit zeroes every bar on select; with no autoplay the active one stays full.
   const fillBars = (i: number) => bars.forEach((b, k) => (b.style.transform = k === i ? 'scaleX(1)' : 'scaleX(0)'));
   onMotionChange((reduced) => {

@@ -485,6 +485,7 @@ for (const [label, width, height, mobile] of [
     await page.evaluate(() => document.fonts.ready);
     await sleep(2500);
     const firstScreen = loaded.slice();
+    const heroSrcs = await page.evaluate(() => [...document.querySelectorAll('#hero img')].map((i) => i.currentSrc).filter(Boolean));
     const videoAtFirstScreen = videoBytes();
     await page.evaluate(async () => {
       for (let y = 0; y < document.body.scrollHeight; y += 500) {
@@ -497,7 +498,8 @@ for (const [label, width, height, mobile] of [
     clss.push(await page.evaluate(() => window.__cls));
     if (run === 0) {
       bytes = firstScreen.reduce((n, r) => n + r.size, 0);
-      heroImages = loaded.filter((r) => /\/home\/img\/hero\d-.*\.(avif|webp)$/.test(r.url));
+      // what the hero itself drew (the product shot and the photo lanes), read before the scroll-through
+      heroImages = loaded.filter((r) => heroSrcs.includes(r.url));
       videoFirst = videoAtFirstScreen;
       videoScrolled = videoBytes();
       clipsRequested = new Set([...videos.values()].map((v) => v.url)).size;
@@ -510,7 +512,7 @@ for (const [label, width, height, mobile] of [
   check('perf', `${label}: LCP <= 2500 ms${mobile ? ' (throttled: 1.6 Mbps, 150 ms RTT, 4x CPU)' : ' (local, unthrottled)'}`, lcp <= 2500, `${Math.round(lcp)} ms (runs ${lcps.map(Math.round).join(', ')})`);
   check('perf', `${label}: CLS <= 0.1 including a full scroll-through`, cls <= 0.1, cls.toFixed(4));
   const maxHero = Math.max(0, ...heroImages.map((r) => r.size));
-  check('perf', `${label}: every hero photo delivered <= 180 KB`, maxHero <= 180 * 1024, `${heroImages.length} hero files, largest ${(maxHero / 1024).toFixed(0)} KB`);
+  check('perf', `${label}: every hero and photo-lane image delivered <= 180 KB`, heroImages.length > 0 && maxHero <= 180 * 1024, `${heroImages.length} hero files, largest ${(maxHero / 1024).toFixed(0)} KB`);
   // DESIGN-4 section 5: preload="none", clips start on visibility. Measured after a fast scroll, so partial range requests count as bytes.
   check('perf', `${label}: clips stay off the first view (<= 512 KB of video before any scroll)`, videoFirst <= 512 * 1024, `${(videoFirst / 1024).toFixed(0)} KB`);
   check('perf', `${label}: a full fast scroll loads <= 6 MB of video, and does load some`, clipsRequested > 0 && videoScrolled <= 6 * 1024 * 1024, `${(videoScrolled / 1024 / 1024).toFixed(2)} MB over ${clipsRequested} clips`);
@@ -521,7 +523,8 @@ metrics['js-inline-bytes-home'] = [...homeHtml.matchAll(/<script(?![^>]*ld\+json
 const media = await readdir(`${root}dist/home/media`);
 const mediaSizes = await Promise.all(media.filter((f) => /\.(mp4|webm)$/.test(f)).map(async (f) => [f, (await stat(`${root}dist/home/media/${f}`)).size]));
 const overBudget = mediaSizes.filter(([, size]) => size > 1.6 * 1024 * 1024).map(([f]) => f);
-check('perf', 'every shipped clip is <= 1.6 MB, WebM and MP4 (DESIGN-4 M17)', mediaSizes.length >= 16 && overBudget.length === 0, `${mediaSizes.length} clip files, largest ${(Math.max(...mediaSizes.map(([, s]) => s)) / 1024 / 1024).toFixed(2)} MB${overBudget.length ? `, over: ${overBudget.join(', ')}` : ''}`);
+// Four home clips are left since the AI-made ones came off (ai-bg, pillar-nutrition, night-stadium, coach-nutrition): 8 files.
+check('perf', 'every shipped clip is <= 1.6 MB, WebM and MP4 (DESIGN-4 M17)', mediaSizes.length >= 8 && overBudget.length === 0, `${mediaSizes.length} clip files, largest ${(Math.max(...mediaSizes.map(([, s]) => s)) / 1024 / 1024).toFixed(2)} MB${overBudget.length ? `, over: ${overBudget.join(', ')}` : ''}`);
 const astroAssets = await readdir(`${root}dist/_astro`);
 check('perf', 'no clip is bundled into _astro (clips are public files, loaded on visibility)', !astroAssets.some((f) => /\.(mp4|webm)$/.test(f)));
 
