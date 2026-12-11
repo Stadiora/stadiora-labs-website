@@ -14,6 +14,8 @@ const en = {
   sub: "Free to download. Connect with your coach when you're ready.",
   appsLabel: 'Athlete apps',
   badge: { ios: 'Download on the App Store', android: 'Get it on Google Play' },
+  /** Each store link's accessible name; {app} is the app's name. */
+  badgeLabel: { ios: 'Download {app} on the App Store', android: 'Get {app} on Google Play' },
   badgeFiles: { ios: '/badges/app-store-en.svg', android: '/badges/google-play-en.png' },
   apps: [
     { id: 'run', name: 'Run with Aria', status: 'iOS and Android', live: true, slot: photoSlots.athleteApps.run, today: 'Today', date: 'Mon, Apr 22', items: [{ title: 'Track workout', sub: 'Speed development', meta: '6 × 200 m' }, { title: 'Warm up', sub: 'Completed', done: true }] },
@@ -45,6 +47,7 @@ const es: AthletesCopy = {
   sub: 'Descarga gratis. Conéctate con tu entrenador cuando quieras.',
   appsLabel: 'Apps para atletas',
   badge: { ios: 'Descárgala en el App Store', android: 'Disponible en Google Play' },
+  badgeLabel: { ios: 'Descarga {app} en el App Store', android: 'Descarga {app} en Google Play' },
   badgeFiles: { ios: '/badges/app-store-es.svg', android: '/badges/google-play-es.png' },
   apps: [
     { id: 'run', name: 'Run with Aria', status: 'iOS y Android', live: true, slot: photoSlots.athleteApps.run, today: 'Hoy', date: 'Lun, 22 abr', items: [{ title: 'Entrenamiento de pista', sub: 'Desarrollo de velocidad', meta: '6 × 200 m' }, { title: 'Calentamiento', sub: 'Completado', done: true }] },

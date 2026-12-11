@@ -55,8 +55,8 @@ const en = {
     more: 'Learn more',
   },
   free: {
-    lead: 'Start free:',
-    text: ' {coaches} coach, up to {athletes} athletes, no card.',
+    lead: 'Start free',
+    text: ' with {coaches} coach and up to {athletes} athletes. No card needed.',
     core: 'Core from {price}/mo for {athletes} athletes',
   },
 };
@@ -67,11 +67,11 @@ const es: CoachesCopy = {
   meta: {
     title: 'Aria para entrenadores | Stadiora Labs',
     description:
-      'Planes, comida, check-ins y chat en un solo lugar, para que tu tiempo sea para entrenar. Empieza gratis con {coaches} entrenador y hasta {athletes} atletas, sin tarjeta.',
+      'Planes, comida, registros diarios y chat en un solo lugar, para que tu tiempo sea para entrenar. Empieza gratis con {coaches} entrenador y hasta {athletes} atletas, sin tarjeta.',
   },
   eyebrow: 'Para entrenadores',
   title: 'Entrena a cada atleta como si fuera el único.',
-  sub: 'Planes, comida, check-ins y chat en un solo lugar, para que tu tiempo sea para entrenar.',
+  sub: 'Planes, comida, registros diarios y chat en un solo lugar, para que tu tiempo sea para entrenar.',
   day: {
     title: 'Un día con Aria',
     steps: [
@@ -113,14 +113,14 @@ const es: CoachesCopy = {
     items: [
       { id: 'programs', title: 'Programas y el creador de programas con IA', text: 'Arma un programa en minutos. La IA lo redacta, tú decides qué se envía.' },
       { id: 'nutrition', title: 'Nutrición', text: 'Diarios de comida y metas que tus atletas pueden seguir y tú puedes leer de un vistazo.' },
-      { id: 'readiness', title: 'Preparación y bienestar', text: 'Los check-ins diarios muestran quién está listo y con quién conviene hablar.' },
+      { id: 'readiness', title: 'Preparación y bienestar', text: 'Los registros diarios muestran quién está listo y con quién conviene hablar.' },
       { id: 'messaging', title: 'Mensajes', text: 'Habla con un atleta o con todo el grupo, sin cambiar de app.' },
     ],
     more: 'Conoce más',
   },
   free: {
-    lead: 'Empieza gratis:',
-    text: ' {coaches} entrenador, hasta {athletes} atletas, sin tarjeta.',
+    lead: 'Empieza gratis',
+    text: ' con {coaches} entrenador y hasta {athletes} atletas. Sin tarjeta.',
     core: 'Core desde {price}/mes para {athletes} atletas',
   },
 };

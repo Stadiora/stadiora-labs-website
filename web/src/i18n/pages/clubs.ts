@@ -11,7 +11,7 @@ const en = {
   sub: 'Fixtures, practice plans, player check-ins and family updates, for every age group.',
   week: {
     tabsLabel: 'Age group',
-    range: 'Oct 12 – Oct 18',
+    range: 'Oct 12 to 18',
     title: 'Week of Oct 12',
     fixture: 'Next fixture',
     practices: 'Practices',
@@ -52,14 +52,14 @@ const es: ClubsCopy = {
   meta: {
     title: 'Equipos, clubes y academias | Stadiora Labs',
     description:
-      'Partidos, planes de práctica, check-ins de los jugadores y avisos para las familias, para cada categoría. Primero fútbol, y también atletismo. Precio por atleta, no por equipo.',
+      'Partidos, planes de práctica, registros diarios de los jugadores y avisos para las familias, para cada categoría. Primero fútbol, y también atletismo. Precio por atleta, no por equipo.',
   },
   eyebrow: 'Equipos, clubes y academias',
   title: 'Cada equipo en la misma página.',
-  sub: 'Partidos, planes de práctica, check-ins de los jugadores y avisos para las familias, para cada categoría.',
+  sub: 'Partidos, planes de práctica, registros diarios de los jugadores y avisos para las familias, para cada categoría.',
   week: {
     tabsLabel: 'Categoría',
-    range: '12 oct – 18 oct',
+    range: '12 al 18 oct',
     title: 'Semana del 12 de oct',
     fixture: 'Próximo partido',
     practices: 'Prácticas',
@@ -86,7 +86,7 @@ const es: ClubsCopy = {
   focus: 'Primero fútbol. Y también atletismo.',
   cols: [
     { title: 'Entrenadores', text: 'Define los partidos y las prácticas de la semana, y mira quién está disponible antes del día de partido.' },
-    { title: 'Jugadores', text: 'Los jugadores se unen con la invitación de su entrenador en la app para atletas y hacen su check-in cada día.' },
+    { title: 'Jugadores', text: 'Los jugadores se unen con la invitación de su entrenador en la app para atletas y hacen su registro diario.' },
     { title: 'Familias', text: 'Aria for Families mantiene informados a los tutores. Incluido en Core y Performance.' },
   ],
   price: { text: 'Precio por atleta, no por equipo. Core desde {price}/mes.', quote: 'Precio por atleta, no por equipo. Escríbenos para una cotización.', link: 'Ver precios' },

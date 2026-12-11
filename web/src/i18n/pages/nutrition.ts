@@ -4,7 +4,7 @@ import type { PageMeta } from './coach-common';
 
 const en = {
   meta: {
-    title: 'Nutrition: meal plans, food diary and macros | Stadiora Labs',
+    title: 'Nutrition with meal plans, a food diary and macros | Stadiora Labs',
     description: 'Meal plans from you, a simple food diary for them, and macros you can both see.',
   } satisfies PageMeta,
   hero: {
@@ -30,7 +30,7 @@ const en = {
     title: 'From plan to plate, and back to you.',
     steps: [
       { title: 'Plan', line: 'Write a plan or let Aria draft one. You approve it.' },
-      { title: 'Plate', line: 'Athletes log food in seconds: search, scan or snap.' },
+      { title: 'Plate', line: 'Athletes search, scan or snap a photo to log food in seconds.' },
       { title: 'Week', line: 'See the week at a glance, not every meal.' },
     ],
     plan: {
@@ -58,7 +58,7 @@ const en = {
       meta: 'Protein on target 5 of 7 days',
       days: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
       values: [172, 142, 156, 98, 158, 164, 104],
-      chartLabel: 'Protein per day against a 140 g target: Mon 172, Tue 142, Wed 156, Thu 98, Fri 158, Sat 164, Sun 104 grams.',
+      chartLabel: 'Protein per day against a 140 g target. Mon 172, Tue 142, Wed 156, Thu 98, Fri 158, Sat 164, Sun 104 grams.',
     },
   },
   inside: {
@@ -80,7 +80,7 @@ export type NutritionCopy = typeof en;
 
 const es: NutritionCopy = {
   meta: {
-    title: 'Nutrición: planes de comidas, diario y macros | Stadiora Labs',
+    title: 'Nutrición con planes de comidas, diario y macros | Stadiora Labs',
     description: 'Planes de comidas de tu parte, un diario de comidas sencillo para ellos y macros que ambos pueden ver.',
   },
   hero: {
@@ -106,7 +106,7 @@ const es: NutritionCopy = {
     title: 'Del plan al plato, y de vuelta a ti.',
     steps: [
       { title: 'Plan', line: 'Escribe un plan o deja que Aria haga un borrador. Tú lo apruebas.' },
-      { title: 'Plato', line: 'Los atletas registran la comida en segundos: buscan, escanean o fotografían.' },
+      { title: 'Plato', line: 'Los atletas buscan, escanean o fotografían la comida y la registran en segundos.' },
       { title: 'Semana', line: 'Mira la semana de un vistazo, no cada comida.' },
     ],
     plan: {
@@ -134,7 +134,7 @@ const es: NutritionCopy = {
       meta: 'Proteína en la meta 5 de 7 días',
       days: ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'],
       values: [172, 142, 156, 98, 158, 164, 104],
-      chartLabel: 'Proteína por día frente a una meta de 140 g: lun 172, mar 142, mié 156, jue 98, vie 158, sáb 164, dom 104 gramos.',
+      chartLabel: 'Proteína por día frente a una meta de 140 g. Lun 172, mar 142, mié 156, jue 98, vie 158, sáb 164, dom 104 gramos.',
     },
   },
   inside: {

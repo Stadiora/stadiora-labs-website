@@ -14,7 +14,7 @@ export const homeSections = ['hero', 'ai', 'pillars', 'brand', 'showcase', 'proo
 
 const heroWords = {
   '/': ['coaches', 'high school teams', 'soccer academies', 'track and field', 'gyms and studios', 'nutrition coaches', 'universities'],
-  '/es/': ['entrenadores', 'equipos escolares', 'academias de fútbol', 'equipos de atletismo', 'gimnasios y estudios', 'coaches de nutrición', 'universidades'],
+  '/es/': ['entrenadores', 'equipos escolares', 'academias de fútbol', 'equipos de atletismo', 'gimnasios y estudios', 'nutricionistas', 'universidades'],
 };
 
 const pathFor = (locale) => (locale === 'en' ? '/' : '/es/');

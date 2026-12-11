@@ -4,10 +4,10 @@ import type { Dict } from './en';
 export const es: Dict = {
   lang: { code: 'es', label: 'Español', short: 'ES' },
   meta: {
-    title: 'Stadiora Labs | La plataforma de coaching para atletas y sus entrenadores',
+    title: 'Stadiora Labs | La plataforma deportiva para atletas y sus entrenadores',
     description:
       'Entrenamiento, nutrición, preparación y mensajes en un solo lugar, para que los atletas y sus entrenadores vean el panorama completo.',
-    ogImageAlt: 'Stadiora Labs: la plataforma de coaching para atletas y sus entrenadores',
+    ogImageAlt: 'El logo de Stadiora Labs y el titular de esta página',
     locale: 'es_LA',
   },
   a11y: {
@@ -52,7 +52,7 @@ export const es: Dict = {
     items: {
       programs: { name: 'Programas y creador de programas con IA', desc: 'Planifica y ajusta el entrenamiento' },
       nutrition: { name: 'Nutrición', desc: 'Comidas, macros y planes' },
-      readiness: { name: 'Preparación y bienestar', desc: 'Sueño, check-ins y recuperación' },
+      readiness: { name: 'Preparación y bienestar', desc: 'Sueño, registros diarios y recuperación' },
       powerlab: { name: 'Power Lab y pruebas', desc: 'Pruebas de salto con tu teléfono' },
       messaging: { name: 'Mensajes y comunidad', desc: 'Chat, muro del equipo, difusiones' },
       guardian: { name: 'Portal de tutores', desc: 'Mantén informadas a las familias' },
@@ -74,18 +74,18 @@ export const es: Dict = {
     },
   },
   hero: {
-    lead: 'La plataforma de coaching para',
+    lead: 'La plataforma deportiva para',
     words: {
       coaches: 'entrenadores',
       highSchool: 'equipos escolares',
       soccer: 'academias de fútbol',
       track: 'equipos de atletismo',
       gyms: 'gimnasios y estudios',
-      nutrition: 'coaches de nutrición',
+      nutrition: 'nutricionistas',
       universities: 'universidades',
     },
     sentence:
-      'La plataforma de coaching para entrenadores, equipos escolares, academias de fútbol, equipos de atletismo, gimnasios y estudios, coaches de nutrición y universidades',
+      'La plataforma deportiva para entrenadores, equipos escolares, academias de fútbol, equipos de atletismo, gimnasios y estudios, nutricionistas y universidades',
     sub: 'Entrenamiento, nutrición, preparación y mensajes en un solo lugar, para que los atletas y sus entrenadores vean el panorama completo.',
     ctaPrimary: 'Empieza gratis',
     ctaSecondary: 'Agenda una llamada',
@@ -129,10 +129,10 @@ export const es: Dict = {
       },
       readiness: {
         tab: 'Preparación y bienestar',
-        copy: 'Sueño, pasos, check-ins y mindfulness en una sola imagen diaria.',
+        copy: 'Sueño, pasos, registros diarios y atención plena en una sola imagen diaria.',
       },
       sport: {
-        tab: 'Coaching deportivo y de equipos',
+        tab: 'Deporte y equipos',
         copy: 'Planteles, calendarios de equipo y herramientas por deporte, como las pruebas de salto de Power Lab.',
       },
     },
@@ -149,8 +149,8 @@ export const es: Dict = {
       sleepValue: '7 h 40 min',
       steps2: 'Pasos',
       stepsValue: '8.420',
-      checkin: 'Check-in de la mañana',
-      mood: 'Ánimo: bueno',
+      checkin: 'Registro de la mañana',
+      mood: 'Buen ánimo',
       roster: 'Fútbol femenino',
       rosterMeta: '24 atletas',
       rosterRows: ['Ana', 'Camila', 'Dani', 'Fer'],
@@ -166,10 +166,10 @@ export const es: Dict = {
     },
     goal: { label: 'Meta', value: '72%', text: 'Correr 400 m en menos de 58 s' },
     checkin: {
-      label: 'Check-in',
+      label: 'Registro diario',
       sleep: 'Durmió 7 h 40 min',
-      mood: 'Ánimo: bueno',
-      legs: 'Piernas: algo cargadas',
+      mood: 'Buen ánimo',
+      legs: 'Piernas algo cargadas',
     },
     sync: 'Se sincroniza con Apple Health y Health Connect',
   },
@@ -184,24 +184,24 @@ export const es: Dict = {
       announcements: 'Anuncios',
     },
     chat: {
-      name: 'Coach Daniela',
+      name: 'Entrenadora Daniela',
       status: 'En línea',
       today: 'Hoy',
       m1: 'Trote suave hoy, 30 min. Cómo sientes las piernas?',
       m2: 'Todavía algo cargadas, pero lista para el jueves 💪',
       m3: 'Perfecto. Hielo después y a dormir temprano.',
-      placeholder: 'Escribe a Coach Daniela...',
+      placeholder: 'Escribe a la entrenadora Daniela...',
     },
     feed: {
       team: 'Grupo de velocidad',
-      author: 'Coach Daniela',
+      author: 'Entrenadora Daniela',
       time: 'Hoy',
       post: 'Las progresiones salieron muy bien hoy. Buen trabajo, equipo.',
       likes: '12',
     },
     broadcast: {
-      to: 'Para: Grupo de velocidad · 8 atletas',
-      message: 'Grupo de velocidad: el bus sale el sábado a las 7:00 am.',
+      to: 'Grupo de velocidad · 8 atletas',
+      message: 'El bus sale el sábado a las 7:00 am.',
       sent: 'Enviado a todo el grupo',
     },
     announcements: {
@@ -218,7 +218,7 @@ export const es: Dict = {
     stackLabel: 'Nuestra marca en objetos del deporte de todos los días',
   },
   apps: {
-    title: 'Tu programa, tu app.',
+    title: 'Tu programa, en una app propia.',
     sub: 'Una plataforma detrás de cada app. Pregúntanos por una app con tu marca.',
     cta: 'Habla con nosotros sobre tu app',
     store: { ios: 'iOS', android: 'Android' },
@@ -239,9 +239,9 @@ export const es: Dict = {
     },
   },
   cta: {
-    title: 'Listos cuando empiece tu temporada.',
+    title: 'Prepara a tu equipo para la temporada.',
     download: 'Descarga la app para atletas',
-    coach: 'Empieza como coach',
+    coach: 'Empieza como entrenador',
     school: 'Agenda una llamada escolar',
     sheetTitle: 'Descarga Run with Aria',
     sheetBody: 'La app para atletas se descarga gratis en iOS y Android.',

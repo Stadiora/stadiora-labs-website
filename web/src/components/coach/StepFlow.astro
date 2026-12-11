@@ -25,7 +25,7 @@ const { steps, stepWord, variant = 'open', label } = Astro.props;
             {i + 1}
           </span>
           <h3 class="sf__title">
-            <span class="sr-only">{stepWord} {i + 1}: </span>
+            <span class="sr-only">{stepWord} {i + 1}. </span>
             {step.title}
           </h3>
           {variant === 'open' && i < steps.length - 1 && <span class="sf__dots" aria-hidden="true" />}

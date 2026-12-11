@@ -132,7 +132,7 @@ export function verifyEngagePages({ dist, fail, pending = new Map() }) {
       if (!/included in Core and Performance|incluido en Core y Performance/i.test(block)) fail(`${page.file}: the pricing block does not say Aria for Families is included in Core and Performance ("${block.trim()}")`);
       if (/clubs and academies|clubes y academias|talk to us|habla con nosotros/i.test(block)) fail(`${page.file}: the pricing block still sets clubs and academies apart or sends them to "talk to us" ("${block.trim()}")`);
       for (const line of page.lang === 'es'
-        ? ['Los tutores dan el consentimiento por los menores', 'Los atletas eligen qué ve cada coach', 'Los administradores no pueden anular el consentimiento']
+        ? ['Los tutores dan el consentimiento por los menores', 'Los atletas eligen qué ve cada entrenador', 'Los administradores no pueden anular el consentimiento']
         : ['Guardians give consent for minors', 'Athletes choose what each coach sees', 'Admins can’t override consent']) {
         if (!copy.includes(line)) fail(`${page.file}: the consent promise "${line}" is missing`);
       }

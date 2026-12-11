@@ -5,7 +5,7 @@ import type { Locale } from '../index';
 const en = {
   startFree: 'Start free',
   also: 'Also in Aria',
-  cta: { title: 'Ready when your season is.', coach: 'Start as a coach', call: 'Book a call' },
+  cta: { title: 'Get your team set up for the season ahead.', coach: 'Start as a coach', call: 'Book a call' },
   stepWord: 'Step',
 };
 
@@ -14,7 +14,7 @@ export type CoachCommon = typeof en;
 const es: CoachCommon = {
   startFree: 'Empieza gratis',
   also: 'También en Aria',
-  cta: { title: 'Listos cuando empiece tu temporada.', coach: 'Empieza como coach', call: 'Agenda una llamada' },
+  cta: { title: 'Prepara a tu equipo para la temporada.', coach: 'Empieza como entrenador', call: 'Agenda una llamada' },
   stepWord: 'Paso',
 };
 

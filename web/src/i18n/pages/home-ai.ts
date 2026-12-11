@@ -80,7 +80,7 @@ const es: HomeAiCopy = {
     askBadge: 'Pregúntale a Aria',
     askTitle: 'Armemos un programa',
     askText: 'Describe el bloque. Tú lo revisas.',
-    prompt: ['Bloque de 8 semanas de 400 m para mi', 'grupo, 4 días por semana. Meta: 12 dic.'],
+    prompt: ['Bloque de 8 semanas de 400 m para mi', 'grupo, 4 días por semana. Carrera el 12 dic.'],
     generate: 'Generar',
     programAccent: '400 m',
     programTitle: 'Resistencia a la velocidad',

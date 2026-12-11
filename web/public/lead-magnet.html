@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <link rel="icon" type="image/png" href="./stadioralabs info/favicon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Stadiora Labs — Performance Intelligence Check</title>
-<meta name="description" content="A short check for athletes and coaches in track and field and football: answer a few questions about training, recovery and readiness and see what a daily decision from Aria looks like.">
+<title>Readiness check | Stadiora Labs</title>
+<meta name="description" content="A short check for athletes and coaches in track and field and football. Answer a few questions about training, recovery and readiness and see what a daily decision from Aria looks like.">
 <link rel="canonical" href="https://stadioralabs.com/lead-magnet.html">
 <link rel="alternate" hreflang="en" href="https://stadioralabs.com/lead-magnet.html">
 <link rel="alternate" hreflang="es" href="https://stadioralabs.com/lead-magnet-es.html">
@@ -614,17 +614,17 @@
 
   <!-- ══ SCREEN 0: INTRO ══ -->
   <section class="screen active" id="s-intro">
-    <div class="hero-badge"><span class="dot"></span>Free Performance Check</div>
-    <div class="display">Your athletes generate<br><span>thousands of signals.</span><br>Are you reading them?</div>
-    <p class="body-copy">Answer 6 questions. Get an instant, personalized intelligence report — built on the same decision engine that powers elite training programs. No sign-up required to start.</p>
+    <div class="hero-badge"><span class="dot"></span>Free readiness check</div>
+    <div class="display">Check your<br><span>readiness</span><br>for today.</div>
+    <p class="body-copy">Answer 6 questions about sleep, legs, fueling and recent training. We score your readiness and suggest what to train today. No sign-up needed to start.</p>
     <div class="btn-row">
-      <button class="btn btn-primary" onclick="goTo('s-role')">Start My Check &nbsp;→</button>
+      <button class="btn btn-primary" onclick="goTo('s-role')">Start my check &nbsp;→</button>
       <span style="font-size:12px;color:var(--gray)">Takes 2 minutes</span>
     </div>
     <div class="stat-row">
-      <div class="stat"><div class="stat-num">4</div><div class="stat-label">Sports covered</div></div>
-      <div class="stat"><div class="stat-num">9</div><div class="stat-label">Intelligence signals</div></div>
-      <div class="stat"><div class="stat-num">1</div><div class="stat-label">Clear decision output</div></div>
+      <div class="stat"><div class="stat-num">4</div><div class="stat-label">Versions of the check</div></div>
+      <div class="stat"><div class="stat-num">9</div><div class="stat-label">Signals we ask about</div></div>
+      <div class="stat"><div class="stat-num">1</div><div class="stat-label">Plan for today</div></div>
     </div>
   </section>
 
@@ -632,7 +632,7 @@
   <section class="screen" id="s-role">
     <div class="eyebrow">Step 1 of 3</div>
     <div class="display">I am a…</div>
-    <p class="body-copy">Your role determines which intelligence check we run for you.</p>
+    <p class="body-copy">Pick your role and we show you the right questions.</p>
     <div class="options cols-2" style="margin-bottom:0">
       <div class="big-opt" data-value="athlete" onclick="selectRole(this)">
         <div class="icon">🏃</div>
@@ -651,7 +651,7 @@
   <section class="screen" id="s-sport">
     <div class="eyebrow">Step 2 of 3</div>
     <div class="display">My sport is…</div>
-    <p class="body-copy">We'll calibrate the intelligence check to your specific performance context.</p>
+    <p class="body-copy">We adjust the questions to your sport.</p>
     <div class="options cols-2" style="margin-bottom:0">
       <div class="big-opt" data-value="tf" onclick="selectSport(this)">
         <div class="icon">⚡</div>
@@ -704,16 +704,16 @@ const PATHS = {
 
   // ── Athlete + Track & Field ──────────────────
   'athlete-tf': {
-    label: 'Sprint Readiness Score',
+    label: 'Sprint readiness score',
     product: 'Aria',
     color: 'teal',
     questions: [
       {
         q: 'How many hours did you sleep last night?',
         options: [
-          { label: 'Less than 6 hours', detail: 'Sleep debt — recovery incomplete', score: 0, weak: 'Sleep was below the minimum threshold for neuromuscular recovery' },
-          { label: '6–7 hours', detail: 'Slightly below optimal', score: 1, weak: 'Mild sleep restriction may affect peak power output' },
-          { label: '7–9 hours', detail: 'Optimal recovery window', score: 3 },
+          { label: 'Less than 6 hours', detail: 'Sleep debt, recovery incomplete', score: 0, weak: 'Sleep was below the minimum threshold for neuromuscular recovery' },
+          { label: '6-7 hours', detail: 'Slightly below optimal', score: 1, weak: 'Mild sleep restriction may affect peak power output' },
+          { label: '7-9 hours', detail: 'Optimal recovery window', score: 3 },
           { label: 'More than 9 hours', detail: 'Could indicate accumulated fatigue', score: 2 }
         ]
       },
@@ -721,7 +721,7 @@ const PATHS = {
         q: 'How do your legs feel this morning?',
         options: [
           { label: 'Heavy and stiff', detail: 'Residual fatigue present', score: 0, weak: 'Leg heaviness signals incomplete muscular recovery' },
-          { label: 'A bit tired', detail: 'Mild fatigue carry-over', score: 1, weak: 'Mild leg fatigue detected — not ideal for max velocity' },
+          { label: 'A bit tired', detail: 'Mild fatigue carry-over', score: 1, weak: 'Mild leg fatigue. Not ideal for max velocity work' },
           { label: 'Normal', detail: 'Baseline feel', score: 2 },
           { label: 'Fresh and springy', detail: 'CNS fully recovered', score: 3 }
         ]
@@ -729,8 +729,8 @@ const PATHS = {
       {
         q: 'How well did you fuel and hydrate in the last 12 hours?',
         options: [
-          { label: 'Under-fueled', detail: 'Low energy availability', score: 0, weak: 'Inadequate fueling reduces force output and elevates injury risk' },
-          { label: 'Average — could have been better', detail: 'Partial nutrition compliance', score: 1, weak: 'Sub-optimal fueling may limit your peak output today' },
+          { label: 'Under-fueled', detail: 'Low energy availability', score: 0, weak: 'Inadequate fueling reduces force output and raises injury risk' },
+          { label: 'Average, could have been better', detail: 'Partial nutrition compliance', score: 1, weak: 'Sub-optimal fueling may limit your peak output today' },
           { label: 'Well fueled and hydrated', detail: 'Energy stores optimal', score: 3 }
         ]
       },
@@ -740,7 +740,7 @@ const PATHS = {
           { label: 'Rest day or total rest', detail: 'Full recovery since last session', score: 3 },
           { label: 'Light technical or drill work', detail: 'Low neuromuscular load', score: 2 },
           { label: 'Moderate tempo or volume', detail: 'Mid-level load', score: 1 },
-          { label: 'Hard — max velocity or heavy lifting', detail: 'High neuromuscular demand', score: 0, weak: 'A hard session recently means your nervous system may still be recovering' }
+          { label: 'Hard (max velocity or heavy lifting)', detail: 'High neuromuscular demand', score: 0, weak: 'A hard session recently means your nervous system may still be recovering' }
         ]
       },
       {
@@ -755,10 +755,10 @@ const PATHS = {
       {
         q: 'How are you feeling mentally going into training?',
         options: [
-          { label: 'Distracted or stressed', detail: 'Mental load is high', score: 0, weak: 'Psychological stress elevates cortisol and impairs force production' },
-          { label: 'Okay — nothing special', detail: 'Neutral state', score: 1 },
+          { label: 'Distracted or stressed', detail: 'Mental load is high', score: 0, weak: 'Psychological stress raises cortisol and lowers force production' },
+          { label: 'Okay, nothing special', detail: 'Neutral state', score: 1 },
           { label: 'Motivated and focused', detail: 'Positive readiness', score: 2 },
-          { label: 'Locked in — ready to compete', detail: 'Peak mental readiness', score: 3 }
+          { label: 'Locked in and ready to compete', detail: 'Peak mental readiness', score: 3 }
         ]
       },
       {
@@ -789,29 +789,29 @@ const PATHS = {
         green: {
           badge: 'status-green',
           dotClass: 'dot-green',
-          label: 'Ready to Push',
-          headline: "Your body is primed for high-intensity work. Don't waste it.",
-          sub: "Your signals are aligned — sleep, fueling, leg freshness, and mental state are all pointing in the right direction. This is the window to run fast.",
-          rec: "→ <strong>Today's recommendation:</strong> Speed work, acceleration blocks, or competition-pace reps.",
-          urgency: "<strong>This window opens for 2–3 days after a full recovery cycle.</strong> Most athletes miss it — not because they're lazy, but because they're guessing. A daily readiness check tells you exactly when to push and when to protect."
+          label: 'Ready to push',
+          headline: "You are ready for high-intensity work today.",
+          sub: "Sleep, fueling, leg freshness and mental state all look good. Today is a good day to run fast.",
+          rec: "→ <strong>Today</strong>, choose speed work, acceleration blocks, or competition-pace reps.",
+          urgency: "<strong>Green days are for speed work.</strong> A daily readiness check shows you when to push and when to back off."
         },
         yellow: {
           badge: 'status-yellow',
           dotClass: 'dot-yellow',
-          label: 'Proceed With Caution',
-          headline: "Your body can train — but not at full intensity today.",
-          sub: "One or more signals are below optimal. Pushing max velocity or heavy lifting today carries an elevated injury risk without a proportional performance benefit.",
-          rec: "→ <strong>Today's recommendation:</strong> Tempo runs, technical drills, or event-specific skill work at 70–80% intensity.",
-          urgency: "<strong>Training hard on a yellow day doesn't build fitness. It delays your next green day.</strong> The athletes who compound results fastest are the ones who protect yellow days — not push through them."
+          label: 'Train with caution',
+          headline: "You can train today, but not at full intensity.",
+          sub: "One or more signals are below optimal. Pushing max velocity or heavy lifting today carries a higher injury risk for little performance gain.",
+          rec: "→ <strong>Today</strong>, choose tempo runs, technical drills, or event-specific skill work at 70-80% intensity.",
+          urgency: "<strong>Hard training on a yellow day can delay your next green day.</strong> Keep today easy so the next hard session counts."
         },
         red: {
           badge: 'status-red',
           dotClass: 'dot-red',
-          label: 'Recovery Day',
+          label: 'Recovery day',
           headline: "Pushing through today will cost you more than it gives you.",
-          sub: "Multiple signals indicate your body hasn't completed its recovery cycle. This is the profile when hamstrings, calves, and Achilles tendons break down.",
-          rec: "→ <strong>Today's recommendation:</strong> Active recovery, mobility, pool session, or full rest.",
-          urgency: "<strong>Elite programs protect rest days as aggressively as they protect race day.</strong> Recovery is when adaptation happens. Today's rest is tomorrow's performance."
+          sub: "Multiple signals indicate your body hasn't completed its recovery cycle. Hamstring, calf and Achilles injuries are more likely on days like this.",
+          rec: "→ <strong>Today</strong>, choose active recovery, mobility, a pool session, or full rest.",
+          urgency: "<strong>Treat a rest day as part of the plan.</strong> Your body adapts while it recovers."
         }
       };
 
@@ -827,9 +827,9 @@ const PATHS = {
       }
       if (tier === 'green') {
         insightsHTML = `<ul class="insight-list" style="margin-top:16px">
-          <li class="insight-item"><div class="insight-icon green">✓</div><span>Recovery signals are strong — CNS is ready for peak output</span></li>
+          <li class="insight-item"><div class="insight-icon green">✓</div><span>Recovery signals are strong. Your nervous system is ready for fast work</span></li>
           <li class="insight-item"><div class="insight-icon green">✓</div><span>Fuel and freshness are aligned for high-speed work</span></li>
-          ${compNear ? '<li class="insight-item"><div class="insight-icon yellow">⚠</div><span>Competition is near — keep intensity controlled, prioritize clean execution</span></li>' : '<li class="insight-item"><div class="insight-icon green">✓</div><span>Mental readiness is supporting physical readiness</span></li>'}
+          ${compNear ? '<li class="insight-item"><div class="insight-icon yellow">⚠</div><span>Competition is near. Keep intensity controlled and focus on clean execution</span></li>' : '<li class="insight-item"><div class="insight-icon green">✓</div><span>Mental readiness is supporting physical readiness</span></li>'}
         </ul>`;
       }
 
@@ -847,14 +847,14 @@ const PATHS = {
           <div class="urgency-box">${t.urgency}</div>
         </div>
         <div class="cta-block">
-          <div class="cta-product-name">Powered by Aria · Track &amp; Field Intelligence</div>
+          <div class="cta-product-name">Aria · Track and field</div>
           <div class="cta-headline">Get this check every morning, automatically.</div>
-          <p class="cta-copy">Aria monitors your training load, recovery, sleep, fueling, mental readiness, and cycle phase — then tells you exactly what to do. Not a chart. A decision, every day.</p>
+          <p class="cta-copy">Aria tracks your training load, recovery, sleep, fueling, mental readiness and cycle phase, and suggests what to train each day.</p>
           <div class="email-row">
             <input type="email" class="email-input" id="cta-email" placeholder="Your email address">
             <button class="btn btn-primary" onclick="submitEmail('athlete-tf')">Get Early Access</button>
           </div>
-          <p class="privacy-note">No spam. No credit card. Early access only — we'll reach out personally.</p>
+          <p class="privacy-note">No spam and no card. We'll email you personally about early access.</p>
           <div class="success-state" id="email-success">
             <div class="check">✓</div>
             <p>You're on the list. We'll be in touch soon.</p>
@@ -868,7 +868,7 @@ const PATHS = {
 
   // ── Athlete + Soccer ─────────────────────────
   'athlete-soccer': {
-    label: 'Player Availability Check',
+    label: 'Player availability check',
     product: 'Aria 12',
     color: 'mint',
     questions: [
@@ -876,8 +876,8 @@ const PATHS = {
         q: 'How many hours did you sleep last night?',
         options: [
           { label: 'Less than 6 hours', detail: 'Significant sleep debt', score: 0, weak: 'Sleep below 6 hours significantly impairs reaction time and sprint capacity' },
-          { label: '6–7 hours', detail: 'Slightly below optimal', score: 1, weak: 'Mild sleep restriction — high-intensity bursts may feel harder today' },
-          { label: '7–9 hours', detail: 'Full recovery window', score: 3 },
+          { label: '6-7 hours', detail: 'Slightly below optimal', score: 1, weak: 'Mild sleep restriction. High-intensity bursts may feel harder today' },
+          { label: '7-9 hours', detail: 'Full recovery window', score: 3 },
           { label: 'More than 9 hours', detail: 'May indicate accumulated fatigue', score: 2 }
         ]
       },
@@ -895,14 +895,14 @@ const PATHS = {
         options: [
           { label: "Didn't play", detail: 'No match load', score: 3 },
           { label: 'Under 45 minutes', detail: 'Low match exposure', score: 2 },
-          { label: '45–75 minutes', detail: 'Moderate match load', score: 1 },
-          { label: 'Full match (75+ minutes)', detail: 'High match load', score: 0, weak: 'Full match load requires at least 48–72h for full muscular recovery' }
+          { label: '45-75 minutes', detail: 'Moderate match load', score: 1 },
+          { label: 'Full match (75+ minutes)', detail: 'High match load', score: 0, weak: 'Full match load requires at least 48-72h for full muscular recovery' }
         ]
       },
       {
         q: 'How many days ago was that match or your hardest session?',
         options: [
-          { label: 'Today or yesterday', detail: '0–24 hours', score: 0, weak: 'Insufficient recovery time since last high-intensity load' },
+          { label: 'Today or yesterday', detail: '0-24 hours', score: 0, weak: 'Insufficient recovery time since last high-intensity load' },
           { label: '2 days ago', detail: '~48 hours', score: 1, weak: 'Early in the recovery window for a full match load' },
           { label: '3 days ago', detail: '~72 hours', score: 2 },
           { label: '4 or more days ago', detail: 'Full recovery cycle', score: 3 }
@@ -912,7 +912,7 @@ const PATHS = {
         q: 'Any physical discomfort or soreness right now?',
         options: [
           { label: 'Significant pain or concern', detail: 'Needs assessment', score: 0, weak: 'Significant pain signals require physio review before training' },
-          { label: 'Noticeable soreness in a specific area', detail: 'Localised discomfort', score: 1, weak: 'Localised soreness is a key injury precursor — monitor closely' },
+          { label: 'Noticeable soreness in a specific area', detail: 'Localised discomfort', score: 1, weak: 'Localised soreness often comes before an injury. Watch it closely' },
           { label: 'Very mild, barely noticeable', detail: 'Normal training residue', score: 2 },
           { label: 'No discomfort at all', detail: 'Clean physical state', score: 3 }
         ]
@@ -920,10 +920,10 @@ const PATHS = {
       {
         q: 'How are you feeling mentally going into training?',
         options: [
-          { label: 'Stressed, anxious, or distracted', detail: 'High cognitive load', score: 0, weak: 'Psychological stress elevates cortisol and increases injury risk' },
-          { label: 'Okay — nothing special', detail: 'Neutral readiness', score: 1 },
+          { label: 'Stressed, anxious, or distracted', detail: 'High cognitive load', score: 0, weak: 'Psychological stress raises cortisol and injury risk' },
+          { label: 'Okay, nothing special', detail: 'Neutral readiness', score: 1 },
           { label: 'Motivated and switched on', detail: 'Positive mental state', score: 2 },
-          { label: 'Fully ready — match mindset', detail: 'Peak mental readiness', score: 3 }
+          { label: 'Fully ready, in match mindset', detail: 'Peak mental readiness', score: 3 }
         ]
       }
     ],
@@ -940,25 +940,25 @@ const PATHS = {
 
       const tiers = {
         green: {
-          badge: 'status-green', dotClass: 'dot-green', label: 'Full Training Available',
+          badge: 'status-green', dotClass: 'dot-green', label: 'Full training',
           headline: "You're ready. Train at full intensity.",
           sub: "Your recovery signals are aligned. Sleep, physical state, match load, and mental readiness are all pointing toward a productive session.",
-          rec: "→ <strong>Today:</strong> Full training, full intensity. Don't hold back.",
-          urgency: "<strong>Most players don't know when their green days are.</strong> They train the same way every day — missing peak sessions when they could push, and overloading recovery days when they should hold back."
+          rec: "→ <strong>Today</strong>, run full training at full intensity.",
+          urgency: "<strong>Most players train the same way every day.</strong> They miss the days they could push and overload the days they should hold back."
         },
         yellow: {
-          badge: 'status-yellow', dotClass: 'dot-yellow', label: 'Modified Training Recommended',
-          headline: "Train, but adjust intensity. Your body is sending signals.",
-          sub: "You can participate in training today — but one or more recovery signals suggest full-intensity work carries elevated risk without proportional benefit.",
-          rec: "→ <strong>Today:</strong> Technical work, reduced sprint volume, or positional drills at 70%. Avoid repeated sprint sets.",
-          urgency: "<strong>Modified training is not weakness — it's periodisation.</strong> The players who avoid soft tissue injuries are the ones who listen to yellow-day signals, not push through them."
+          badge: 'status-yellow', dotClass: 'dot-yellow', label: 'Modified training',
+          headline: "Train today, at lower intensity.",
+          sub: "You can train today, but one or more recovery signals suggest full-intensity work carries extra risk for little benefit.",
+          rec: "→ <strong>Today</strong>, choose technical work, reduced sprint volume, or positional drills at 70%. Avoid repeated sprint sets.",
+          urgency: "<strong>Modified training is part of periodisation.</strong> Players who ease off on yellow days avoid more soft tissue injuries."
         },
         red: {
-          badge: 'status-red', dotClass: 'dot-red', label: 'Recovery Required',
+          badge: 'status-red', dotClass: 'dot-red', label: 'Recovery needed',
           headline: "Your body needs recovery, not more load.",
           sub: "Multiple signals indicate your recovery cycle hasn't completed. Training at full intensity today increases soft tissue injury risk significantly.",
-          rec: "→ <strong>Today:</strong> Active recovery, pool work, mobility, or full rest. Protect your next match availability.",
-          urgency: "<strong>Missing one training session is recoverable. Missing 6 weeks with a hamstring is not.</strong> The data to make this call is already in your body — it just needs to be read."
+          rec: "→ <strong>Today</strong>, choose active recovery, pool work, mobility, or full rest. Protect your next match availability.",
+          urgency: "<strong>One missed session is easy to make up. Six weeks out with a hamstring injury is not.</strong>"
         }
       };
 
@@ -991,9 +991,9 @@ const PATHS = {
           <div class="urgency-box">${t.urgency}</div>
         </div>
         <div class="cta-block">
-          <div class="cta-product-name">Powered by Aria 12 · Football Availability Intelligence</div>
+          <div class="cta-product-name">Aria 12 · Football</div>
           <div class="cta-headline">Get your availability decision every match day.</div>
-          <p class="cta-copy">Aria 12 connects your recovery data, match load, physical signals, and mental readiness into one daily availability decision — for you and every player on the squad.</p>
+          <p class="cta-copy">Aria 12 combines your recovery data, match load, physical signals and mental readiness into one daily availability decision for you and every player on the squad.</p>
           <div class="email-row">
             <input type="email" class="email-input" id="cta-email" placeholder="Your email address">
             <button class="btn btn-primary" onclick="submitEmail('athlete-soccer')">Get Early Access</button>
@@ -1011,25 +1011,25 @@ const PATHS = {
 
   // ── Coach + Track & Field ────────────────────
   'coach-tf': {
-    label: 'Squad Readiness Snapshot',
+    label: 'Squad readiness snapshot',
     product: 'Aria for Coaches',
     color: 'mint',
     questions: [
       {
         q: 'How many athletes are you currently managing?',
         options: [
-          { label: '1–5 athletes', detail: 'Small group or individual coaching', score: 0, ctx: 'small' },
-          { label: '6–15 athletes', detail: 'Mid-size program', score: 1, ctx: 'medium' },
-          { label: '16–30 athletes', detail: 'Full squad', score: 2, ctx: 'large' },
+          { label: '1-5 athletes', detail: 'Small group or individual coaching', score: 0, ctx: 'small' },
+          { label: '6-15 athletes', detail: 'Mid-size program', score: 1, ctx: 'medium' },
+          { label: '16-30 athletes', detail: 'Full squad', score: 2, ctx: 'large' },
           { label: 'More than 30', detail: 'Academy or multi-event program', score: 3, ctx: 'xlarge' }
         ]
       },
       {
         q: 'What percentage of your squad completed all planned sessions this week?',
         options: [
-          { label: 'Less than half', detail: 'Significant compliance gap', score: 0, weak: 'Low session compliance is an early warning signal — fatigue, motivation, or workload issues' },
-          { label: 'About half to 70%', detail: 'Moderate compliance', score: 1, weak: 'Below-average session compliance — worth investigating the cause' },
-          { label: '70–85%', detail: 'Good compliance with some gaps', score: 2 },
+          { label: 'Less than half', detail: 'Significant compliance gap', score: 0, weak: 'Low session compliance is an early sign of fatigue, motivation or workload issues' },
+          { label: 'About half to 70%', detail: 'Moderate compliance', score: 1, weak: 'Below-average session compliance. Worth finding out why' },
+          { label: '70-85%', detail: 'Good compliance with some gaps', score: 2 },
           { label: '85% or more', detail: 'Strong program adherence', score: 3 }
         ]
       },
@@ -1045,7 +1045,7 @@ const PATHS = {
       {
         q: 'Is there a competition coming up?',
         options: [
-          { label: 'In 1–2 days', detail: 'Immediate pre-competition window', score: 0, flag: 'comp-imminent' },
+          { label: 'In 1-2 days', detail: 'Immediate pre-competition window', score: 0, flag: 'comp-imminent' },
           { label: 'This week', detail: 'Final preparation phase', score: 1 },
           { label: 'Next week', detail: 'Penultimate week of prep', score: 2 },
           { label: 'Not for 2 or more weeks', detail: 'Mid-block training', score: 3 }
@@ -1080,31 +1080,31 @@ const PATHS = {
       const tier = score >= 11 ? 'green' : score >= 6 ? 'yellow' : 'red';
       const pct = Math.round((score / 15) * 100);
       const weakSignals = questions.slice(1).map((q, i) => q.options.find(o => o.score === answers[i + 1])?.weak).filter(Boolean);
-      const squadSize = ['1–5', '6–15', '16–30', '30+'][answers[0]];
+      const squadSize = ['1-5', '6-15', '16-30', '30+'][answers[0]];
       const injuredCount = [3, 2, 1, 0][answers[4]];
       const attentionNeeded = answers[2] === 0 ? 'more than half your squad' : answers[2] === 1 ? 'around a third of your squad' : 'a few athletes';
 
       const tiers = {
         green: {
-          badge: 'status-green', dotClass: 'dot-green', label: 'Squad in Good Shape',
-          headline: "Your squad is managing well. Protect it.",
+          badge: 'status-green', dotClass: 'dot-green', label: 'Squad in good shape',
+          headline: "Your squad is in good shape.",
           sub: `With ${squadSize} athletes under management, your squad health signals are solid. Compliance is high, fatigue load is manageable, and injury burden is low. The risk now is complacency.`,
-          rec: "→ <strong>This week:</strong> Maintain check-in discipline. Monitor the athletes closest to competition. Document what's working.",
-          urgency: "<strong>Good squad health is perishable.</strong> The programs that sustain it have systems — not just instincts. One missed check-in cycle is when a small issue becomes a missed competition."
+          rec: "→ <strong>This week</strong>, keep up check-in discipline. Monitor the athletes closest to competition. Document what's working.",
+          urgency: "<strong>Squad health can change in a week.</strong> Keep the check-ins going. One missed check-in cycle is when a small issue becomes a missed competition."
         },
         yellow: {
-          badge: 'status-yellow', dotClass: 'dot-yellow', label: 'Several Athletes Need Monitoring',
+          badge: 'status-yellow', dotClass: 'dot-yellow', label: 'Several athletes need monitoring',
           headline: "Signals are mixed. You have athletes who need attention today.",
           sub: `Within your squad of ${squadSize}, ${attentionNeeded} may be carrying more load than your current monitoring reveals. Without a structured system, these signals stay invisible until something breaks.`,
-          rec: "→ <strong>This week:</strong> Prioritise 1-on-1 check-ins with your highest-load athletes before your next session.",
-          urgency: "<strong>The problem with gut-feel coaching isn't that you don't care — it's that you can't scale it.</strong> You can't check in meaningfully with 15 athletes in the 10 minutes before a session starts."
+          rec: "→ <strong>This week</strong>, prioritise 1-on-1 check-ins with your highest-load athletes before your next session.",
+          urgency: "<strong>Gut feel does not scale to a full roster.</strong> You can't check in meaningfully with 15 athletes in the 10 minutes before a session starts."
         },
         red: {
-          badge: 'status-red', dotClass: 'dot-red', label: 'High Attention Required',
+          badge: 'status-red', dotClass: 'dot-red', label: 'High attention needed',
           headline: "Multiple athletes are at risk. Your monitoring system has blind spots.",
-          sub: `Your squad is showing multiple warning signals: fatigue spread, compliance gaps${injuredCount > 0 ? `, and ${injuredCount} athlete${injuredCount > 1 ? 's' : ''} in injury management` : ''}. Without a structured readiness system, these compound silently.`,
-          rec: "→ <strong>This week:</strong> Do not run high-intensity sessions until you have a clear readiness picture for each athlete.",
-          urgency: "<strong>Coaches who rely on observation alone miss the signals that precede soft tissue injuries by 5–7 days.</strong> By the time an athlete tells you something is wrong, the window to prevent it has already closed."
+          sub: `Your squad is showing multiple warning signals, including fatigue spread, compliance gaps${injuredCount > 0 ? `, and ${injuredCount} athlete${injuredCount > 1 ? 's' : ''} in injury management` : ''}. Without a structured readiness system, these compound silently.`,
+          rec: "→ <strong>This week</strong>, do not run high-intensity sessions until you have a clear readiness picture for each athlete.",
+          urgency: "<strong>Soft tissue injuries often show warning signs days before they happen.</strong> By the time an athlete tells you something is wrong, it may be too late to prevent it."
         }
       };
 
@@ -1119,7 +1119,7 @@ const PATHS = {
         insightsHTML = `<ul class="insight-list" style="margin-top:16px">
           <li class="insight-item"><div class="insight-icon green">✓</div><span>Session compliance is strong across the squad</span></li>
           <li class="insight-item"><div class="insight-icon green">✓</div><span>Fatigue load is within a manageable range</span></li>
-          <li class="insight-item"><div class="insight-icon green">✓</div><span>Injury burden is low — full squad largely available</span></li>
+          <li class="insight-item"><div class="insight-icon green">✓</div><span>Injury burden is low and most of the squad is available</span></li>
         </ul>`;
       }
 
@@ -1137,9 +1137,9 @@ const PATHS = {
           <div class="urgency-box">${t.urgency}</div>
         </div>
         <div class="cta-block">
-          <div class="cta-product-name">Powered by Aria for Coaches · Track &amp; Field Coaching Intelligence</div>
-          <div class="cta-headline">Run this for every athlete, every week — automatically.</div>
-          <p class="cta-copy">Aria for Coaches monitors your full roster's readiness, flags who needs attention, delivers structured training, and gives you the coach-level intelligence that used to require a sports science team.</p>
+          <div class="cta-product-name">Aria for Coaches · Track and field</div>
+          <div class="cta-headline">Run this check for every athlete, every week.</div>
+          <p class="cta-copy">Aria for Coaches shows your whole roster's readiness, flags who needs attention and sends structured training to each athlete.</p>
           <div class="email-row">
             <input type="email" class="email-input" id="cta-email" placeholder="Your email address">
             <button class="btn btn-primary" onclick="submitEmail('coach-tf')">Request Coach Access</button>
@@ -1157,7 +1157,7 @@ const PATHS = {
 
   // ── Coach + Soccer ───────────────────────────
   'coach-soccer': {
-    label: 'Player Availability Checker',
+    label: 'Player availability checker',
     product: 'Aria 12',
     color: 'teal',
     questions: [
@@ -1165,8 +1165,8 @@ const PATHS = {
         q: 'How many players are in your squad?',
         options: [
           { label: 'Under 15', detail: 'Small squad', score: 0 },
-          { label: '15–25 players', detail: 'Standard squad', score: 1 },
-          { label: '26–40 players', detail: 'Extended squad', score: 2 },
+          { label: '15-25 players', detail: 'Standard squad', score: 1 },
+          { label: '26-40 players', detail: 'Extended squad', score: 2 },
           { label: 'More than 40', detail: 'Academy or multi-team', score: 3 }
         ]
       },
@@ -1182,26 +1182,26 @@ const PATHS = {
       {
         q: 'How intense was your last training session or match?',
         options: [
-          { label: 'Full match', detail: 'Maximum load event', score: 0, weak: 'Post-match recovery requires 48–72h minimum before high-intensity training' },
+          { label: 'Full match', detail: 'Maximum load event', score: 0, weak: 'Post-match recovery requires 48-72h minimum before high-intensity training' },
           { label: 'High-intensity training', detail: 'Heavy session load', score: 1, weak: 'High-intensity session load needs adequate recovery before repeat exposure' },
           { label: 'Moderate session', detail: 'Medium training load', score: 2 },
-          { label: 'Light or recovery session', detail: 'Low load — recovery focused', score: 3 }
+          { label: 'Light or recovery session', detail: 'Low load, recovery focused', score: 3 }
         ]
       },
       {
         q: 'How many days until your next match?',
         options: [
           { label: 'Tomorrow', detail: 'Match day minus 1', score: 0, flag: 'match-tomorrow' },
-          { label: '2–3 days', detail: 'Short preparation window', score: 1 },
-          { label: '4–5 days', detail: 'Standard preparation block', score: 2 },
+          { label: '2-3 days', detail: 'Short preparation window', score: 1 },
+          { label: '4-5 days', detail: 'Standard preparation block', score: 2 },
           { label: '6 or more days', detail: 'Full preparation window', score: 3 }
         ]
       },
       {
         q: 'How many players are currently injured or in return-to-play?',
         options: [
-          { label: '3 or more', detail: 'High injury burden', score: 0, weak: 'High concurrent injury load often traces back to undetected overload 5–10 days earlier' },
-          { label: '2 players', detail: 'Moderate injury burden', score: 1, weak: 'Two players in RTP increases pressure on available squad members — monitor load carefully' },
+          { label: '3 or more', detail: 'High injury burden', score: 0, weak: 'High concurrent injury load often traces back to undetected overload 5-10 days earlier' },
+          { label: '2 players', detail: 'Moderate injury burden', score: 1, weak: 'Two players in return to play puts more load on the rest of the squad. Watch load carefully' },
           { label: '1 player', detail: 'Single case to manage', score: 2 },
           { label: 'None currently injured', detail: 'Full squad available', score: 3 }
         ]
@@ -1210,7 +1210,7 @@ const PATHS = {
         q: 'How do you currently determine who is ready to train at full intensity?',
         options: [
           { label: "We don't formally assess it", detail: 'No readiness process', score: 0, weak: 'Without a readiness process, high-risk players train at full intensity undetected every session' },
-          { label: 'Players tell me if something is wrong', detail: 'Reactive only', score: 1, weak: 'Players — especially young ones — rarely self-report fatigue or minor pain for fear of being dropped' },
+          { label: 'Players tell me if something is wrong', detail: 'Reactive only', score: 1, weak: 'Players, especially young ones, rarely report fatigue or minor pain for fear of being dropped' },
           { label: 'We use a wellness form or check-in', detail: 'Basic structured check', score: 2 },
           { label: 'We use GPS, wearables, or a monitoring system', detail: 'Data-informed readiness', score: 3 }
         ]
@@ -1227,30 +1227,30 @@ const PATHS = {
       const pct = Math.round((score / 15) * 100);
       const weakSignals = questions.slice(1).map((q, i) => q.options.find(o => o.score === answers[i + 1])?.weak).filter(Boolean);
       const matchTomorrow = answers[3] === 0;
-      const squadSizes = ['Under 15', '15–25', '26–40', '40+'];
+      const squadSizes = ['Under 15', '15-25', '26-40', '40+'];
       const squadSize = squadSizes[answers[0]];
 
       const tiers = {
         green: {
-          badge: 'status-green', dotClass: 'dot-green', label: 'Availability Well Managed',
+          badge: 'status-green', dotClass: 'dot-green', label: 'Availability well managed',
           headline: "Your squad availability picture looks solid.",
           sub: `With ${squadSize} players in your squad, your current signals suggest manageable load and reasonable readiness. The infrastructure to make good availability decisions appears to be in place.`,
-          rec: `→ <strong>Today:</strong> ${matchTomorrow ? 'Match day tomorrow — run final availability checks and confirm each player\'s status.' : 'Maintain check-in discipline. Document which players need modified sessions before you confirm the training plan.'}`,
-          urgency: "<strong>Good availability management is a competitive advantage.</strong> Squads that know who is ready win more than squads that guess. The margin between the two is a structured daily process."
+          rec: `→ ${matchTomorrow ? '<strong>Match day tomorrow.</strong> Run final availability checks today and confirm each player\'s status.' : '<strong>Today</strong>, keep up check-in discipline. Document which players need modified sessions before you confirm the training plan.'}`,
+          urgency: "<strong>Keep the daily process going.</strong> A short check-in every day is how you keep knowing who is ready."
         },
         yellow: {
-          badge: 'status-yellow', dotClass: 'dot-yellow', label: 'Availability Risk: Moderate',
+          badge: 'status-yellow', dotClass: 'dot-yellow', label: 'Moderate availability risk',
           headline: "You have players who need attention before today's session.",
-          sub: `Your squad is showing mixed signals. Without a clear readiness picture for each player, you're making session and selection decisions on incomplete information — a risk that compounds the closer you get to match day.`,
-          rec: `→ <strong>Before training today:</strong> ${matchTomorrow ? 'Match tomorrow — do not run high-intensity work without confirming readiness for each player.' : 'Conduct player check-ins before confirming the session plan. Identify who needs modification.'}`,
-          urgency: "<strong>The question isn't whether you have players who need modification today. You do.</strong> The question is whether you know which ones before the session starts — or only after something goes wrong."
+          sub: `Your squad is showing mixed signals. Without a clear readiness picture for each player, you're making session and selection decisions on incomplete information, and that risk grows as match day gets closer.`,
+          rec: `→ ${matchTomorrow ? '<strong>Match tomorrow.</strong> Do not run high-intensity work without confirming readiness for each player.' : '<strong>Before training today</strong>, check in with each player before you confirm the session plan. Identify who needs modification.'}`,
+          urgency: "<strong>Some players may need a modified session today.</strong> Find out which ones before the session starts, not after something goes wrong."
         },
         red: {
-          badge: 'status-red', dotClass: 'dot-red', label: 'High Availability Risk',
+          badge: 'status-red', dotClass: 'dot-red', label: 'High availability risk',
           headline: "Your squad has significant availability blind spots.",
-          sub: "Multiple signals indicate elevated player risk — high load, fatigue spread, injury burden, or a reactive-only monitoring approach. In this profile, soft tissue injuries and premature returns are a predictable outcome, not bad luck.",
-          rec: `→ <strong>Immediate action:</strong> ${matchTomorrow ? 'Match tomorrow — do not select players without individual readiness confirmation. The cost of a wrong call tomorrow is 4–6 weeks.' : 'Pause high-intensity training until you have a current readiness picture for every player. A modified session today prevents a 6-week absence next month.'}`,
-          urgency: "<strong>Coaches who rely on player self-reporting miss 60–70% of training-related risk signals.</strong> Players — especially young ones — do not report fatigue or minor pain for fear of losing their place. You need a system that catches what they don't say."
+          sub: "Several signals point to higher player risk (high load, fatigue spread, injury burden or a reactive-only monitoring approach). With this profile, soft tissue injuries and early returns from injury are more likely.",
+          rec: `→ ${matchTomorrow ? '<strong>Match tomorrow.</strong> Do not select players until each one is confirmed ready. A wrong call tomorrow can cost 4-6 weeks.' : '<strong>Pause high-intensity training</strong> until you have a current readiness picture for every player.'}`,
+          urgency: "<strong>Players, especially young ones, often hide fatigue or minor pain for fear of losing their place.</strong> A daily check-in catches what they don't say."
         }
       };
 
@@ -1264,7 +1264,7 @@ const PATHS = {
       } else {
         insightsHTML = `<ul class="insight-list" style="margin-top:16px">
           <li class="insight-item"><div class="insight-icon green">✓</div><span>Training load is within a manageable recovery window</span></li>
-          <li class="insight-item"><div class="insight-icon green">✓</div><span>Injury burden is low — full squad largely available</span></li>
+          <li class="insight-item"><div class="insight-icon green">✓</div><span>Injury burden is low and most of the squad is available</span></li>
           <li class="insight-item"><div class="insight-icon green">✓</div><span>Readiness monitoring process is in place</span></li>
         </ul>`;
       }
@@ -1283,9 +1283,9 @@ const PATHS = {
           <div class="urgency-box">${t.urgency}</div>
         </div>
         <div class="cta-block">
-          <div class="cta-product-name">Powered by Aria 12 · Football Availability Intelligence</div>
-          <div class="cta-headline">Know who is ready — before the session starts.</div>
-          <p class="cta-copy">Aria 12 connects player recovery, match load, injury risk, wellness, and coach context into a single daily decision. Availability Index. Coach Attention Queue. Return-to-Play tracking. For every player, every day.</p>
+          <div class="cta-product-name">Aria 12 · Football</div>
+          <div class="cta-headline">Know who is ready before the session starts.</div>
+          <p class="cta-copy">Aria 12 combines player recovery, match load, injury risk, wellness and coach notes into one daily availability decision, with an availability index, a coach attention queue and return-to-play tracking.</p>
           <div class="email-row">
             <input type="email" class="email-input" id="cta-email" placeholder="Your email address">
             <button class="btn btn-primary" onclick="submitEmail('coach-soccer')">Book a call</button>
@@ -1479,10 +1479,10 @@ honeypotBox.append(honeypot);
 document.body.append(honeypotBox);
 
 const PRODUCT_LABELS = {
-  'athlete-tf':     'Aria — Track & Field Athlete',
-  'athlete-soccer': 'Aria 12 — Football Athlete',
-  'coach-tf':       'Aria for Coaches — Track & Field Coach',
-  'coach-soccer':   'Aria 12 — Football Coach'
+  'athlete-tf':     'Aria · Track & Field Athlete',
+  'athlete-soccer': 'Aria 12 · Football Athlete',
+  'coach-tf':       'Aria for Coaches · Track & Field Coach',
+  'coach-soccer':   'Aria 12 · Football Coach'
 };
 
 function submitEmail(path) {

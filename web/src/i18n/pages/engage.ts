@@ -52,7 +52,7 @@ export const engageEn = {
       title: 'Group broadcast',
       sub: 'One message, one group.',
       window: 'New message',
-      to: 'To:',
+      to: 'To',
       group: 'Sprint group (8)',
       message: 'Bus leaves 7:00 am Saturday.',
       send: 'Send',
@@ -80,7 +80,7 @@ export const engageEn = {
 
   guardian: {
     meta: {
-      title: 'Guardian portal: Aria for Families | Stadiora Labs',
+      title: 'Aria for Families guardian portal | Stadiora Labs',
       description:
         'Aria for Families shows parents their child’s week, coach messages and forms to sign, in the browser with nothing to install.',
     },
@@ -96,7 +96,7 @@ export const engageEn = {
     children: [
       {
         name: 'Sofia',
-        week: 'This week: 4 sessions',
+        week: '4 sessions this week',
         weekDetail: '2 practices · 1 game · 1 meet',
         coach: 'Coach Daniela',
         day: 'Mon',
@@ -107,7 +107,7 @@ export const engageEn = {
       },
       {
         name: 'Mateo',
-        week: 'This week: 2 sessions',
+        week: '2 sessions this week',
         weekDetail: '1 practice · 1 game',
         coach: 'Coach Moore',
         day: 'Tue',
@@ -224,7 +224,7 @@ export const engageEn = {
     gym: {
       name: 'Your Gym',
       mark: 'YG',
-      tagline: 'Train. Progress. Together.',
+      tagline: 'Train with your gym.',
       iconLabel: 'Your Gym app icon',
       colours: 'Brand colours',
       cta: 'Get started',
@@ -300,8 +300,8 @@ export const engageEs: EngageDict = {
     gridLabel: 'Cuatro formas de escribir',
     chat: {
       title: 'Chat 1:1',
-      sub: 'Privado, de coach a atleta.',
-      name: 'Coach Daniela',
+      sub: 'Privado, entre entrenador y atleta.',
+      name: 'Entrenadora Daniela',
       status: 'En línea',
       m1: 'Trote suave hoy, 30 min. Cómo sientes las piernas?',
       m2: 'Todavía algo cargadas, pero lista para el jueves.',
@@ -314,7 +314,7 @@ export const engageEs: EngageDict = {
       sub: 'Comparte los logros con el equipo.',
       screenTitle: 'Muro del equipo',
       group: 'Grupo de velocidad',
-      author: 'Coach Daniela',
+      author: 'Entrenadora Daniela',
       time: 'hace 2 h',
       post: 'Muy buenos relevos hoy! Los detalles están dando resultado.',
       likes: '24',
@@ -324,7 +324,7 @@ export const engageEs: EngageDict = {
       title: 'Difusión a grupos',
       sub: 'Un mensaje, un grupo.',
       window: 'Mensaje nuevo',
-      to: 'Para:',
+      to: 'Para',
       group: 'Grupo de velocidad (8)',
       message: 'El bus sale el sábado a las 7:00 am.',
       send: 'Enviar',
@@ -344,7 +344,7 @@ export const engageEs: EngageDict = {
     },
     privacy: 'El muro del equipo respeta la edad y los ajustes de privacidad.',
     families: {
-      text: 'Los coaches pueden enviar novedades a los padres en Aria for Families.',
+      text: 'Los entrenadores pueden enviar novedades a los padres en Aria for Families.',
       link: 'Conoce el portal de tutores',
     },
     also: ['guardian', 'teams', 'readiness'],
@@ -352,13 +352,13 @@ export const engageEs: EngageDict = {
 
   guardian: {
     meta: {
-      title: 'Portal de tutores: Aria for Families | Stadiora Labs',
+      title: 'Portal de tutores Aria for Families | Stadiora Labs',
       description:
-        'Aria for Families muestra a los padres la semana de su hijo, los mensajes del coach y los formularios por firmar, en el navegador y sin instalar nada.',
+        'Aria for Families muestra a los padres la semana de su hijo, los mensajes del entrenador y los formularios por firmar, en el navegador y sin instalar nada.',
     },
     eyebrow: 'Portal de tutores',
     title: title('', 'Mantén a las familias', ' al tanto.'),
-    sub: 'Aria for Families muestra a los padres la semana de su hijo, los mensajes del coach y los formularios por firmar. En el navegador, sin instalar nada.',
+    sub: 'Aria for Families muestra a los padres la semana de su hijo, los mensajes del entrenador y los formularios por firmar. En el navegador, sin instalar nada.',
     ctaPrimary: 'Agenda una llamada escolar',
     ctaSecondary: 'Mira cómo funciona',
     seeTitle: 'Lo que ven las familias',
@@ -368,9 +368,9 @@ export const engageEs: EngageDict = {
     children: [
       {
         name: 'Sofía',
-        week: 'Esta semana: 4 sesiones',
+        week: '4 sesiones esta semana',
         weekDetail: '2 prácticas · 1 juego · 1 competencia',
-        coach: 'Coach Daniela',
+        coach: 'Entrenadora Daniela',
         day: 'Lun',
         message: 'Muy buen esfuerzo hoy! Nos enfocamos en la recuperación y seguimos la próxima semana.',
         form: 'Permiso de viaje · Firmado',
@@ -379,9 +379,9 @@ export const engageEs: EngageDict = {
       },
       {
         name: 'Mateo',
-        week: 'Esta semana: 2 sesiones',
+        week: '2 sesiones esta semana',
         weekDetail: '1 práctica · 1 juego',
-        coach: 'Coach Moore',
+        coach: 'Entrenador Moore',
         day: 'Mar',
         message: 'Buen ritmo hoy. Trae los tacos el jueves.',
         form: 'Permiso de viaje · Por firmar',
@@ -392,14 +392,14 @@ export const engageEs: EngageDict = {
     phoneTabs: ['Inicio', 'Horario', 'Mensajes', 'Formularios'],
     cards: [
       { icon: 'calendar', title: 'Esta semana', body: 'Sesiones y juegos de un vistazo.' },
-      { icon: 'chat', title: 'Mensajes', body: 'Notas de los coaches, en un solo lugar.' },
+      { icon: 'chat', title: 'Mensajes', body: 'Notas de los entrenadores, en un solo lugar.' },
       { icon: 'file', title: 'Formularios', body: 'Lee y firma en línea.' },
       { icon: 'plane', title: 'Viajes', body: 'Fechas, horarios y qué llevar.' },
     ],
     consentLabel: 'Cómo funciona el consentimiento',
     consent: [
       'Los tutores dan el consentimiento por los menores',
-      'Los atletas eligen qué ve cada coach',
+      'Los atletas eligen qué ve cada entrenador',
       'Los administradores no pueden anular el consentimiento',
     ],
     pricing: {
@@ -422,25 +422,25 @@ export const engageEs: EngageDict = {
     ctaSecondary: 'Ver precios',
     panelLabel: 'El espacio de un colegio con cinco equipos',
     school: 'Tu colegio',
-    coach: 'Coach Rivera',
+    coach: 'Entrenador Rivera',
     initials: 'CR',
     sidebar: ['Inicio', 'Equipos', 'Cuerpo técnico', 'Calendario', 'Reportes'],
     tabs: ['Resumen', 'Equipos', 'Cuerpo técnico', 'Calendario', 'Reportes'],
     stats: [
       { value: '5', label: 'equipos', icon: 'users' },
       { value: '166', label: 'atletas', icon: 'user' },
-      { value: '12', label: 'coaches', icon: 'users' },
+      { value: '12', label: 'entrenadores', icon: 'users' },
       { value: '18', label: 'sesiones esta semana', icon: 'calendar' },
     ],
     table: {
       caption: 'Equipos de tu colegio',
-      head: ['Equipo', 'Atletas', 'Coach principal', 'Estado'],
+      head: ['Equipo', 'Atletas', 'Entrenador', 'Estado'],
       rows: [
-        { team: 'Atletismo', athletes: '42', coach: 'Coach Rivera' },
-        { team: 'Fútbol femenino', athletes: '24', coach: 'Coach Daniela' },
-        { team: 'Fútbol masculino', athletes: '26', coach: 'Coach Moore' },
-        { team: 'Voleibol', athletes: '14', coach: 'Coach Chen' },
-        { team: 'Fuerza y acondicionamiento', athletes: '60', coach: 'Coach Patel' },
+        { team: 'Atletismo', athletes: '42', coach: 'Rivera' },
+        { team: 'Fútbol femenino', athletes: '24', coach: 'Daniela' },
+        { team: 'Fútbol masculino', athletes: '26', coach: 'Moore' },
+        { team: 'Voleibol', athletes: '14', coach: 'Chen' },
+        { team: 'Fuerza y acondicionamiento', athletes: '60', coach: 'Patel' },
       ],
       active: 'Activo',
     },
@@ -464,7 +464,7 @@ export const engageEs: EngageDict = {
     consent: 'El acceso de administrador nunca anula el consentimiento del atleta ni del tutor.',
     jobsTitle: 'Lo que puedes hacer',
     jobs: [
-      { icon: 'users', title: 'Configura equipos y cuerpo técnico', body: 'Agrega equipos, invita a coaches y elige sus roles.' },
+      { icon: 'users', title: 'Configura equipos y cuerpo técnico', body: 'Agrega equipos, invita a entrenadores y elige sus roles.' },
       { icon: 'chart', title: 'Mira todo el programa', body: 'Sesiones, eventos y actividad de todos los equipos.' },
       { icon: 'file', title: 'Comparte reportes', body: 'Exporta un resumen del programa para tu junta o la reunión de padres.' },
     ],
@@ -498,10 +498,10 @@ export const engageEs: EngageDict = {
       { icon: 'store', label: 'Ficha en las tiendas' },
     ],
     gym: {
-      name: 'Tu Gym',
+      name: 'Tu Gimnasio',
       mark: 'TG',
-      tagline: 'Entrena. Progresa. Juntos.',
-      iconLabel: 'Ícono de la app Tu Gym',
+      tagline: 'Entrena con tu gimnasio.',
+      iconLabel: 'Ícono de la app Tu Gimnasio',
       colours: 'Colores de marca',
       cta: 'Empezar',
     },
@@ -542,7 +542,7 @@ export const engageEs: EngageDict = {
       body: 'Sube una carrera o un paseo en bici desde la app de tu reloj.',
     },
     dataTitle: 'Tus datos, tu decisión',
-    data: ['Los atletas eligen qué ve cada coach', 'Descarga o elimina tus datos desde la app'],
+    data: ['Los atletas eligen qué ve cada entrenador', 'Descarga o elimina tus datos desde la app'],
     also: ['messaging', 'branded', 'readiness'],
   },
 

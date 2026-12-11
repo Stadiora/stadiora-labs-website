@@ -78,12 +78,12 @@ const tint: Record<string, string> = {
       app.live && (
         <div class="app__badges">
           {links.ios && (
-            <a class="app__badge" href={links.ios} rel="noopener" aria-label={`${app.name}: ${copy.badge.ios}`}>
+            <a class="app__badge" href={links.ios} rel="noopener" aria-label={copy.badgeLabel.ios.replace('{app}', app.name)}>
               <img src={copy.badgeFiles.ios} alt={copy.badge.ios} width="120" height="40" loading="lazy" decoding="async" />
             </a>
           )}
           {links.android && (
-            <a class="app__badge" href={links.android} rel="noopener" aria-label={`${app.name}: ${copy.badge.android}`}>
+            <a class="app__badge" href={links.android} rel="noopener" aria-label={copy.badgeLabel.android.replace('{app}', app.name)}>
               <img src={copy.badgeFiles.android} alt={copy.badge.android} width="135" height="40" loading="lazy" decoding="async" />
             </a>
           )}

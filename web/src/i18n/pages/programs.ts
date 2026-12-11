@@ -87,7 +87,7 @@ const en = {
       week: 'Week 3 · Day 1',
       items: [
         { name: 'Dynamic warm-up', meta: '' },
-        { name: '6 × 300 m', meta: 'Target 45–47 s · 2 min rest' },
+        { name: '6 × 300 m', meta: 'Target 45-47 s · 2 min rest' },
         { name: 'Core circuit', meta: '3 sets' },
         { name: 'Cool down', meta: '' },
       ],
@@ -220,7 +220,7 @@ const es: ProgramsCopy = {
       week: 'Semana 3 · Día 1',
       items: [
         { name: 'Calentamiento dinámico', meta: '' },
-        { name: '6 × 300 m', meta: 'Meta 45–47 s · 2 min de pausa' },
+        { name: '6 × 300 m', meta: 'Meta 45-47 s · 2 min de pausa' },
         { name: 'Circuito de core', meta: '3 series' },
         { name: 'Vuelta a la calma', meta: '' },
       ],

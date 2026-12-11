@@ -106,7 +106,7 @@ export const en = {
     setup: 'One-time setup',
     planRow: '{plan} · {athletes} athletes',
     coachRow: 'Extra coach × {qty}',
-    fine: 'An estimate, not a quote. There is no card form here: we confirm your plan with you.',
+    fine: 'An estimate, not a quote. There is no card form here. We confirm your plan with you.',
     live: 'Estimate: {plan}, {amount} dollars per month',
     liveCustom: 'Estimate: {plan}, custom pricing',
     liveSetup: 'plus a one-time {setup} setup',
@@ -119,11 +119,11 @@ export const en = {
     items: [
       {
         q: 'What counts as an athlete?',
-        a: "An athlete you coach on Aria that month: someone linked to your team who logs at least one workout. Coaches, staff and members who log no workouts that month don't count.",
+        a: "An athlete you coach on Aria that month, meaning someone linked to your team who logs at least one workout. Coaches, staff and members who log no workouts that month don't count.",
       },
       {
         q: 'Is there a free trial?',
-        a: 'Free is a plan, not a countdown: one coach, up to {athletes} athletes and no card. Start there, then move up when your roster grows.',
+        a: 'The Free plan does not expire. It covers one coach and up to {athletes} athletes, with no card. Start there and move up when your roster grows.',
       },
       {
         q: 'Can I change plans later?',
@@ -135,7 +135,7 @@ export const en = {
       },
       {
         q: 'How do schools pay?',
-        a: 'The same way as every team: by number of athletes. Pick Core or Performance at your size. For very large or multi-school organizations, talk to us.',
+        a: 'Schools pay by number of athletes, like every team. Pick Core or Performance at your size. For very large or multi-school organizations, talk to us.',
       },
       {
         q: 'What happens to athlete data and privacy?',
@@ -149,7 +149,7 @@ export const en = {
   },
   final: {
     /** Two display lines; the second carries the gradient. */
-    title: ['Ready when', 'your season is.'],
+    title: ['Get your team set up', 'for the season ahead.'],
     lead: 'Start free with one coach and up to {athletes} athletes. No card needed.',
     coach: 'Start as a coach',
     call: 'Book a call',
@@ -259,7 +259,7 @@ export const es: PricingCopy = {
     setup: 'Configuración única',
     planRow: '{plan} · {athletes} atletas',
     coachRow: 'Entrenador adicional × {qty}',
-    fine: 'Es una estimación, no una cotización. Aquí no hay formulario de tarjeta: confirmamos tu plan contigo.',
+    fine: 'Es una estimación, no una cotización. Aquí no hay formulario de tarjeta. Confirmamos tu plan contigo.',
     live: 'Estimación: {plan}, {amount} dólares al mes',
     liveCustom: 'Estimación: {plan}, precio a la medida',
     liveSetup: 'más {setup} de configuración única',
@@ -271,11 +271,11 @@ export const es: PricingCopy = {
     items: [
       {
         q: 'Qué cuenta como un atleta?',
-        a: 'Un atleta al que entrenas en Aria durante el mes: alguien vinculado a tu equipo que registra al menos un entrenamiento. Los entrenadores, el personal y los miembros que no registran entrenamientos ese mes no cuentan.',
+        a: 'Un atleta al que entrenas en Aria durante el mes, es decir, alguien vinculado a tu equipo que registra al menos un entrenamiento. Los entrenadores, el personal y los miembros que no registran entrenamientos ese mes no cuentan.',
       },
       {
         q: 'Hay una prueba gratuita?',
-        a: 'Gratis es un plan, no una cuenta regresiva: un entrenador, hasta {athletes} atletas y sin tarjeta. Empieza ahí y sube de plan cuando crezca tu grupo.',
+        a: 'El plan Gratis no vence. Incluye un entrenador y hasta {athletes} atletas, sin tarjeta. Empieza ahí y sube de plan cuando crezca tu grupo.',
       },
       {
         q: 'Puedo cambiar de plan después?',
@@ -287,7 +287,7 @@ export const es: PricingCopy = {
       },
       {
         q: 'Cómo pagan las escuelas?',
-        a: 'Igual que cualquier equipo: según el número de atletas. Elige Core o Performance según tu tamaño. Para organizaciones muy grandes o con varias escuelas, habla con nosotros.',
+        a: 'Las escuelas pagan según el número de atletas, igual que cualquier equipo. Elige Core o Performance según tu tamaño. Para organizaciones muy grandes o con varias escuelas, habla con nosotros.',
       },
       {
         q: 'Qué pasa con los datos de los atletas y la privacidad?',
@@ -300,7 +300,7 @@ export const es: PricingCopy = {
     ],
   },
   final: {
-    title: ['Listos cuando', 'empiece tu temporada.'],
+    title: ['Prepara a tu equipo', 'para la temporada.'],
     lead: 'Empieza gratis con un entrenador y hasta {athletes} atletas. Sin tarjeta.',
     coach: 'Empieza como entrenador',
     call: 'Agenda una llamada',

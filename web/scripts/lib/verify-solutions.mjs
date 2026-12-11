@@ -173,7 +173,7 @@ export function verifySolutions({ dist, fail }) {
 
       if (route.path === '/solutions/coaches/') {
         // The Free plan limits come from the shared table; the oracle holds them typed by hand.
-        const limits = new RegExp(`\\b${FREE.coaches} (coach|entrenador), (up to|hasta) ${FREE.athletes} (athletes|atletas)`);
+        const limits = new RegExp(`\\b${FREE.coaches} (coach|entrenador) (and|y) (up to|hasta) ${FREE.athletes} (athletes|atletas)`);
         need(limits.test(pageText(html)), `Free plan line must state ${FREE.coaches} coach and ${FREE.athletes} athletes`);
         need(new RegExp(`<meta name="description" content="[^"]*${FREE.coaches} (coach|entrenador) (and up to|y hasta) ${FREE.athletes} (athletes|atletas)`).test(html), 'meta description must state the Free plan limits');
       }

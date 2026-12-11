@@ -20,7 +20,7 @@ export const common: Pair<{
     bookSchoolCall: 'Book a call for your school',
     talkToUs: 'Talk to us',
     eyebrowSolutions: 'Solutions',
-    ctaTitle: 'Ready when your season is.',
+    ctaTitle: 'Get your team set up for the season ahead.',
     breadcrumbHome: 'Home',
   },
   es: {
@@ -30,7 +30,7 @@ export const common: Pair<{
     bookSchoolCall: 'Agenda una llamada escolar',
     talkToUs: 'Habla con nosotros',
     eyebrowSolutions: 'Soluciones',
-    ctaTitle: 'Listos cuando empiece tu temporada.',
+    ctaTitle: 'Prepara a tu equipo para la temporada.',
     breadcrumbHome: 'Inicio',
   },
 };

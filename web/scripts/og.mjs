@@ -17,7 +17,7 @@ export const cards = {
     pos: '50% 55%',
     readiness: true,
     en: { lead: 'The coaching platform for', word: 'coaches and teams', tag: 'Training, nutrition, readiness and messaging in one place.', readiness: 'Readiness', status: 'Ready to train' },
-    es: { lead: 'La plataforma de coaching para', word: 'entrenadores y equipos', tag: 'Entrenamiento, nutrición, preparación y mensajes en un solo lugar.', readiness: 'Preparación', status: 'Listo para entrenar' },
+    es: { lead: 'La plataforma deportiva para', word: 'entrenadores y equipos', tag: 'Entrenamiento, nutrición, preparación y mensajes en un solo lugar.', readiness: 'Preparación', status: 'Listo para entrenar' },
   },
   platform: {
     photo: 'r04-indoor-track-kneeling.webp',
