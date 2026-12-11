@@ -9,7 +9,7 @@ export interface HomeFinalCopy {
 }
 
 const en: HomeFinalCopy = {
-  title: ['Ready when', 'your season is.'],
+  title: ['Get your team set up', 'for the season ahead.'],
   lead: 'Start free with one coach and up to 10 athletes. No card needed.',
   download: 'Download the app',
   coach: 'Start as a coach',
@@ -17,10 +17,10 @@ const en: HomeFinalCopy = {
 };
 
 const es: HomeFinalCopy = {
-  title: ['Listos cuando', 'empiece tu temporada.'],
-  lead: 'Empieza gratis con un coach y hasta 10 atletas. Sin tarjeta.',
+  title: ['Prepara a tu equipo', 'para la temporada.'],
+  lead: 'Empieza gratis con un entrenador y hasta 10 atletas. Sin tarjeta.',
   download: 'Descarga la app',
-  coach: 'Empieza como coach',
+  coach: 'Empieza como entrenador',
   call: 'Agenda una llamada',
 };
 

@@ -12,6 +12,7 @@ import { verifyCutover } from './lib/cutover-verify.mjs';
 import { verifyLegalVerbatim } from './lib/legal-verbatim.mjs';
 import { verifyApiPages } from './lib/api-verify.mjs';
 import { verifyNoDemoWording } from './lib/no-demo-wording.mjs';
+import { verifyPlainPunctuation } from './lib/plain-punctuation.mjs';
 import { verifySolutions } from './lib/verify-solutions.mjs';
 import { verifySolutionsFloodlight } from './lib/solutions-floodlight-verify.mjs';
 import { verifyHomeClaims, verifyHomeMedia, verifyHomeSelectors, verifyHomeVideos } from './lib/home-verify.mjs';
@@ -108,6 +109,7 @@ verifyCoachPages({ dist, fail });
 verifyCutover({ dist, fail });
 verifyLegalVerbatim({ dist, fail });
 verifyNoDemoWording({ dist, fail });
+verifyPlainPunctuation({ dist, fail });
 
 // Budgets from DESIGN.md section 7: hero photos 180 KB, videos 1.5 MB, per delivered file.
 const assets = join(dist, '_astro');

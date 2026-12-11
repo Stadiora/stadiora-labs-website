@@ -5,7 +5,7 @@ export const en = {
     title: 'Stadiora Labs | The coaching platform for athletes and their coaches',
     description:
       'Training, nutrition, readiness and messaging in one place, so athletes and their coaches see the full picture.',
-    ogImageAlt: 'Stadiora Labs: the coaching platform for athletes and their coaches',
+    ogImageAlt: 'The Stadiora Labs logo and the headline of this page',
     locale: 'en_US',
   },
   a11y: {
@@ -154,7 +154,7 @@ export const en = {
       steps2: 'Steps',
       stepsValue: '8,420',
       checkin: 'Morning check-in',
-      mood: 'Mood: good',
+      mood: 'Good mood',
       roster: "Girls' soccer",
       rosterMeta: '24 athletes',
       rosterRows: ['Ana', 'Camila', 'Dani', 'Fer'],
@@ -173,8 +173,8 @@ export const en = {
     checkin: {
       label: 'Check-in',
       sleep: 'Slept 7 h 40 m',
-      mood: 'Mood: good',
-      legs: 'Legs: a bit sore',
+      mood: 'Good mood',
+      legs: 'Legs a bit sore',
     },
     sync: 'Syncs with Apple Health and Health Connect',
   },
@@ -206,8 +206,8 @@ export const en = {
       photoAlt: 'A team photo shared in the feed',
     },
     broadcast: {
-      to: 'To: Sprint Group · 8 athletes',
-      message: 'Sprint group: bus leaves 7:00 am Saturday.',
+      to: 'Sprint Group · 8 athletes',
+      message: 'The bus leaves at 7:00 am on Saturday.',
       sent: 'Sent to the whole group',
     },
     announcements: {
@@ -224,7 +224,7 @@ export const en = {
     stackLabel: 'Our mark in everyday sport objects',
   },
   apps: {
-    title: 'Your program, your app.',
+    title: 'Put your program in its own app.',
     sub: 'One platform behind every app. Ask us about a custom-branded app.',
     cta: 'Talk to us about your app',
     store: { ios: 'iOS', android: 'Android', iosBeta: 'iOS beta' },
@@ -247,7 +247,7 @@ export const en = {
     placeholder: 'Placeholder',
   },
   cta: {
-    title: 'Ready when your season is.',
+    title: 'Get your team set up for the season ahead.',
     download: 'Download the athlete app',
     coach: 'Start as a coach',
     school: 'Book a call for your school',

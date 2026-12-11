@@ -5,7 +5,7 @@ import type { PageMeta } from './coach-common';
 
 const en = {
   meta: {
-    title: 'Power Lab: test jumps with your phone | Stadiora Labs',
+    title: 'Power Lab jump tests with your phone | Stadiora Labs',
     description: 'Film in slow motion, mark take-off and landing, and see jump height and flight time. Built for track and field and soccer.',
   } satisfies PageMeta,
   hero: {
@@ -70,7 +70,7 @@ export type PowerLabCopy = typeof en;
 
 const es: PowerLabCopy = {
   meta: {
-    title: 'Power Lab: prueba saltos con tu teléfono | Stadiora Labs',
+    title: 'Power Lab mide saltos con tu teléfono | Stadiora Labs',
     description:
       'Graba en cámara lenta, marca el despegue y el aterrizaje, y mira la altura del salto y el tiempo de vuelo. Hecho para atletismo y fútbol.',
   },

@@ -5,6 +5,9 @@ from `main` (legacy Jekyll build); nothing in `web/` is published until Pages is
 The root `_config.yml` excludes `web/` from that Jekyll build (Jekyll treats the `---` frontmatter of `.astro` files as
 invalid YAML and fails the build); `npm run verify` checks this.
 
+Every visible string on the site (EN and ES, including alt text, meta and the legal and standalone pages) follows
+[`brand/writing-style.md`](../brand/writing-style.md). Read it before you write or change copy.
+
 ```sh
 npm install
 npm run dev        # http://localhost:4321
@@ -95,6 +98,18 @@ and `body:hover`, descendant hover pause, and a behavior-neutral legacy control.
   Missing sites, site-swaps and complete-statement/shadow-block relocations fail independently of the global count.
   **NOT COVERED:** this is a text match against one exact block, not proof of data flow. Runtime composition, for example by
   `String.fromCharCode`, remains outside the static scan.
+- The plain-punctuation guard (`scripts/lib/plain-punctuation.mjs`, run by `npm run verify`, or alone with
+  `node scripts/lib/plain-punctuation.mjs`) enforces owner rules 1 and 2 of `../brand/writing-style.md` on every HTML page in
+  `dist/`. It reads the visible text (style and comments stripped, `<br>` read as a space), `<title>`, the meta, OG and
+  Twitter texts, alt, aria-label, title and placeholder attributes, JSON-LD names and descriptions, every string in an
+  `application/json` block or a JSON `data-*` attribute, and the prose string literals of inline scripts (copy a script
+  renders later, such as the readiness check results). It fails, naming the page and the text, on any em dash, any spaced
+  en dash, a colon followed by a word inside one block, and a block that ends in a colon. Times, ratios and URLs pass. Data
+  labels pass only by exact string in `DATA_COLONS`. On Privacy and Terms only, the legal term labels and list lead-ins in
+  `LEGAL_COLONS` pass by exact string, in the body text and only at the start or end of a block, because the legal wording
+  stays as written. The legal-verbatim guard (`scripts/lib/legal-verbatim.mjs`) still compares
+  Privacy and Terms with the frozen fixtures in `scripts/fixtures/`. The only changes it allows are the punctuation edits
+  listed in its `APPROVED_EDITS` table. Each entry must match the legacy text exactly once, so a stale entry fails too.
 - Solutions, Resources, About and Contact in Floodlight (DESIGN-4 section 6): every page runs on `src/layouts/SolutionsPage.astro`
   (the foundation, the motion kit and `src/styles/solutions/solutions.css`; everything in the lane is prefixed `sx-`). The hero is
   `src/components/solutions/SxHero.astro` (impact, mesh, orbits, display H1; the Schools and Coaches swap line is one sentence for a

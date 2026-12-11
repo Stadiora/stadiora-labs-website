@@ -5,7 +5,7 @@ import type { PageMeta } from './coach-common';
 
 const en = {
   meta: {
-    title: 'Readiness and wellbeing: sleep, steps and check-ins | Stadiora Labs',
+    title: 'Readiness and wellbeing with sleep, steps and check-ins | Stadiora Labs',
     description: 'Sleep, steps, check-ins and mindfulness in one daily picture, so you know how athletes feel before practice starts.',
   } satisfies PageMeta,
   hero: {
@@ -24,7 +24,7 @@ const en = {
     rows: [
       { key: 'sleep', icon: 'moon', title: 'Sleep', body: 'Sleep comes in from the phone or watch app, night by night.' },
       { key: 'steps', icon: 'shoe', title: 'Steps', body: 'Daily steps sync on their own. No typing.' },
-      { key: 'checkin', icon: 'clipboard-check', title: 'Daily check-in', body: 'Three taps each morning: sleep, soreness, mood.' },
+      { key: 'checkin', icon: 'clipboard-check', title: 'Daily check-in', body: 'Three taps each morning for sleep, soreness and mood.' },
       {
         key: 'readiness',
         icon: 'bars',
@@ -145,15 +145,15 @@ export type ReadinessCopy = typeof en;
 
 const es: ReadinessCopy = {
   meta: {
-    title: 'Preparación y bienestar: sueño, pasos y check-ins | Stadiora Labs',
+    title: 'Preparación y bienestar con sueño, pasos y registros diarios | Stadiora Labs',
     description:
-      'Sueño, pasos, check-ins y atención plena en una sola imagen diaria, para que sepas cómo se sienten tus atletas antes de entrenar.',
+      'Sueño, pasos, registros diarios y atención plena en una sola imagen diaria, para que sepas cómo se sienten tus atletas antes de entrenar.',
   },
   hero: {
     eyebrow: 'Preparación y bienestar',
     title: 'Entérate de cómo se sienten antes de que empiece el entrenamiento.',
     emphasis: 'antes de que empiece el entrenamiento',
-    sub: 'Sueño, pasos, check-ins y atención plena en una sola imagen diaria.',
+    sub: 'Sueño, pasos, registros diarios y atención plena en una sola imagen diaria.',
     secondary: 'Mira cómo funciona',
     photoAlt: 'Una atleta se ata los zapatos al borde de la cama al amanecer, con el teléfono a su lado.',
     card: { label: 'Preparación', value: '82', status: 'Listo para entrenar' },
@@ -165,7 +165,7 @@ const es: ReadinessCopy = {
     rows: [
       { key: 'sleep', icon: 'moon', title: 'Sueño', body: 'El sueño llega desde la app del teléfono o del reloj, noche a noche.' },
       { key: 'steps', icon: 'shoe', title: 'Pasos', body: 'Los pasos diarios se sincronizan solos. Sin escribir nada.' },
-      { key: 'checkin', icon: 'clipboard-check', title: 'Check-in diario', body: 'Tres toques cada mañana: sueño, dolor muscular, ánimo.' },
+      { key: 'checkin', icon: 'clipboard-check', title: 'Registro diario', body: 'Tres toques cada mañana para el sueño, el dolor muscular y el ánimo.' },
       {
         key: 'readiness',
         icon: 'bars',
@@ -173,7 +173,7 @@ const es: ReadinessCopy = {
         body: 'El sueño, el dolor muscular y el ánimo se vuelven un solo puntaje, para saber quién está listo para entrenar.',
       },
       { key: 'goals', icon: 'target', title: 'Metas', body: 'Fija una meta junto con tu atleta y mira cómo avanza.' },
-      { key: 'mind', icon: 'lotus', title: 'Mente', body: 'Respiración, diario y check-ins de ánimo para una cabeza más tranquila.' },
+      { key: 'mind', icon: 'lotus', title: 'Mente', body: 'Respiración, diario y registros de ánimo para una cabeza más tranquila.' },
     ],
     defaultOpen: 3,
   },
@@ -196,7 +196,7 @@ const es: ReadinessCopy = {
       counts: [9120, 7480, 10230, 6890, 8050, 11020, 8412],
     },
     checkin: {
-      title: 'Check-in diario',
+      title: 'Registro diario',
       step: '3 preguntas rápidas',
       questions: [
         { q: 'Cómo dormiste?', options: ['Mal', 'Normal', 'Bien'], picked: 2 },
@@ -223,7 +223,7 @@ const es: ReadinessCopy = {
       bestValue: '59,6 s',
       target: 'Meta',
       targetValue: '58,0 s',
-      setBy: 'Fijada con la coach Daniela',
+      setBy: 'Fijada con la entrenadora Daniela',
     },
     mind: {
       title: 'Mente',
@@ -231,7 +231,7 @@ const es: ReadinessCopy = {
       tiles: [
         { name: 'Respiración', line: '3 minutos' },
         { name: 'Diario', line: 'Cómo se sintió el entrenamiento?' },
-        { name: 'Check-in de ánimo', line: 'Cómo te sientes?' },
+        { name: 'Registro de ánimo', line: 'Cómo te sientes?' },
       ],
     },
   },
@@ -255,10 +255,10 @@ const es: ReadinessCopy = {
       },
       {
         slot: 'f3c-readiness-mood-checkin',
-        label: 'Check-in de ánimo',
+        label: 'Registro de ánimo',
         alt: 'Una joven con audífonos mira su teléfono desde un asiento del autobús durante un viaje del equipo.',
-        description: 'Una pantalla de check-in de ánimo con cinco caritas para elegir.',
-        screen: { title: 'Check-in de ánimo', prompt: 'Cómo te sientes?', faces: ['Muy bajo', 'Bajo', 'Normal', 'Bien', 'Muy bien'], picked: 3 },
+        description: 'Una pantalla de registro de ánimo con cinco caritas para elegir.',
+        screen: { title: 'Registro de ánimo', prompt: 'Cómo te sientes?', faces: ['Muy bajo', 'Bajo', 'Normal', 'Bien', 'Muy bien'], picked: 3 },
       },
     ],
   },

@@ -33,12 +33,13 @@ const en = {
   },
   eyebrow: 'About',
   title: 'We build for the people who coach.',
-  sub: "We're engineers, scientists, coaches and athletes in Latin America and the United States, building the tools we wished we had.",
-  mission: 'Our mission: make elite-level performance intelligence accessible to everyone.',
+  sub: "We're engineers, scientists, coaches and athletes in Latin America and the United States. We build the tools we wished we had.",
+  missionLead: 'Our mission',
+  mission: 'Our mission is to make performance intelligence affordable for everyone.',
   values: [
-    { id: 'science', title: 'Science over hype', text: 'Evidence-driven, never hype.' },
-    { id: 'coaches', title: 'Built with coaches', text: 'Created with coaches and athletes.' },
-    { id: 'access', title: 'Access for all', text: 'Elite tools without the elite budget.' },
+    { id: 'science', title: 'Evidence first', text: 'We build on evidence from sports science.' },
+    { id: 'coaches', title: 'Built with coaches', text: 'We build Aria with coaches and athletes.' },
+    { id: 'access', title: 'Priced for everyone', text: 'The athlete app is free, and coaches can start free.' },
   ],
   team: {
     title: 'The team',
@@ -136,7 +137,7 @@ const en = {
   },
   work: {
     title: 'Work with us',
-    text: 'Coaches, schools and clubs, partners and investors: start a conversation.',
+    text: 'If you coach, run a school or a club, or want to partner or invest, write to us.',
     contact: 'Contact us',
   },
 };
@@ -151,12 +152,13 @@ const es: AboutCopy = {
   },
   eyebrow: 'Nosotros',
   title: 'Creamos para quienes entrenan.',
-  sub: 'Somos ingenieros, científicos, entrenadores y atletas en América Latina y Estados Unidos, creando las herramientas que nos hubiera gustado tener.',
-  mission: 'Nuestra misión: que la inteligencia de rendimiento de élite esté al alcance de todos.',
+  sub: 'Somos ingenieros, científicos, entrenadores y atletas en América Latina y Estados Unidos. Creamos las herramientas que nos hubiera gustado tener.',
+  missionLead: 'Nuestra misión',
+  mission: 'Nuestra misión es que la inteligencia de rendimiento esté al alcance de todos.',
   values: [
-    { id: 'science', title: 'Ciencia, no humo', text: 'Basados en evidencia, nunca en promesas vacías.' },
-    { id: 'coaches', title: 'Hecho con entrenadores', text: 'Creado con entrenadores y atletas.' },
-    { id: 'access', title: 'Acceso para todos', text: 'Herramientas de élite sin presupuesto de élite.' },
+    { id: 'science', title: 'Primero la evidencia', text: 'Partimos de lo que dice la ciencia del deporte.' },
+    { id: 'coaches', title: 'Hecho con entrenadores', text: 'Creamos Aria con entrenadores y atletas.' },
+    { id: 'access', title: 'Un precio para todos', text: 'La app para atletas es gratis y los entrenadores pueden empezar gratis.' },
   ],
   team: {
     title: 'El equipo',
@@ -254,7 +256,7 @@ const es: AboutCopy = {
   },
   work: {
     title: 'Trabaja con nosotros',
-    text: 'Entrenadores, colegios y clubes, aliados e inversionistas: empecemos a conversar.',
+    text: 'Si entrenas, diriges un colegio o un club, o quieres ser aliado o invertir, escríbenos.',
     contact: 'Contáctanos',
   },
 };

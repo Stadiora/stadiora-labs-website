@@ -12,6 +12,8 @@ const en = {
   sub: "Free to download. Connect with your coach when you're ready.",
   appsLabel: 'Athlete apps',
   badge: { ios: 'Download on the App Store', android: 'Get it on Google Play' },
+  /** Each store link's accessible name; {app} is the app's name. */
+  badgeLabel: { ios: 'Download {app} on the App Store', android: 'Get {app} on Google Play' },
   badgeFiles: { ios: '/badges/app-store-en.svg', android: '/badges/google-play-en.png' },
   beta: 'Join the iOS beta',
   apps: [
@@ -45,6 +47,7 @@ const es: AthletesCopy = {
   sub: 'Descarga gratis. Conéctate con tu entrenador cuando quieras.',
   appsLabel: 'Apps para atletas',
   badge: { ios: 'Descárgala en el App Store', android: 'Disponible en Google Play' },
+  badgeLabel: { ios: 'Descarga {app} en el App Store', android: 'Descarga {app} en Google Play' },
   badgeFiles: { ios: '/badges/app-store-es.svg', android: '/badges/google-play-es.png' },
   beta: 'Únete a la beta de iOS',
   apps: [

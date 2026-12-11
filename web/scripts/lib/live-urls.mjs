@@ -119,6 +119,10 @@ export const retired = [
     reason: 'Internal working files that were served only because Jekyll publishes everything at the repo root. Neither is linked from any page.',
     urls: ['/brand/positioning.md', '/scripts/optimize-deck-assets.py'],
   },
+  {
+    reason: 'The copy style guide (linked from web/README.md), added after the cutover. The site deploys web/dist, so it was never a URL of the site and is not carried.',
+    urls: ['/brand/writing-style.md'],
+  },
 ];
 
 // Files at the repo root that are not URLs of the site (repo plumbing, or the build's own input).
