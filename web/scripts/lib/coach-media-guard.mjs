@@ -4,6 +4,7 @@
 // Safari and older browsers play, so it is held to the same rule as the WebM.
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
+import { judgeHeroStill } from './hero-still.mjs';
 import { TEXT_FREE_MEDIA } from './home-verify.mjs';
 
 // The text-free list is the home's (scripts/lib/home-verify.mjs): it holds a hash of every clip's WebM, MP4 and poster, and
@@ -18,8 +19,12 @@ export const HERO_CLIP = {
   readiness: null,
   'power-lab': null,
 };
-/** Where a hero still may come from: real product captures, and the kept photos in public/home/img. */
-const HERO_STILL = /^\/(?:product|home\/img)\/[\w-]+\.(?:webp|avif)$/;
+/** The still each clip-less hero shows: a real product capture or a kept photo, exactly as coachSlots names it. */
+export const HERO_STILL = {
+  programs: { webp: '/product/coaches-dashboard.webp', avif: '/product/coaches-dashboard.avif' },
+  readiness: { webp: '/product/rwa-readiness-phone-cut.webp', avif: '/product/rwa-readiness-phone-cut.avif' },
+  'power-lab': { webp: '/home/img/hero5-gyms-and-studios-tile-1x1-1200.webp' },
+};
 
 // Every other clip a page plays, one entry per <video> (the AI program stage and the accordion backdrops).
 const stageClips = {
@@ -96,7 +101,7 @@ export function verifyCoachMedia({ html, file, slug, dist, fail }) {
   const hero = of('hero');
   if (!want) {
     if (hero.length) fail(`${file}: the hero shows a still (HERO_CLIP is null), but it has ${hero.length} video(s)`);
-    verifyHeroStill({ html, file, dist, fail });
+    verifyHeroStill({ html, file, slug, dist, fail });
   } else if (hero.length !== 1) fail(`${file}: needs exactly one hero video (found ${hero.length})`);
   else if (hero[0].clip !== want) fail(`${file}: the hero must play ${want} in WebM, MP4 and poster (found ${hero[0].clip ?? 'a mix of clips'})`);
   const final = of('final');
@@ -108,15 +113,10 @@ export function verifyCoachMedia({ html, file, slug, dist, fail }) {
   if (of('none').length) fail(`${file}: a video sits outside every section`);
 }
 
-/** A still hero: one <picture class="still"> in the hero frame, every file it names shipped and from HERO_STILL. */
-function verifyHeroStill({ html, file, dist, fail }) {
+/** A still hero: the hero frame shows exactly the still HERO_STILL names for the page, and its files are in dist. */
+function verifyHeroStill({ html, file, slug, dist, fail }) {
   const frame = html.match(/<div\b[^>]*\bdata-cf-stage="hero"[^>]*>([\s\S]*?)<div class="cf-overlay"/)?.[1] ?? '';
-  const pictures = frame.match(/<picture\b[^>]*\bclass="[^"]*\bstill\b/g) ?? [];
-  if (pictures.length !== 1) return fail(`${file}: the hero frame needs exactly one still <picture class="still"> (found ${pictures.length})`);
-  const urls = [...frame.matchAll(/\b(?:src|srcset)="([^"]+)"/g)].map((m) => m[1]);
-  if (!urls.length) fail(`${file}: the hero still names no file`);
-  for (const url of urls) {
-    if (!HERO_STILL.test(url)) fail(`${file}: the hero still ${url} is not a product capture or a kept photo (/product/ or /home/img/)`);
-    else if (!existsSync(join(dist, url))) fail(`${file}: the hero still ${url} is not in dist`);
-  }
+  const want = HERO_STILL[slug];
+  if (!want) return fail(`${file}: the hero shows a still, but HERO_STILL names none for ${slug}`);
+  for (const problem of judgeHeroStill(frame, want, (p) => existsSync(join(dist, p)))) fail(`${file}: the hero ${problem}`);
 }

@@ -14,7 +14,7 @@ import { verifyApiPages } from './lib/api-verify.mjs';
 import { verifyNoDemoWording } from './lib/no-demo-wording.mjs';
 import { verifySolutions } from './lib/verify-solutions.mjs';
 import { verifySolutionsFloodlight } from './lib/solutions-floodlight-verify.mjs';
-import { verifyHomeClaims, verifyHomeMedia, verifyHomeSelectors, verifyHomeVideos } from './lib/home-verify.mjs';
+import { verifyHomeAppHeaders, verifyHomeClaims, verifyHomeMedia, verifyHomeSelectors, verifyHomeVideos } from './lib/home-verify.mjs';
 import { verifyRemovedMedia } from './lib/removed-media.mjs';
 
 // DIST_DIR points the run at another build (a mutation copy), so the real dist/ stays untouched.
@@ -93,6 +93,7 @@ for (const page of pages) {
   }
   verifyHomeVideos({ dist, html, file: page.file, fail });
   verifyHomeClaims({ html, file: page.file, fail });
+  verifyHomeAppHeaders({ dist, html, file: page.file, fail });
 }
 verifyHomeMedia({ dist, fail });
 verifyHomeSelectors({ root: fileURLToPath(new URL('../', import.meta.url)), fail });

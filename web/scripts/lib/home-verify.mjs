@@ -98,6 +98,32 @@ export function verifyHomeClaims({ html, file, fail }) {
   }
 }
 
+// The "Custom-branded apps" phones: each app screen's header strip (.hl) shows the brand's photo from homeSlots.apps, or,
+// for a brand without one, the lanes the stylesheet draws under it. A strip that names no shipped file and has nothing
+// drawn under it is an empty box, which this page must never show (the brand list in data-brands feeds the morph, so it
+// is held to the same rule as the markup).
+export function verifyHomeAppHeaders({ dist, html, file, fail }) {
+  const strips = [...html.matchAll(/<div class="hl"[^>]*\sstyle="--img:([^"]*)"/g)].map((m) => m[1]);
+  const brands = JSON.parse(html.match(/\sdata-brands="([^"]*)"/)?.[1].replace(/&quot;/g, '"') ?? '[]').map((b) => b.i);
+  if (strips.length !== 3) fail(`${file}: the branded-apps stage needs three app header strips (found ${strips.length})`);
+  if (!brands.length) fail(`${file}: the branded-apps stage lists no brands in data-brands`);
+  const drawn = [];
+  for (const img of [...strips, ...brands]) {
+    if (img === 'none') drawn.push(img);
+    else {
+      const url = img.match(/^url\((\/[\w./-]+\.(?:webp|avif|jpg))\)$/)?.[1];
+      if (!url) fail(`${file}: an app header strip sets --img:${img}, which is neither a shipped photo nor none`);
+      else if (!existsSync(join(dist, url))) fail(`${file}: the app header photo ${url} is not in dist`);
+    }
+  }
+  if (!drawn.length) return;
+  const css = readdirSync(join(dist, '_astro')).filter((f) => f.endsWith('.css')).map((f) => readFileSync(join(dist, '_astro', f), 'utf8')).join('\n');
+  const rules = [...css.matchAll(/\.app-scr \.hl\{([^}]*)\}/g)].map((m) => m[1]);
+  if (!rules.length || !rules.every((r) => /background-image:var\(--img\),[^;]*gradient\(/.test(r))) {
+    fail(`${file}: ${drawn.length} app header strip(s) have no photo, and the .app-scr .hl rule draws nothing under var(--img), so they show as empty boxes`);
+  }
+}
+
 export function homeHtml(dist, file) {
   return readFileSync(join(dist, file), 'utf8');
 }

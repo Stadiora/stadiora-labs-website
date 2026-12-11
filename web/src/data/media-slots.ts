@@ -126,6 +126,8 @@ export const kept = {
   wrist: { src: `${IMG}panel-wrist-closeup-800.webp`, w: 800, h: 1200 },
   mastersBack: { src: `${IMG}proof-masters-back-800.webp`, w: 800, h: 1200 },
   mastersBackSm: { src: `${IMG}proof-masters-back-480.webp`, w: 480, h: 720 },
+  /** The About page's track at golden hour, cut 2:1 around the runners on the bend (they are far off; no face shows). */
+  aboutTrack: { src: `${IMG}c1-about-track-2x1-560.webp`, avif: `${IMG}c1-about-track-2x1-560.avif`, w: 560, h: 280 },
 } satisfies Record<string, Still>;
 
 /** The text-free clip that replaces a removed one: WebM, MP4 and a WebP poster share this stem in /home/media/. */
@@ -189,9 +191,9 @@ export const homeSlots = {
   /** Home closing band: the full-bleed clip behind the last call to action. */
   finalClip: clips.nightStadium,
   /** Home "Custom-branded apps": the photo at the top of each app screen, keyed by the brand's `i` in home-showcase.
-   *  `null` leaves the brand's own gradient and mark. Every photo is already on the home page once, so all three show
-   *  their gradient. */
-  apps: typed<Record<'rwa' | 'fitmg' | 'yours', Still | null>>({ rwa: null, fitmg: null, yours: null }),
+   *  `null` draws the brand's lane-curve header instead (.app-scr .hl in styles/home/showcase.css). The About track is
+   *  the one permitted photo not already on the home page, so Run with Aria gets it and the other two draw lanes. */
+  apps: typed<Record<'rwa' | 'fitmg' | 'yours', Still | null>>({ rwa: kept.aboutTrack, fitmg: null, yours: null }),
 } satisfies Record<string, string | Slot | Still | (Still & { shape: 'sq' | 'p45' })[] | Record<string, Slot | Still | null>>;
 
 /** Platform coach pages, hero frame (16:11 desktop, 16:12 tablet, 1:1 phone). scripts/lib/coach-media-guard.mjs keeps its

@@ -74,7 +74,7 @@ not as a second use of a photo.
 | `homeSlots.engage` | `home/showcase/Engage.astro` (backdrop behind a phone) | 16:10 | 1200 | A team moment | r01 masters podium, men |
 | `homeSlots.engageFeed` | same (the phone's feed post) | 3:2 | 1200 | A team, from above | r08 masters lineup, aerial |
 | `homeSlots.mosaic` | `home/showcase/Mosaic.astro` (canvas turns it into tiles) | 5:4 (16:11 tablet) | 560 | A lineup, any resolution | r13 lineup of eight (low-res original) |
-| `homeSlots.apps.rwa`, `.fitmg`, `.yours` | `home/showcase/Apps.astro` (app header strip) | 2:1, 110 px tall | 800 | A photo in the brand's world | **Empty**: each brand's gradient and mark |
+| `homeSlots.apps.rwa`, `.fitmg`, `.yours` | `home/showcase/Apps.astro` (app header strip) | 2:1, 110 px tall | 560 (the strip is at most 246 CSS px wide) | A photo in the brand's world | rwa: `c1-about-track` cut 2:1 (`c1-about-track-2x1-560`, kept); fitmg and yours: a drawn header, white lane lines bending over the brand colour |
 | `homeSlots.proof` | `home/Proof.astro` | 2:3 | 800 | An athlete after a session | Masters athlete from behind (kept, `proof-masters-back`) |
 | `homeSlots.finalClip` | `home/FinalReel.astro` | full bleed | clip | Night clip | `night-stadium` |
 | Brand strip "O" window | `home/BrandStrip.astro` (its own list) | 1:1 | 480 | Objects, no people | `retro-1` to `retro-8` (kept, unchanged) |
@@ -128,8 +128,9 @@ not as a second use of a photo.
 
 These show a designed fallback today and would take a real photo:
 
-1. **Home "Custom-branded apps" headers** (`homeSlots.apps`): all three show their brand gradient and mark. Every owner
-   photo is already on the home page once, so a new photo is needed before one can go here. 2:1, at least 800 px.
+1. **Home "Custom-branded apps" headers** for FitMG and "Your app here" (`homeSlots.apps.fitmg`, `.yours`): each draws
+   white lane lines bending over its brand colour. Every owner photo and every other kept shot is already on the home page
+   once, so a new photo is needed before one can go here. 2:1, at least 560 px.
 2. **Team portraits** for Brandon Heredia, Michelle, Marco, Katherine, Julian, Ivana, Cristhian, Luigi and Charlie: each
    shows initials on a tinted disc. A square head-and-shoulders portrait, at least 256 px, goes in `src/assets/team/`;
    then import it into the `portraits` map in `src/components/company/PersonCard.astro` and add its name to the
