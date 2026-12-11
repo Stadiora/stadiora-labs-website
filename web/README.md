@@ -95,6 +95,14 @@ and `body:hover`, descendant hover pause, and a behavior-neutral legacy control.
   Missing sites, site-swaps and complete-statement/shadow-block relocations fail independently of the global count.
   **NOT COVERED:** this is a text match against one exact block, not proof of data flow. Runtime composition, for example by
   `String.fromCharCode`, remains outside the static scan.
+- The plain-punctuation guard (`scripts/lib/plain-punctuation.mjs`, run by `npm run verify`, or alone with
+  `node scripts/lib/plain-punctuation.mjs`) enforces owner rules 1 and 2 of `../brand/writing-style.md` on every HTML page in
+  `dist/`. It reads the visible text (script, style and comments stripped), `<title>`, the meta, OG and Twitter texts, alt,
+  aria-label, title and placeholder attributes, and JSON-LD names and descriptions. It fails, naming the page and the text, on
+  any em dash, any spaced en dash, a colon followed by a word inside one block, and a block that ends in a colon. Times, ratios
+  and URLs pass. Data labels pass only by exact string in `DATA_COLONS`. On Privacy and Terms only, a lead-in colon right
+  before the list, grid, contact box or sub-heading it introduces and a bold term label (`<strong>Minors:</strong>`) pass,
+  because the legal wording stays as written.
 - Solutions, Resources, About and Contact in Floodlight (DESIGN-4 section 6): every page runs on `src/layouts/SolutionsPage.astro`
   (the foundation, the motion kit and `src/styles/solutions/solutions.css`; everything in the lane is prefixed `sx-`). The hero is
   `src/components/solutions/SxHero.astro` (impact, mesh, orbits, display H1; the Schools and Coaches swap line is one sentence for a
