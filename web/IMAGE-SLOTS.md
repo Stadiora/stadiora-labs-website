@@ -109,7 +109,7 @@ not as a second use of a photo.
 | Teams and clubs | `clubsConveyor` | `solutions/Conveyor.astro`, three lanes | 4:5 and 1:1 | 480 | Club sport | A: r09, soccer boot, r11, bowl; B: r10, r07, barbell grip, r02; C: r16, r05, clipboard, r04 |
 | Teams and clubs | `solutionSlots.clubsFeed` | `solutions/SquadFeed.astro` (behind a phone) | 9:16 | 720 | One athlete, vertical | r12 p916 |
 | Athletes | `solutionSlots.athleteBrands` | `solutions/AthleteMorph` via `athlete-brands.ts` | 2:1 | 800 | One photo per app | r12 (Run with Aria), r04 (FitMG) |
-| Athletes | `photoSlots.athleteApps` | `solutions/AppTile.astro` | 3:4 | 620 | One photo per app | r07 (Run with Aria), r05 (FitMG) |
+| Athletes | `photoSlots.athleteApps` | `solutions/AppTile.astro` | 3:4 | 800 | One photo per app | r07 (Run with Aria), r05 (FitMG) |
 
 ## Company and resources
 

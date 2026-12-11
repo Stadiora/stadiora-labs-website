@@ -718,11 +718,13 @@ html:not(.js) .sx-page .rv-mask {
   background: var(--bc);
 }
 
-/* athletes: the apps grid and the "in every app" stage */
+/* athletes: the apps grid (two live apps, centred) and the "in every app" stage */
 .sx-apps__grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 20px;
+  max-width: 820px;
+  margin-inline: auto;
 }
 .sx-every {
   display: grid;
@@ -1086,7 +1088,7 @@ html:not(.js) .sx-page .rv-mask {
   .sx-every {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  /* two across, the third centred under them */
+  /* two across */
   .sx-apps__grid {
     display: flex;
     flex-wrap: wrap;
