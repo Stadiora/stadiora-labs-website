@@ -53,6 +53,10 @@ const realAlt: Record<string, Alt> = {
     en: 'Sprinters lean toward the finish line in front of a full grandstand',
     es: 'Velocistas se lanzan hacia la meta frente a una tribuna llena',
   },
+  'r17-athletes-circle-track': {
+    en: 'Six athletes lie on a red track in a circle, heads together, holding hands',
+    es: 'Seis atletas yacen en una pista roja en círculo, con la cabeza en el centro y las manos entrelazadas',
+  },
 };
 
 /** Alt text per slot, EN and ES. `photo-alt.json` holds the two kept detail shots (ball and boot, barbell grip); the

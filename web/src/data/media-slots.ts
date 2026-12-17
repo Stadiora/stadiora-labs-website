@@ -52,6 +52,7 @@ const R = {
   r12: 'r12-start-blocks',
   r13: 'r13-lineup-eight-men',
   r16: 'r16-sprint-finish',
+  r17: 'r17-athletes-circle-track',
 } as const;
 
 export const real = {
@@ -111,6 +112,7 @@ export const real = {
     l1610: cut(R.r16, 'l1610', 1200, 750),
     l21: cut(R.r16, 'l21', 800, 400),
   },
+  circleTrack: { l1610: cut(R.r17, 'l1610', 1200, 750) },
 } satisfies Record<string, Record<string, Still>>;
 
 /** Kept detail shots (no faces): hands, kit, food. */
@@ -126,6 +128,8 @@ export const kept = {
   wrist: { src: `${IMG}panel-wrist-closeup-800.webp`, w: 800, h: 1200 },
   mastersBack: { src: `${IMG}proof-masters-back-800.webp`, w: 800, h: 1200 },
   mastersBackSm: { src: `${IMG}proof-masters-back-480.webp`, w: 480, h: 720 },
+  sprintRace: { src: `${IMG}proof-sprint-race-800.webp`, w: 800, h: 1200 },
+  sprintRaceSm: { src: `${IMG}proof-sprint-race-480.webp`, w: 480, h: 720 },
   /** The About page's track at golden hour, cut 2:1 around the runners on the bend (they are far off; no face shows). */
   aboutTrack: { src: `${IMG}c1-about-track-2x1-560.webp`, avif: `${IMG}c1-about-track-2x1-560.avif`, w: 560, h: 280 },
 } satisfies Record<string, Still>;
@@ -181,13 +185,13 @@ export const homeSlots = {
     integ: kept.wrist,
   },
   /** Home "Engage": the backdrop behind the phone (16:10) and the photo in the squad-feed post (3:2). */
-  engage: typed<Slot>({ still: real.podiumMen.l1610 }),
+  engage: typed<Slot>({ still: real.circleTrack.l1610 }),
   engageFeed: real.lineup.l32,
   /** Home showcase head: the photo the mosaic canvas samples (5:4 frame, at most 560 px wide). The low-resolution
    *  lineup photo suits it: the canvas turns it into tiles. */
   mosaic: real.lineupEight.l1610,
   /** Home "Proof": the photo beside the quote (2:3, served at 480 and 800 px). */
-  proof: { lg: kept.mastersBack, sm: kept.mastersBackSm },
+  proof: { lg: kept.sprintRace, sm: kept.sprintRaceSm },
   /** Home closing band: the full-bleed clip behind the last call to action. */
   finalClip: clips.nightStadium,
   /** Home "Custom-branded apps": the photo at the top of each app screen, keyed by the brand's `i` in home-showcase.
