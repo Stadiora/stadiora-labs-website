@@ -66,7 +66,7 @@ not as a second use of a photo.
 | `homeSlots.pillars.nutrition` | same | 16:10 | clip | Food clip | `pillar-nutrition` clip |
 | `homeSlots.pillars.readiness` | same | 16:10 | 1200 | One athlete, calm | r04 l1610 |
 | `homeSlots.pillars.team` | same | 16:10 | 1200 | A squad | Soccer coach drilling young players (kept, `pillars-soccer-coach`) |
-| `homeSlots.measure.readiness` | `home/showcase/Measure.astro` | 2:3 | 560 | One athlete, full length, centred | r07 medals p45-560 |
+| `homeSlots.measure.readiness` | `home/showcase/Measure.astro` | 4:5 | 560 | Sprinters at the start | Sprint start, three women (kept, `measure-sprint-start`) |
 | `homeSlots.measure.load` | same | 2:3 | 480 | Training detail | Football boot on the ball (kept) |
 | `homeSlots.measure.goal` | same | 4:5 | 480 | Strength detail | NPC Ruby Championships winner, 1st place (kept, `measure-champion`) |
 | `homeSlots.measure.checkin` | same | 2:3 | 480 | Coach's kit | Clipboard and stopwatch (kept) |

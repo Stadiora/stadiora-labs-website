@@ -185,7 +185,7 @@ const en: ShowcaseCopy = {
     ],
     slides: {
       readiness: {
-        alt: 'An athlete in a team tracksuit standing on a track, holding up the medals around her neck.',
+        alt: 'Three female sprinters exploding out of the starting blocks at the beginning of a race.',
         h: 'Readiness · today',
         st: 'Ready to train',
         sleepH: 'Sleep',
@@ -455,7 +455,7 @@ const es: ShowcaseCopy = {
     ],
     slides: {
       readiness: {
-        alt: 'Una atleta con el chándal de su equipo de pie en la pista, mostrando las medallas que lleva al cuello.',
+        alt: 'Tres velocistas femeninas explotando desde los tacos de salida al inicio de una carrera.',
         h: 'Preparación · hoy',
         st: 'Listo para entrenar',
         sleepH: 'Sueño',
