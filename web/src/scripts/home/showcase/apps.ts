@@ -8,6 +8,7 @@ interface Brand {
   m: string;
   c: string;
   i: string;
+  s: string;
 }
 
 export function initApps() {
@@ -17,6 +18,7 @@ export function initApps() {
   const nm = phone && $<HTMLElement>('[data-app-name]', phone);
   const mk = phone && $<HTMLElement>('[data-app-mk]', phone);
   const im = phone && $<HTMLElement>('[data-app-img]', phone);
+  const shot = phone && $<HTMLImageElement>('[data-app-shot]', phone);
   if (!stage || !phone || !scr || !nm || !mk || !im) return;
   let brands: Brand[] = [];
   try {
@@ -42,6 +44,7 @@ export function initApps() {
     nm.removeAttribute('aria-label');
     if (animate) scramble(nm, 500);
     im.style.setProperty('--img', b.i);
+    if (shot) { shot.src = b.s; scr.classList.toggle('has-shot', !!b.s); }
     labs.forEach((l, k) => l.classList.toggle('on', k === i));
     sides.forEach((sd, k) => {
       const sb = brands[(i + (k ? 1 : brands.length - 1)) % brands.length];
@@ -50,6 +53,8 @@ export function initApps() {
       $('.mk', sc)!.textContent = sb.m;
       $('.an', sc)!.textContent = sb.n;
       $<HTMLElement>('.hl', sc)!.style.setProperty('--img', sb.i);
+      const sShot = $<HTMLImageElement>('.app-shot', sc);
+      if (sShot) { sShot.src = sb.s; sc.classList.toggle('has-shot', !!sb.s); }
     });
     chips.forEach((c, k) => {
       c.style.setProperty('--bc', b.c);

@@ -264,6 +264,8 @@
 .app-scr .tc-ok{display:block;color:#047857;font-weight:600}
 /* The app's header photo (--img), over a drawn header for a brand without one: the bend of a track in white lanes. */
 .app-scr .hl{height:110px;border-radius:16px;margin-top:12px;background-color:rgba(255,255,255,.14);background-image:var(--img),repeating-radial-gradient(ellipse 150% 130% at 0 135%,transparent 0 13px,rgba(255,255,255,.34) 13px 15px),linear-gradient(135deg,rgba(255,255,255,.26),rgba(255,255,255,0) 70%);background-size:cover,auto,auto;background-position:center}
+.app-shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;z-index:2;border-radius:inherit;opacity:0;transition:opacity 400ms var(--e-out)}
+.has-shot .app-shot{opacity:1}
 .ap-labels{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:28px 0 0;padding:0;list-style:none}
 .ap-lab{display:flex;flex-direction:column;gap:4px;padding:14px 16px;border-radius:16px;border:1px solid var(--panel-line);transition:border-color 300ms,background-color 300ms}
 .ap-lab:last-child:nth-child(odd){grid-column:1/-1}
