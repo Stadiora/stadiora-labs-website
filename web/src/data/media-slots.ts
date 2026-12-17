@@ -136,6 +136,7 @@ export const kept = {
   champion: { src: `${IMG}measure-champion-800.webp`, w: 800, h: 1200 },
   soccerCoach: { src: `${IMG}pillars-soccer-coach-1200.webp`, w: 1200, h: 750 },
   sprintStart: { src: `${IMG}measure-sprint-start-560.webp`, w: 560, h: 700 },
+  soccerCoachMosaic: { src: `${IMG}mosaic-soccer-coach-640.webp`, w: 640, h: 512 },
   /** The About page's track at golden hour, cut 2:1 around the runners on the bend (they are far off; no face shows). */
   aboutTrack: { src: `${IMG}c1-about-track-2x1-560.webp`, avif: `${IMG}c1-about-track-2x1-560.avif`, w: 560, h: 280 },
 } satisfies Record<string, Still>;
@@ -195,7 +196,7 @@ export const homeSlots = {
   engageFeed: real.lineup.l32,
   /** Home showcase head: the photo the mosaic canvas samples (5:4 frame, at most 560 px wide). The low-resolution
    *  lineup photo suits it: the canvas turns it into tiles. */
-  mosaic: real.lineupEight.l1610,
+  mosaic: kept.soccerCoachMosaic,
   /** Home "Proof": the photo beside the quote (2:3, served at 480 and 800 px). */
   proof: { lg: kept.sprintRace, sm: kept.sprintRaceSm },
   /** Home closing band: the full-bleed clip behind the last call to action. */
