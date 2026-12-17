@@ -53,6 +53,7 @@ const R = {
   r13: 'r13-lineup-eight-men',
   r16: 'r16-sprint-finish',
   r17: 'r17-athletes-circle-track',
+  r18: 'r18-basketball-team-court',
 } as const;
 
 export const real = {
@@ -113,6 +114,7 @@ export const real = {
     l21: cut(R.r16, 'l21', 800, 400),
   },
   circleTrack: { l1610: cut(R.r17, 'l1610', 1200, 750) },
+  basketballTeam: { l1610: cut(R.r18, 'l1610', 1200, 750) },
 } satisfies Record<string, Record<string, Still>>;
 
 /** Kept detail shots (no faces): hands, kit, food. */
@@ -185,7 +187,7 @@ export const homeSlots = {
     integ: kept.wrist,
   },
   /** Home "Engage": the backdrop behind the phone (16:10) and the photo in the squad-feed post (3:2). */
-  engage: typed<Slot>({ still: real.circleTrack.l1610 }),
+  engage: typed<Slot>({ still: real.basketballTeam.l1610 }),
   engageFeed: real.lineup.l32,
   /** Home showcase head: the photo the mosaic canvas samples (5:4 frame, at most 560 px wide). The low-resolution
    *  lineup photo suits it: the canvas turns it into tiles. */

@@ -71,7 +71,7 @@ not as a second use of a photo.
 | `homeSlots.measure.goal` | same | 4:5 | 480 | Strength detail | Chalked hand on a barbell (kept) |
 | `homeSlots.measure.checkin` | same | 2:3 | 480 | Coach's kit | Clipboard and stopwatch (kept) |
 | `homeSlots.measure.integ` | same | 2:3 | 800 | A wrist with a watch | Wrist close-up (kept) |
-| `homeSlots.engage` | `home/showcase/Engage.astro` (backdrop behind a phone) | 16:10 | 1200 | A team moment | r17 athletes circle on track |
+| `homeSlots.engage` | `home/showcase/Engage.astro` (backdrop behind a phone) | 16:10 | 1200 | A team moment | r18 basketball team on outdoor court |
 | `homeSlots.engageFeed` | same (the phone's feed post) | 3:2 | 1200 | A team, from above | r08 masters lineup, aerial |
 | `homeSlots.mosaic` | `home/showcase/Mosaic.astro` (canvas turns it into tiles) | 5:4 (16:11 tablet) | 560 | A lineup, any resolution | r13 lineup of eight (low-res original) |
 | `homeSlots.apps.rwa`, `.fitmg`, `.yours` | `home/showcase/Apps.astro` (app header strip) | 2:1, 110 px tall | 560 (the strip is at most 246 CSS px wide) | A photo in the brand's world | rwa: `c1-about-track` cut 2:1 (`c1-about-track-2x1-560`, kept); fitmg and yours: a drawn header, white lane lines bending over the brand colour |

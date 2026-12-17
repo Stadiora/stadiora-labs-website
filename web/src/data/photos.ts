@@ -57,6 +57,10 @@ const realAlt: Record<string, Alt> = {
     en: 'Six athletes lie on a red track in a circle, heads together, holding hands',
     es: 'Seis atletas yacen en una pista roja en círculo, con la cabeza en el centro y las manos entrelazadas',
   },
+  'r18-basketball-team-court': {
+    en: 'Four basketball players sit together on an outdoor court, smiling and talking',
+    es: 'Cuatro jugadores de baloncesto sentados juntos en una cancha al aire libre, sonriendo y conversando',
+  },
 };
 
 /** Alt text per slot, EN and ES. `photo-alt.json` holds the two kept detail shots (ball and boot, barbell grip); the
