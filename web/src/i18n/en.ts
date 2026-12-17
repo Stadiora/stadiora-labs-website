@@ -231,7 +231,7 @@ export const en = {
     marco: {
       quote: 'Aria helped me optimize training, nutrition and competition.',
       name: 'Marco Saenz',
-      role: 'M45 national champion',
+      role: 'M45 Iberoamerican and Costa Rica champion',
       disclosure: 'Stadiora advisor',
       initials: 'MS',
     },

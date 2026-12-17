@@ -233,7 +233,7 @@ export const es: Dict = {
     marco: {
       quote: 'Aria me ayudó a optimizar mi entrenamiento, nutrición y competencia.',
       name: 'Marco Saenz',
-      role: 'Campeón nacional M45',
+      role: 'Campeón Iberoamericano y de Costa Rica M45',
       disclosure: 'Asesor de Stadiora',
       initials: 'MS',
     },
