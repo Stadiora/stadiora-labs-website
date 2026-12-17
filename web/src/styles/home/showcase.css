@@ -116,6 +116,7 @@
 .ms-s1 .pop.a{left:6%;top:9%;width:300px}
 .ms-s1 .pop.b{right:5%;bottom:10%;width:250px}
 .ms-s2 .pop.a{left:6%;bottom:9%;width:340px}
+.ms-s3 > img{object-position:50% 0%}
 .ms-s3 .pop.a{right:6%;top:10%;width:290px}
 .ms-s4 .pop.a{left:5%;top:8%;width:280px}
 .ms-s4 .pop.b{right:5%;bottom:9%;width:300px}
