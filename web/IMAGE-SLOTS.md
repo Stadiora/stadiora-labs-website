@@ -70,7 +70,7 @@ not as a second use of a photo.
 | `homeSlots.measure.load` | same | 2:3 | 480 | Training detail | Football boot on the ball (kept) |
 | `homeSlots.measure.goal` | same | 4:5 | 480 | Strength detail | Chalked hand on a barbell (kept) |
 | `homeSlots.measure.checkin` | same | 2:3 | 480 | Coach's kit | Clipboard and stopwatch (kept) |
-| `homeSlots.measure.integ` | same | 2:3 | 800 | A wrist with a watch | Wrist close-up (kept) |
+| `homeSlots.measure.integ` | same | 2:3 | 800 | A wrist with a watch | Run with Aria on Apple Watch Ultra (kept, `measure-rwa-watch`) |
 | `homeSlots.engage` | `home/showcase/Engage.astro` (backdrop behind a phone) | 16:10 | 1200 | A team moment | r18 basketball team on outdoor court |
 | `homeSlots.engageFeed` | same (the phone's feed post) | 3:2 | 1200 | A team, from above | r08 masters lineup, aerial |
 | `homeSlots.mosaic` | `home/showcase/Mosaic.astro` (canvas turns it into tiles) | 5:4 (16:11 tablet) | 560 | A lineup, any resolution | r13 lineup of eight (low-res original) |
