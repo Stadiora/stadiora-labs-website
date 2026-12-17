@@ -24,4 +24,5 @@ export const clientLogos: ClientLogo[] = [
   { slug: 'mexico-tech-week', name: 'Mexico Tech Week', ext: 'svg', width: 219, height: 256, h: 64 },
   { slug: 'technnis', name: 'TechNNIS', ext: 'png', width: 1427, height: 181, h: 23 },
   { slug: 'ucr', name: 'UCR', ext: 'svg', width: 943, height: 256, h: 39 },
+  { slug: 'detecfit', name: 'DetecFit', ext: 'png', width: 347, height: 120, h: 48 },
 ];
