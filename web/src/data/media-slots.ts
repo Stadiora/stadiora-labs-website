@@ -133,6 +133,7 @@ export const kept = {
   sprintRace: { src: `${IMG}proof-sprint-race-800.webp`, w: 800, h: 1200 },
   sprintRaceSm: { src: `${IMG}proof-sprint-race-480.webp`, w: 480, h: 720 },
   rwaWatch: { src: `${IMG}measure-rwa-watch-800.webp`, w: 800, h: 1200 },
+  champion: { src: `${IMG}measure-champion-800.webp`, w: 800, h: 1200 },
   /** The About page's track at golden hour, cut 2:1 around the runners on the bend (they are far off; no face shows). */
   aboutTrack: { src: `${IMG}c1-about-track-2x1-560.webp`, avif: `${IMG}c1-about-track-2x1-560.avif`, w: 560, h: 280 },
 } satisfies Record<string, Still>;
@@ -183,7 +184,7 @@ export const homeSlots = {
   measure: {
     readiness: real.medals.big,
     load: kept.soccerBoot,
-    goal: kept.barbellGrip,
+    goal: kept.champion,
     checkin: kept.clipboard,
     integ: kept.rwaWatch,
   },

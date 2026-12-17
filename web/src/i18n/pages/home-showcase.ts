@@ -193,7 +193,7 @@ const en: ShowcaseCopy = {
         sleepSub: 'Good mood · Legs a bit sore',
       },
       load: { alt: 'A football boot on the ball at the start of a drill.', h: 'Training load · this week', days: ['M', 'T', 'W', 'T', 'F', 'S', 'S'], st: 'Effort × minutes' },
-      goal: { alt: 'A chalked hand gripping a barbell.', h: 'Goal', text: 'Run 400 m under 58 s' },
+      goal: { alt: 'A bodybuilding athlete holding two gold medals and a first-place trophy after winning the NPC Ruby Championships Men\'s Physique Masters 35+.', h: 'Goal', text: 'Run 400 m under 58 s' },
       checkin: {
         alt: 'A coach at the track checking a phone over a clipboard and stopwatch.',
         who: 'Check-in from Valeria',
@@ -463,7 +463,7 @@ const es: ShowcaseCopy = {
         sleepSub: 'Buen ánimo · Piernas algo cargadas',
       },
       load: { alt: 'Una bota de fútbol sobre el balón al inicio de un ejercicio.', h: 'Carga de entrenamiento · esta semana', days: ['L', 'M', 'M', 'J', 'V', 'S', 'D'], st: 'Esfuerzo × minutos' },
-      goal: { alt: 'Una mano con magnesio agarrando una barra.', h: 'Meta', text: 'Correr 400 m en menos de 58 s' },
+      goal: { alt: 'Un atleta de fisicoculturismo sosteniendo dos medallas de oro y un trofeo de primer lugar tras ganar el Campeonato NPC Ruby en Fisicoculturismo Máster 35+.', h: 'Meta', text: 'Correr 400 m en menos de 58 s' },
       checkin: {
         alt: 'Un entrenador en la pista mirando el teléfono sobre una tablilla y un cronómetro.',
         who: 'Registro de Valeria',
