@@ -71,7 +71,7 @@ export function verifyHomeVideos({ dist, html, file, fail }) {
     const types = sources.map((s) => s.match(/type="([^"]+)"/)?.[1]);
     if (types.join() !== 'video/webm,video/mp4') fail(`${at} sources must be WebM first, then MP4 (found ${types.join(', ') || 'none'})`);
   }
-  for (const m of html.matchAll(/\/home\/(?:media|img)\/[^"'\s,)]+/g)) {
+  for (const m of html.matchAll(/\/home\/(?:media|img)\/[^"'\s,)&]+/g)) {
     if (!existsSync(join(dist, m[0]))) fail(`${file}: references ${m[0]}, which is not in dist`);
   }
   return videos.length;
