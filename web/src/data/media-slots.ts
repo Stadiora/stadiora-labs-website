@@ -134,6 +134,7 @@ export const kept = {
   sprintRaceSm: { src: `${IMG}proof-sprint-race-480.webp`, w: 480, h: 720 },
   rwaWatch: { src: `${IMG}measure-rwa-watch-800.webp`, w: 800, h: 1200 },
   champion: { src: `${IMG}measure-champion-800.webp`, w: 800, h: 1200 },
+  soccerCoach: { src: `${IMG}pillars-soccer-coach-1200.webp`, w: 1200, h: 750 },
   /** The About page's track at golden hour, cut 2:1 around the runners on the bend (they are far off; no face shows). */
   aboutTrack: { src: `${IMG}c1-about-track-2x1-560.webp`, avif: `${IMG}c1-about-track-2x1-560.avif`, w: 560, h: 280 },
 } satisfies Record<string, Still>;
@@ -177,7 +178,7 @@ export const homeSlots = {
     training: { still: kept.spikes },
     nutrition: { clip: clips.pillarNutrition },
     readiness: { still: real.kneeling.l1610 },
-    team: { still: real.afterRace.l1610 },
+    team: { still: kept.soccerCoach },
   }),
   /** Home "Measure" tabs: the photo behind each slide's live cards (2:3; the goal slide is 4:5). The masters-back shot
    *  belongs to the Proof section further down, so the readiness slide takes the medals photo. */
